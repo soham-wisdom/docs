@@ -886,13 +886,15 @@ Use **Max bytes scanned** to reject queries whose estimated scan size is too lar
 
 | Limit | Applies to | Default when no saved limit applies |
 | :-- | :-- | :-- |
-| **Jobs** | Metadata and value crawling, and background work such as cache builds, scheduled conversation runs, and domain maintenance | 500 GB |
-| **Interactive** (chat, dashboards, MCP, Slack) | Chat and dashboard queries, MCP, Slack, Teams, API, and agent requests, the Live App builder, SQL Playground, and evaluations. Scheduled dashboard refreshes also use this limit. | 5 TB |
+| **Jobs** | Value crawling, and background work such as cache builds, scheduled conversation runs, and domain maintenance | 500 GB |
+| **Interactive** (chat, dashboards, MCP, Slack) | Chat and dashboard queries, MCP, Slack, Teams, API, and agent requests, the Live App builder, SQL Playground, and evaluations. | 5 TB |
 
 The limit applies to each warehouse query, not to the total across a conversation, job, dashboard, day, or month. The **Jobs** label does not mean every entry on the [Jobs](/settings/jobs) page uses that limit.
 
 Setting the two limits separately lets you give background crawls a smaller scan allowance than interactive analysis. A query blocked in a crawl can still run when someone asks it in chat.
 
+- Catalog metadata reads, such as listing schemas and tables, are exempt from these limits.
+- Scheduled dashboard refreshes replay SQL that was already checked against the **Interactive** limit. They are not checked again on each refresh.
 - Clearing a limit restores the default behavior. It does not turn the check off.
 - Connections created earlier can keep a previously saved shared limit until you replace or clear it in the form. Your administrators can also configure different account defaults.
 - The check relies on an estimate made before execution. A query can proceed when no usable estimate is available. The limit is not a billing cap, and a result served from cache might not run a warehouse query at all.
