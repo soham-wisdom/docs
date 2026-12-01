@@ -20,7 +20,7 @@ This differs from Prompt Mode, where the agent decides its own steps at runtime.
 
 ## Step 1: Open the Agent Builder
 
-Click **Create Agent** to open a modal and pick **Prompt agent** or **Visual agent**. Choose Visual agent to open the canvas.
+Click **Create Agent** to open a modal and pick **Prompt Mode** or **Visual Mode**. Choose **Visual Mode** to open the canvas.
 
 1. Navigate to the **Agents** tab in the left sidebar and click **Create Agent**.
    <Frame>
@@ -64,10 +64,14 @@ Use Ask WisdomAI to create parameters and use them in the agent's workflow.
 
     For example, ask:
 
-    *Create a regional deposit summary. Add a required Text parameter named region, with no default. Use it to filter the analysis to the selected region.*
+    *Add a required Text parameter named region, with no default. Use it to filter the analysis to the selected region.*
+
+      <Warning>
+        FLAG: Image needs update. `02-ai-builder-result-v2.png` shows a prompt that creates the agent and the parameter in one message. Retake it with the prompt above on an existing agent, then remove this flag.
+      </Warning>
 
       <Frame>
-        <img src="/images/02-ai-builder-result-v2.png" alt="Ask WisdomAI chat creating a regional deposit workflow and confirming the required region parameter" />
+        <img src="/images/02-ai-builder-result-v2.png" alt="Ask WisdomAI chat confirming the required region parameter was added to the agent" />
       </Frame>
 
 3. Review the generated parameter under **Parameters**.
