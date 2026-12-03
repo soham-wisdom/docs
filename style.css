@@ -214,17 +214,15 @@ div.card:hover [data-component-part="card-title"] {
 .dark .wai-btn.ghost { color: #a5a0ff !important; border-color: #a5a0ff; border-bottom-color: #a5a0ff !important; }
 .wai-btn:hover { opacity: .88; }
 
-/* Large quick-start cards (Palantir-style: title, description, "Learn more" + arrow) */
+/* Large quick-start cards: solid colour, big light title, isometric SVG art, "LEARN MORE" link */
 .wai-feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin: 1.5rem 0 2rem; }
-.wai-feature { display: flex; flex-direction: column; justify-content: space-between; min-height: 11rem; padding: 1.75rem; border-radius: .5rem; background: #f4f4f8; border: 1px solid #e4e4e7 !important; text-decoration: none !important; color: inherit !important; transition: border-color .15s, box-shadow .15s; }
-.dark .wai-feature { background: #18181b; border-color: #3f3f46 !important; }
-.wai-feature:hover { border-color: #5b52ff !important; box-shadow: 0 4px 18px rgba(91,82,255,.18); }
-.wai-feature .ttl { font-size: 1.5rem; font-weight: 700; line-height: 1.25; margin-bottom: .4rem; }
-.wai-feature .dsc { opacity: .75; }
-.wai-feature .go { margin-top: 1.25rem; font-weight: 600; color: #5b52ff; display: flex; justify-content: space-between; align-items: center; }
-.dark .wai-feature .go { color: #a5a0ff; }
-.wai-feature .go::after { content: "92"; font-size: 1.3rem; transition: transform .15s; }
-.wai-feature:hover .go::after { transform: translateX(4px); }
+.wai-feature { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: 17rem; padding: 2rem; border-radius: .4rem; text-decoration: none !important; border-bottom: none !important; }
+.wai-feature.light { background: #d7efff; color: #1c2430 !important; }
+.wai-feature.dark { background: #2f3f58; color: #fff !important; }
+.wai-feature .wai-art { position: absolute; right: 0; bottom: 0; height: 100%; width: 52%; pointer-events: none; }
+.wai-feature .ttl { position: relative; max-width: 48%; font-size: 1.6rem; font-weight: 300; line-height: 1.25; letter-spacing: -.01em; }
+.wai-feature .go { position: relative; align-self: flex-start; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 2px; border-bottom: 1px solid currentColor; }
+.wai-feature:hover .go { opacity: .7; }
 
 .wai-role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 1rem 0 2rem; }
 .wai-role { display: block; padding: 1.25rem; border-radius: .5rem; border: 1px solid #e4e4e7 !important; text-decoration: none !important; color: inherit !important; transition: border-color .15s, box-shadow .15s; }
@@ -245,7 +243,7 @@ div.card:hover [data-component-part="card-title"] {
 .wai-cap h4 { margin: 0 0 .15rem; font-size: 1.1rem; font-weight: 700; }
 .wai-cap p { margin: 0 0 .7rem; opacity: .7; font-size: .9rem; }
 .wai-cap a { display: block; padding: .3rem 0; text-decoration: none !important; border-bottom: none !important; font-size: .93rem; color: inherit !important; }
-.wai-cap a::before { content: "92"; color: #5b52ff; margin-right: .5rem; }
+.wai-cap a::before { content: "→"; color: #5b52ff; margin-right: .5rem; }
 .dark .wai-cap a::before { color: #a5a0ff; }
 .wai-cap a:hover { color: #5b52ff !important; }
 
