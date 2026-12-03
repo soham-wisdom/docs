@@ -9,71 +9,63 @@ import ProductCards from "/snippets/product-cards.mdx"
 WisdomAI lets you ask questions about your business data in plain language and get back answers, charts, dashboards, and apps. Every answer is grounded in the context your data team defines: what your tables mean, how your metrics are calculated, and who is allowed to see what.
 
 <CardGroup cols={2}>
-  <Card title="Connect your first data source" icon="rocket" href="/getting-started/quickstart" horizontal>
-    Follow the Quickstart to connect data and ask your first question.
+  <Card title="Quickstart" icon="rocket" href="/getting-started/quickstart" horizontal>
+    Connect data and ask your first question.
   </Card>
-  <Card title="Docs by product" icon="book-open" href="/admins/getting-started-admins" horizontal>
-    Browse the docs by product, starting with Get Started.
+  <Card title="How WisdomAI works" icon="diagram-project" href="/getting-started/how-wisdom-ai-works" horizontal>
+    See how a question becomes a trusted answer.
   </Card>
 </CardGroup>
+
+## Start here
+
+Pick the path that matches your role.
+
+<CardGroup cols={3}>
+  <Card title="Admins" icon="shield-check" href="/admins/getting-started-admins">
+    Connect your data, set up context, manage access, and configure agents and skills.
+  </Card>
+  <Card title="Explorers" icon="magnifying-glass" href="/explorers/getting-started-explorers">
+    Ask questions, analyze data, and share dashboards and apps.
+  </Card>
+  <Card title="Developers" icon="code" href="/integrations/developers">
+    Embed WisdomAI and build with the GraphQL API.
+  </Card>
+</CardGroup>
+
+## How WisdomAI works
+
+```mermaid
+flowchart LR
+  A["Connect data sources"] --> B["Model domains and context"]
+  B --> C["Ask in plain language"]
+  C --> D["Answers, dashboards, Live Apps"]
+  D --> E["Share and embed"]
+  D --> F["Feedback and review"]
+  F --> B
+  G["Access control and security"] -.-> B
+  G -.-> C
+  G -.-> D
+```
+
+<Accordion title="Text description of the diagram" icon="universal-access">
+  You connect your data sources, then model them as domains with business context. Users ask questions in plain language and get answers, dashboards, and Live Apps, which can be shared or embedded. Feedback from users flows back to admins, who update the domains and context so answers keep improving. Access control and security apply to the context, the questions, and the results.
+</Accordion>
 
 ## Explore by product
 
 <ProductCards />
 
-## Start here
-
-<CardGroup cols={4}>
-  <Card title="1. Admins: connect your data" icon="shield-check" href="/admins/getting-started-admins">
-    Link your sources, manage access, and set up agents and skills.
-  </Card>
-  <Card title="2. Context Managers: set up your context" icon="database" href="/setting-up-wisdom-ai/getting-started-domains-context">
-    Teach WisdomAI how your business works and who can see what.
-  </Card>
-  <Card title="3. Explorers: ask, analyze, and share" icon="magnifying-glass" href="/explorers/getting-started-explorers">
-    Get answers, dashboards, and apps from plain language.
-  </Card>
-  <Card title="Developers: build on WisdomAI" icon="code" href="/integrations/developers">
-    Embed WisdomAI and build with the GraphQL API.
-  </Card>
-</CardGroup>
-
-## What's new and Early Access
+## What's new
 
 <CardGroup cols={2}>
-  <Card title="Recently launched" icon="circle-arrow-up-right" href="/product-updates/fall-2026/fall-features">
-    See the latest features and changes.
+  <Card title="Recently launched" icon="circle-arrow-up-right" href="/product-updates/fall-2026/fall-features" horizontal>
+    The latest features and changes.
   </Card>
-  <Card title="Early Access: Owls" icon="owl" href="/early-access/owls">
-    Owls are AI analysts that work on a goal for you. Learn what they do and how to become a design partner.
+  <Card title="Early Access: Owls" icon="owl" href="/early-access/owls" horizontal>
+    AI analysts that work on a goal for you.
   </Card>
 </CardGroup>
-
-{/* TODO: restore this section once the video is fixed or replaced.
-## What does WisdomAI do?
-
-<Note>
-  **Video placeholder:** a short video showing what WisdomAI does goes here. It isn't displaying yet and is being updated.
-</Note>
-
-<video
-  src="/videos/what-does-wisdomai-do-light.mp4"
-  autoPlay
-  loop
-  muted
-  playsInline
-  className="w-full rounded-xl dark:hidden"
-/>
-
-<video
-  src="/videos/what-does-wisdomai-do.mp4"
-  autoPlay
-  loop
-  muted
-  playsInline
-  className="w-full rounded-xl hidden dark:block"
-/>
-*/}
 
 ## How WisdomAI is different
 
@@ -85,8 +77,3 @@ Generic Retrieval-Augmented Generation (RAG) tools search over documents. Wisdom
 | Uses a semantic model of your business | ✅ | ❌ |
 | Validated, testable logic | ✅ | ❌ |
 | Dynamic, auto-updating dashboards and apps | ✅ | ❌ |
-| Tailored for business data | ✅ | ❌ |
-
-<Card title="How WisdomAI Works" icon="diagram-project" href="/getting-started/how-wisdom-ai-works" horizontal>
-  See how a question becomes a trusted answer, step by step.
-</Card>
