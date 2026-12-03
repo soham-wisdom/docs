@@ -50,175 +50,139 @@
       {
         "tab": "Docs by product",
         "icon": "book-open",
-        "anchors": [
+        "groups": [
           {
-            "anchor": "Get Started",
+            "group": "Get Started",
             "icon": "rocket",
-            "groups": [
-              {
-                "group": "Get Started",
-                "pages": [
-                  "admins/getting-started-admins",
-                  "explorers/getting-started-explorers"
-                ]
-              }
+            "pages": [
+              "admins/getting-started-admins",
+              "explorers/getting-started-explorers"
             ]
           },
           {
-            "anchor": "Connections",
+            "group": "Connections",
             "icon": "plug",
-            "groups": [
+            "pages": [
+              "getting-started/connect-data-sources/supported-data-sources",
               {
-                "group": "Connect Data",
+                "group": "Data Warehouses",
                 "pages": [
-                  "getting-started/connect-data-sources/supported-data-sources",
-                  {
-                    "group": "Data Warehouses",
-                    "pages": [
-                      "getting-started/connect-data-sources/connect-aws-vpc-peering",
-                      "getting-started/connect-data-sources/connect-to-amazon-redshift",
-                      "getting-started/connect-data-sources/connect-to-databricks",
-                      "getting-started/connect-data-sources/connect-to-google-bigquery",
-                      "getting-started/connect-data-sources/connect-to-snowflake",
-                      "getting-started/connect-data-sources/set-up-gcp-service-account"
-                    ]
-                  },
-                  {
-                    "group": "Documents & Other Sources",
-                    "pages": [
-                      "getting-started/connect-data-sources/connect-mcp-server",
-                      "improve-wisdom-ai-responses/connect-unstructed-repositories-datasets",
-                      "getting-started/connect-data-sources/search-the-web",
-                      "getting-started/connect-data-sources/connect-to-sharepoint"
-                    ]
-                  }
+                  "getting-started/connect-data-sources/connect-aws-vpc-peering",
+                  "getting-started/connect-data-sources/connect-to-amazon-redshift",
+                  "getting-started/connect-data-sources/connect-to-databricks",
+                  "getting-started/connect-data-sources/connect-to-google-bigquery",
+                  "getting-started/connect-data-sources/connect-to-snowflake",
+                  "getting-started/connect-data-sources/set-up-gcp-service-account"
+                ]
+              },
+              {
+                "group": "Documents & Other Sources",
+                "pages": [
+                  "getting-started/connect-data-sources/connect-mcp-server",
+                  "improve-wisdom-ai-responses/connect-unstructed-repositories-datasets",
+                  "getting-started/connect-data-sources/search-the-web",
+                  "getting-started/connect-data-sources/connect-to-sharepoint"
                 ]
               }
             ]
           },
           {
-            "anchor": "Domains",
+            "group": "Domains",
             "icon": "database",
-            "groups": [
+            "pages": [
+              "setting-up-wisdom-ai/manage-domains/understand-domains",
+              "setting-up-wisdom-ai/domain-groups",
+              "setting-up-wisdom-ai/domain-groups-how-to",
+              "setting-up-wisdom-ai/add-domain-specific-knowledge",
               {
-                "group": "Domains",
+                "group": "Manage Tables & Columns",
                 "pages": [
-                  "setting-up-wisdom-ai/manage-domains/understand-domains",
-                  "setting-up-wisdom-ai/domain-groups",
-                  "setting-up-wisdom-ai/domain-groups-how-to",
-                  "setting-up-wisdom-ai/add-domain-specific-knowledge",
-                  {
-                    "group": "Manage Tables & Columns",
-                    "pages": [
-                      "setting-up-wisdom-ai/manage-tables-columns/document-tables-and-columns",
-                      "setting-up-wisdom-ai/manage-tables-columns/advanced-column-options",
-                      "setting-up-wisdom-ai/manage-tables-columns/set-up-rag"
-                    ]
-                  },
-                  "setting-up-wisdom-ai/cache-tables",
-                  "setting-up-wisdom-ai/smart-cache",
-                  "setting-up-wisdom-ai/manage-domains/domain-health",
-                  "setting-up-wisdom-ai/manage-domains/import-apache-ossie-model",
-                  {
-                    "group": "Domain Tabs",
-                    "pages": [
-                      "setting-up-wisdom-ai/manage-domains/overview-tab",
-                      "setting-up-wisdom-ai/manage-domains/data-sources-tab",
-                      "setting-up-wisdom-ai/manage-domains/context-tab",
-                      "setting-up-wisdom-ai/manage-domains/changelog-tab",
-                      "setting-up-wisdom-ai/manage-domains/advanced-tab",
-                      "setting-up-wisdom-ai/manage-domains/evaluation-tab",
-                      "setting-up-wisdom-ai/manage-domains/sql-playground-tab"
-                    ]
-                  }
+                  "setting-up-wisdom-ai/manage-tables-columns/document-tables-and-columns",
+                  "setting-up-wisdom-ai/manage-tables-columns/advanced-column-options",
+                  "setting-up-wisdom-ai/manage-tables-columns/set-up-rag"
+                ]
+              },
+              "setting-up-wisdom-ai/cache-tables",
+              "setting-up-wisdom-ai/smart-cache",
+              "setting-up-wisdom-ai/manage-domains/domain-health",
+              "setting-up-wisdom-ai/manage-domains/import-apache-ossie-model",
+              {
+                "group": "Domain Tabs",
+                "pages": [
+                  "setting-up-wisdom-ai/manage-domains/overview-tab",
+                  "setting-up-wisdom-ai/manage-domains/data-sources-tab",
+                  "setting-up-wisdom-ai/manage-domains/context-tab",
+                  "setting-up-wisdom-ai/manage-domains/changelog-tab",
+                  "setting-up-wisdom-ai/manage-domains/advanced-tab",
+                  "setting-up-wisdom-ai/manage-domains/evaluation-tab",
+                  "setting-up-wisdom-ai/manage-domains/sql-playground-tab"
                 ]
               }
             ]
           },
           {
-            "anchor": "Context",
+            "group": "Context",
             "icon": "book-open",
-            "groups": [
+            "pages": [
+              "setting-up-wisdom-ai/advanced-data-modeling-creating-context",
+              "setting-up-wisdom-ai/context-modeling-guide-workflow",
+              "setting-up-wisdom-ai/context-libraries",
+              "improve-wisdom-ai-responses/enhancing-data-analysis-with-custom-business-context",
+              "improve-wisdom-ai-responses/how-to-create-metrics",
+              "product-updates/february-2026/knowledge-playground",
               {
-                "group": "Context",
+                "group": "Context Builder",
                 "pages": [
-                  "setting-up-wisdom-ai/advanced-data-modeling-creating-context",
-                  "setting-up-wisdom-ai/context-modeling-guide-workflow",
-                  "setting-up-wisdom-ai/context-libraries",
-                  "improve-wisdom-ai-responses/enhancing-data-analysis-with-custom-business-context",
-                  "improve-wisdom-ai-responses/how-to-create-metrics",
-                  "product-updates/february-2026/knowledge-playground",
-                  {
-                    "group": "Context Builder",
-                    "pages": [
-                      "product-updates/february-2026/context-builder-file-uploads",
-                      "product-updates/spring-2026/context-builder-connections"
-                    ]
-                  },
-                  {
-                    "group": "Reviewed Queries",
-                    "pages": [
-                      "setting-up-wisdom-ai/feedback-mechanisms/reviewed-queries",
-                      "product-updates/february-2026/mcp-reviewed-queries"
-                    ]
-                  }
+                  "product-updates/february-2026/context-builder-file-uploads",
+                  "product-updates/spring-2026/context-builder-connections"
+                ]
+              },
+              {
+                "group": "Reviewed Queries",
+                "pages": [
+                  "setting-up-wisdom-ai/feedback-mechanisms/reviewed-queries",
+                  "product-updates/february-2026/mcp-reviewed-queries"
                 ]
               }
             ]
           },
           {
-            "anchor": "Test & Improve Answers",
+            "group": "Test & Improve Answers",
             "icon": "vial",
-            "groups": [
-              {
-                "group": "Test & Improve Answers",
-                "pages": [
-                  "improve-wisdom-ai-responses/validate-and-test-answers",
-                  "improve-wisdom-ai-responses/use-evaluations-sets-and-runs",
-                  "using-wisdom-ai-everyday/knowledge-signals-from-chat",
-                  "setting-up-wisdom-ai/feedback-mechanisms/monitor-negative-feedback",
-                  "setting-up-wisdom-ai/feedback-mechanisms/limited-context"
-                ]
-              }
+            "pages": [
+              "improve-wisdom-ai-responses/validate-and-test-answers",
+              "improve-wisdom-ai-responses/use-evaluations-sets-and-runs",
+              "using-wisdom-ai-everyday/knowledge-signals-from-chat",
+              "setting-up-wisdom-ai/feedback-mechanisms/monitor-negative-feedback",
+              "setting-up-wisdom-ai/feedback-mechanisms/limited-context"
             ]
           },
           {
-            "anchor": "Skills",
+            "group": "Skills",
             "icon": "wand-magic-sparkles",
-            "groups": [
-              {
-                "group": "Skills",
-                "tag": "New",
-                "pages": [
-                  "setting-up-wisdom-ai/manage-domains/skills",
-                  "setting-up-wisdom-ai/manage-domains/create-a-skill"
-                ]
-              }
+            "pages": [
+              "setting-up-wisdom-ai/manage-domains/skills",
+              "setting-up-wisdom-ai/manage-domains/create-a-skill"
             ]
           },
           {
-            "anchor": "Agents",
+            "group": "Agents",
             "icon": "robot",
-            "groups": [
-              {
-                "group": "Agents",
-                "pages": [
-                  "setting-up-wisdom-ai/agents/agents",
-                  "setting-up-wisdom-ai/agents/tutorial-create-agent",
-                  "setting-up-wisdom-ai/agents/visual-mode",
-                  "setting-up-wisdom-ai/agents/nodes-reference",
-                  "setting-up-wisdom-ai/agents/agent-best-practices",
-                  "setting-up-wisdom-ai/agents/manage-agents",
-                  "setting-up-wisdom-ai/agents/reviewed-runs-in-agents",
-                  "product-updates/spring-2026/parameterized-agents"
-                ]
-              }
+            "pages": [
+              "setting-up-wisdom-ai/agents/agents",
+              "setting-up-wisdom-ai/agents/tutorial-create-agent",
+              "setting-up-wisdom-ai/agents/visual-mode",
+              "setting-up-wisdom-ai/agents/nodes-reference",
+              "setting-up-wisdom-ai/agents/agent-best-practices",
+              "setting-up-wisdom-ai/agents/manage-agents",
+              "setting-up-wisdom-ai/agents/reviewed-runs-in-agents",
+              "product-updates/spring-2026/parameterized-agents"
             ]
           },
           {
-            "anchor": "Chats",
+            "group": "Chats",
             "icon": "comments",
-            "groups": [
+            "pages": [
               {
                 "group": "Explorers",
                 "pages": [
@@ -249,9 +213,9 @@
             ]
           },
           {
-            "anchor": "Dashboards",
+            "group": "Dashboards",
             "icon": "chart-simple",
-            "groups": [
+            "pages": [
               {
                 "group": "Explorers",
                 "pages": [
@@ -277,64 +241,53 @@
             ]
           },
           {
-            "anchor": "Live Apps",
+            "group": "Live Apps",
             "icon": "grid-2",
-            "groups": [
-              {
-                "group": "Live Apps",
-                "tag": "Just shipped",
-                "pages": [
-                  "live-apps/overview",
-                  "live-apps/create-live-app",
-                  "live-apps/data-and-trust",
-                  "live-apps/share-and-access"
-                ]
-              }
+            "pages": [
+              "live-apps/overview",
+              "live-apps/create-live-app",
+              "live-apps/data-and-trust",
+              "live-apps/share-and-access"
             ]
           },
           {
-            "anchor": "Security & Settings",
+            "group": "Security & Settings",
             "icon": "shield-check",
-            "groups": [
+            "pages": [
               {
-                "group": "Security & Settings",
+                "group": "Data Access Control",
                 "pages": [
-                  {
-                    "group": "Data Access Control",
-                    "pages": [
-                      "manage-account/row-level-access-control/row-level-access-control",
-                      "manage-account/row-level-access-control/understanding-row-level-security",
-                      "manage-account/row-level-access-control/column-level-security-cls"
-                    ]
-                  },
-                  {
-                    "group": "Access Management",
-                    "pages": [
-                      "manage-account/access-management",
-                      "access-management/manage-organizations",
-                      "access-management/object-mirroring",
-                      "access-management/set-up-object-mirroring"
-                    ]
-                  },
-                  {
-                    "group": "User Management",
-                    "pages": [
-                      "manage-account/users-management",
-                      "manage-account/automated-provisioning",
-                      "manage-account/role-mapping-and-sso-groups"
-                    ]
-                  },
-                  {
-                    "group": "Settings & Compliance",
-                    "pages": [
-                      "settings/api-keys",
-                      "settings/email-access-control",
-                      "using-wisdom-ai-everyday/auditing",
-                      "manage-account/monitor-performance-and-usage",
-                      "manage-account/compliance-and-best-practices",
-                      "manage-account/privacy-policy"
-                    ]
-                  }
+                  "manage-account/row-level-access-control/row-level-access-control",
+                  "manage-account/row-level-access-control/understanding-row-level-security",
+                  "manage-account/row-level-access-control/column-level-security-cls"
+                ]
+              },
+              {
+                "group": "Access Management",
+                "pages": [
+                  "manage-account/access-management",
+                  "access-management/manage-organizations",
+                  "access-management/object-mirroring",
+                  "access-management/set-up-object-mirroring"
+                ]
+              },
+              {
+                "group": "User Management",
+                "pages": [
+                  "manage-account/users-management",
+                  "manage-account/automated-provisioning",
+                  "manage-account/role-mapping-and-sso-groups"
+                ]
+              },
+              {
+                "group": "Settings & Compliance",
+                "pages": [
+                  "settings/api-keys",
+                  "settings/email-access-control",
+                  "using-wisdom-ai-everyday/auditing",
+                  "manage-account/monitor-performance-and-usage",
+                  "manage-account/compliance-and-best-practices",
+                  "manage-account/privacy-policy"
                 ]
               }
             ]
@@ -344,239 +297,213 @@
       {
         "tab": "Developers",
         "icon": "code",
-        "anchors": [
+        "groups": [
           {
-            "anchor": "Get Started",
+            "group": "Get Started",
             "icon": "rocket",
-            "groups": [
-              {
-                "group": "Get Started",
-                "pages": [
-                  "integrations/developers"
-                ]
-              }
+            "pages": [
+              "integrations/developers"
             ]
           },
           {
-            "anchor": "User Management",
+            "group": "User Management",
             "icon": "users",
-            "groups": [
-              {
-                "group": "User Management",
-                "pages": [
-                  "integrations/user-management/user-lifecycle",
-                  "integrations/user-management/user-attributes",
-                  "integrations/user-management/rbac",
-                  "integrations/user-management/mirror-with-the-api"
-                ]
-              }
+            "pages": [
+              "integrations/user-management/user-lifecycle",
+              "integrations/user-management/user-attributes",
+              "integrations/user-management/rbac",
+              "integrations/user-management/mirror-with-the-api"
             ]
           },
           {
-            "anchor": "Embeddings",
+            "group": "Embeddings",
             "icon": "table-columns",
-            "groups": [
+            "pages": [
+              "integrations/embeddings/embedding",
+              "integrations/embeddings/session-management",
+              "integrations/embeddings/error-handling",
               {
-                "group": "Embeddings",
+                "group": "iframe",
                 "pages": [
-                  "integrations/embeddings/embedding",
-                  "integrations/embeddings/session-management",
-                  "integrations/embeddings/error-handling",
-                  {
-                    "group": "iframe",
-                    "pages": [
-                      "integrations/embeddings/embedding-modes",
-                      "integrations/embeddings/iframe/embed-chat",
-                      "integrations/embeddings/iframe/embed-a-live-app",
-                      "integrations/embeddings/iframe/embed-a-dashboard"
-                    ]
-                  },
-                  {
-                    "group": "SDK",
-                    "pages": [
-                      "integrations/embeddings/sdk/sdk-overview",
-                      "integrations/embeddings/sdk/sdk-quickstart",
-                      "integrations/embeddings/sdk/sdk-components",
-                      "integrations/embeddings/sdk/sdk-auth"
-                    ]
-                  }
+                  "integrations/embeddings/embedding-modes",
+                  "integrations/embeddings/iframe/embed-chat",
+                  "integrations/embeddings/iframe/embed-a-live-app",
+                  "integrations/embeddings/iframe/embed-a-dashboard"
+                ]
+              },
+              {
+                "group": "SDK",
+                "pages": [
+                  "integrations/embeddings/sdk/sdk-overview",
+                  "integrations/embeddings/sdk/sdk-quickstart",
+                  "integrations/embeddings/sdk/sdk-components",
+                  "integrations/embeddings/sdk/sdk-auth"
                 ]
               }
             ]
           },
           {
-            "anchor": "GraphQL API",
+            "group": "GraphQL API",
             "icon": "code",
-            "groups": [
+            "pages": [
+              "integrations/graphql-api/GraphQL-API",
+              "integrations/graphql-api/graphql-primer",
+              "using-wisdom-ai-everyday/knowledge-management-via-graph-ql-api",
               {
-                "group": "GraphQL API",
-                "boost": 0.05,
+                "group": "Objects",
                 "pages": [
-                  "integrations/graphql-api/GraphQL-API",
-                  "integrations/graphql-api/graphql-primer",
-                  "using-wisdom-ai-everyday/knowledge-management-via-graph-ql-api",
+                  "integrations/graphql-api/objects/ai-workstream",
+                  "integrations/graphql-api/objects/attributes",
+                  "integrations/graphql-api/objects/canvas-config",
+                  "integrations/graphql-api/objects/chat-message",
+                  "integrations/graphql-api/objects/chat-message-diff",
+                  "integrations/graphql-api/objects/chat-message-sender",
+                  "integrations/graphql-api/objects/chat-thinking-effort",
+                  "integrations/graphql-api/objects/codegen-config",
+                  "integrations/graphql-api/objects/connection",
+                  "integrations/graphql-api/objects/conversation-update-one-of",
+                  "integrations/graphql-api/objects/dashboard",
+                  "integrations/graphql-api/objects/dashboard-filter-definition",
+                  "integrations/graphql-api/objects/dashboard-input",
+                  "integrations/graphql-api/objects/dashboard-scope",
+                  "integrations/graphql-api/objects/dashboard-summary-diff",
+                  "integrations/graphql-api/objects/dashboard-summary-type",
+                  "integrations/graphql-api/objects/dashboard-widget",
+                  "integrations/graphql-api/objects/dashboard-widget-input",
+                  "integrations/graphql-api/objects/dashboards-response",
+                  "integrations/graphql-api/objects/data-label-mode",
+                  "integrations/graphql-api/objects/database-model",
+                  "integrations/graphql-api/objects/database-type",
+                  "integrations/graphql-api/objects/delta",
+                  "integrations/graphql-api/objects/delta-element",
+                  "integrations/graphql-api/objects/delta-input",
+                  "integrations/graphql-api/objects/domain-model",
+                  "integrations/graphql-api/objects/domain-rls-config",
+                  "integrations/graphql-api/objects/domain-web-search-config",
+                  "integrations/graphql-api/objects/filter-applied-state",
+                  "integrations/graphql-api/objects/job-status",
+                  "integrations/graphql-api/objects/join-input",
+                  "integrations/graphql-api/objects/knowledge",
+                  "integrations/graphql-api/objects/llm-tool-call-results",
+                  "integrations/graphql-api/objects/llm-tool-calls",
+                  "integrations/graphql-api/objects/operation",
+                  "integrations/graphql-api/objects/response-status",
+                  "integrations/graphql-api/objects/scope-role-assignment-input",
+                  "integrations/graphql-api/objects/section",
+                  "integrations/graphql-api/objects/subscription-auth-input",
+                  "integrations/graphql-api/objects/table-input",
+                  "integrations/graphql-api/objects/text-artifact",
+                  "integrations/graphql-api/objects/tool-selection",
+                  "integrations/graphql-api/objects/user",
+                  "integrations/graphql-api/objects/visualization",
+                  "integrations/graphql-api/objects/visualization-type",
+                  "integrations/graphql-api/objects/viz-config",
+                  "integrations/graphql-api/objects/widget-layout",
+                  "integrations/graphql-api/objects/widget-layout-input",
+                  "integrations/graphql-api/objects/widget-type"
+                ]
+              },
+              {
+                "group": "Queries",
+                "pages": [
                   {
-                    "group": "Objects",
+                    "group": "Auth",
                     "pages": [
-                      "integrations/graphql-api/objects/ai-workstream",
-                      "integrations/graphql-api/objects/attributes",
-                      "integrations/graphql-api/objects/canvas-config",
-                      "integrations/graphql-api/objects/chat-message",
-                      "integrations/graphql-api/objects/chat-message-diff",
-                      "integrations/graphql-api/objects/chat-message-sender",
-                      "integrations/graphql-api/objects/chat-thinking-effort",
-                      "integrations/graphql-api/objects/codegen-config",
-                      "integrations/graphql-api/objects/connection",
-                      "integrations/graphql-api/objects/conversation-update-one-of",
-                      "integrations/graphql-api/objects/dashboard",
-                      "integrations/graphql-api/objects/dashboard-filter-definition",
-                      "integrations/graphql-api/objects/dashboard-input",
-                      "integrations/graphql-api/objects/dashboard-scope",
-                      "integrations/graphql-api/objects/dashboard-summary-diff",
-                      "integrations/graphql-api/objects/dashboard-summary-type",
-                      "integrations/graphql-api/objects/dashboard-widget",
-                      "integrations/graphql-api/objects/dashboard-widget-input",
-                      "integrations/graphql-api/objects/dashboards-response",
-                      "integrations/graphql-api/objects/data-label-mode",
-                      "integrations/graphql-api/objects/database-model",
-                      "integrations/graphql-api/objects/database-type",
-                      "integrations/graphql-api/objects/delta",
-                      "integrations/graphql-api/objects/delta-element",
-                      "integrations/graphql-api/objects/delta-input",
-                      "integrations/graphql-api/objects/domain-model",
-                      "integrations/graphql-api/objects/domain-rls-config",
-                      "integrations/graphql-api/objects/domain-web-search-config",
-                      "integrations/graphql-api/objects/filter-applied-state",
-                      "integrations/graphql-api/objects/job-status",
-                      "integrations/graphql-api/objects/join-input",
-                      "integrations/graphql-api/objects/knowledge",
-                      "integrations/graphql-api/objects/llm-tool-call-results",
-                      "integrations/graphql-api/objects/llm-tool-calls",
-                      "integrations/graphql-api/objects/operation",
-                      "integrations/graphql-api/objects/response-status",
-                      "integrations/graphql-api/objects/scope-role-assignment-input",
-                      "integrations/graphql-api/objects/section",
-                      "integrations/graphql-api/objects/subscription-auth-input",
-                      "integrations/graphql-api/objects/table-input",
-                      "integrations/graphql-api/objects/text-artifact",
-                      "integrations/graphql-api/objects/tool-selection",
-                      "integrations/graphql-api/objects/user",
-                      "integrations/graphql-api/objects/visualization",
-                      "integrations/graphql-api/objects/visualization-type",
-                      "integrations/graphql-api/objects/viz-config",
-                      "integrations/graphql-api/objects/widget-layout",
-                      "integrations/graphql-api/objects/widget-layout-input",
-                      "integrations/graphql-api/objects/widget-type"
+                      "integrations/graphql-api/queries/auth/exchange-access-token",
+                      "integrations/graphql-api/queries/auth/impersonate-user"
                     ]
                   },
                   {
-                    "group": "Queries",
+                    "group": "Connection",
                     "pages": [
-                      {
-                        "group": "Auth",
-                        "pages": [
-                          "integrations/graphql-api/queries/auth/exchange-access-token",
-                          "integrations/graphql-api/queries/auth/impersonate-user"
-                        ]
-                      },
-                      {
-                        "group": "Connection",
-                        "pages": [
-                          "integrations/graphql-api/queries/connection/connection"
-                        ]
-                      },
-                      {
-                        "group": "Dashboard",
-                        "pages": [
-                          "integrations/graphql-api/queries/dashboard/dashboard",
-                          "integrations/graphql-api/queries/dashboard/dashboards"
-                        ]
-                      },
-                      {
-                        "group": "User",
-                        "pages": [
-                          "integrations/graphql-api/queries/user/current-user",
-                          "integrations/graphql-api/queries/user/list-users"
-                        ]
-                      }
+                      "integrations/graphql-api/queries/connection/connection"
                     ]
                   },
                   {
-                    "group": "Mutations",
+                    "group": "Dashboard",
                     "pages": [
-                      {
-                        "group": "Chat",
-                        "pages": [
-                          "integrations/graphql-api/mutations/chat/create-conversation",
-                          "integrations/graphql-api/mutations/chat/send-user-message"
-                        ]
-                      },
-                      {
-                        "group": "Agent",
-                        "pages": [
-                          "integrations/graphql-api/mutations/agent/trigger-agent"
-                        ]
-                      },
-                      {
-                        "group": "Connection",
-                        "pages": [
-                          "integrations/graphql-api/mutations/connection/refresh-connection"
-                        ]
-                      },
-                      {
-                        "group": "Dashboard",
-                        "pages": [
-                          "integrations/graphql-api/mutations/dashboard/create-dashboard",
-                          "integrations/graphql-api/mutations/dashboard/update-dashboard",
-                          "integrations/graphql-api/mutations/dashboard/update-dashboard-filters",
-                          "integrations/graphql-api/mutations/dashboard/update-dashboard-widgets",
-                          "integrations/graphql-api/mutations/dashboard/add-widget-to-dashboard",
-                          "integrations/graphql-api/mutations/dashboard/delete-dashboard",
-                          "integrations/graphql-api/mutations/dashboard/delete-widget-from-dashboard",
-                          "integrations/graphql-api/mutations/dashboard/refresh-dashboard",
-                          "integrations/graphql-api/mutations/dashboard/add-scope-role-assignments-for-sharing",
-                          "integrations/graphql-api/mutations/dashboard/remove-scope-role-assignments-for-sharing"
-                        ]
-                      },
-                      {
-                        "group": "User",
-                        "pages": [
-                          "integrations/graphql-api/mutations/user/create-users",
-                          "integrations/graphql-api/mutations/user/set-user-attributes",
-                          "integrations/graphql-api/mutations/user/delete-users-from-workspace"
-                        ]
-                      },
-                      {
-                        "group": "Domain",
-                        "pages": [
-                          "integrations/graphql-api/mutations/domain/create-domain",
-                          "integrations/graphql-api/mutations/domain/duplicate-domain",
-                          "integrations/graphql-api/mutations/domain/update-data-sources"
-                        ]
-                      }
+                      "integrations/graphql-api/queries/dashboard/dashboard",
+                      "integrations/graphql-api/queries/dashboard/dashboards"
                     ]
                   },
                   {
-                    "group": "Subscriptions",
+                    "group": "User",
                     "pages": [
-                      "integrations/graphql-api/subscriptions/dashboard-summary",
-                      "integrations/graphql-api/subscriptions/subscribe-conversation"
+                      "integrations/graphql-api/queries/user/current-user",
+                      "integrations/graphql-api/queries/user/list-users"
                     ]
                   }
+                ]
+              },
+              {
+                "group": "Mutations",
+                "pages": [
+                  {
+                    "group": "Chat",
+                    "pages": [
+                      "integrations/graphql-api/mutations/chat/create-conversation",
+                      "integrations/graphql-api/mutations/chat/send-user-message"
+                    ]
+                  },
+                  {
+                    "group": "Agent",
+                    "pages": [
+                      "integrations/graphql-api/mutations/agent/trigger-agent"
+                    ]
+                  },
+                  {
+                    "group": "Connection",
+                    "pages": [
+                      "integrations/graphql-api/mutations/connection/refresh-connection"
+                    ]
+                  },
+                  {
+                    "group": "Dashboard",
+                    "pages": [
+                      "integrations/graphql-api/mutations/dashboard/create-dashboard",
+                      "integrations/graphql-api/mutations/dashboard/update-dashboard",
+                      "integrations/graphql-api/mutations/dashboard/update-dashboard-filters",
+                      "integrations/graphql-api/mutations/dashboard/update-dashboard-widgets",
+                      "integrations/graphql-api/mutations/dashboard/add-widget-to-dashboard",
+                      "integrations/graphql-api/mutations/dashboard/delete-dashboard",
+                      "integrations/graphql-api/mutations/dashboard/delete-widget-from-dashboard",
+                      "integrations/graphql-api/mutations/dashboard/refresh-dashboard",
+                      "integrations/graphql-api/mutations/dashboard/add-scope-role-assignments-for-sharing",
+                      "integrations/graphql-api/mutations/dashboard/remove-scope-role-assignments-for-sharing"
+                    ]
+                  },
+                  {
+                    "group": "User",
+                    "pages": [
+                      "integrations/graphql-api/mutations/user/create-users",
+                      "integrations/graphql-api/mutations/user/set-user-attributes",
+                      "integrations/graphql-api/mutations/user/delete-users-from-workspace"
+                    ]
+                  },
+                  {
+                    "group": "Domain",
+                    "pages": [
+                      "integrations/graphql-api/mutations/domain/create-domain",
+                      "integrations/graphql-api/mutations/domain/duplicate-domain",
+                      "integrations/graphql-api/mutations/domain/update-data-sources"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Subscriptions",
+                "pages": [
+                  "integrations/graphql-api/subscriptions/dashboard-summary",
+                  "integrations/graphql-api/subscriptions/subscribe-conversation"
                 ]
               }
             ]
           },
           {
-            "anchor": "Deployment",
+            "group": "Deployment",
             "icon": "cloud",
-            "groups": [
-              {
-                "group": "Deployment",
-                "pages": [
-                  "deployment/deployment-models"
-                ]
-              }
+            "pages": [
+              "deployment/deployment-models"
             ]
           }
         ]
