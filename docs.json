@@ -48,96 +48,92 @@
         ]
       },
       {
-        "tab": "Product guides",
-        "icon": "book-open",
+        "tab": "Admins",
+        "icon": "shield-check",
         "groups": [
           {
             "group": "Get Started",
             "pages": [
               "admins/getting-started-admins",
-              "explorers/getting-started-explorers"
-            ]
-          },
-          {
-            "group": "Connections",
-            "pages": [
-              "getting-started/connect-data-sources/supported-data-sources",
               {
-                "group": "Data Warehouses",
+                "group": "Connect Data Sources",
                 "pages": [
+                  "getting-started/connect-data-sources/supported-data-sources",
                   "getting-started/connect-data-sources/connect-aws-vpc-peering",
                   "getting-started/connect-data-sources/connect-to-amazon-redshift",
                   "getting-started/connect-data-sources/connect-to-databricks",
                   "getting-started/connect-data-sources/connect-to-google-bigquery",
                   "getting-started/connect-data-sources/connect-to-snowflake",
-                  "getting-started/connect-data-sources/set-up-gcp-service-account"
-                ]
-              },
-              {
-                "group": "Documents & Other Sources",
-                "pages": [
                   "getting-started/connect-data-sources/connect-mcp-server",
                   "improve-wisdom-ai-responses/connect-unstructed-repositories-datasets",
                   "getting-started/connect-data-sources/search-the-web",
-                  "getting-started/connect-data-sources/connect-to-sharepoint"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Domains",
-            "pages": [
-              "setting-up-wisdom-ai/manage-domains/understand-domains",
-              "setting-up-wisdom-ai/domain-groups",
-              "setting-up-wisdom-ai/domain-groups-how-to",
-              "setting-up-wisdom-ai/add-domain-specific-knowledge",
-              {
-                "group": "Manage Tables & Columns",
-                "pages": [
-                  "setting-up-wisdom-ai/manage-tables-columns/document-tables-and-columns",
-                  "setting-up-wisdom-ai/manage-tables-columns/advanced-column-options",
-                  "setting-up-wisdom-ai/manage-tables-columns/set-up-rag"
+                  "getting-started/connect-data-sources/connect-to-sharepoint",
+                  "getting-started/connect-data-sources/set-up-gcp-service-account"
                 ]
               },
-              "setting-up-wisdom-ai/cache-tables",
-              "setting-up-wisdom-ai/smart-cache",
-              "setting-up-wisdom-ai/manage-domains/domain-health",
-              "setting-up-wisdom-ai/manage-domains/import-apache-ossie-model",
-              {
-                "group": "Domain Tabs",
-                "pages": [
-                  "setting-up-wisdom-ai/manage-domains/overview-tab",
-                  "setting-up-wisdom-ai/manage-domains/data-sources-tab",
-                  "setting-up-wisdom-ai/manage-domains/context-tab",
-                  "setting-up-wisdom-ai/manage-domains/changelog-tab",
-                  "setting-up-wisdom-ai/manage-domains/advanced-tab",
-                  "setting-up-wisdom-ai/manage-domains/evaluation-tab",
-                  "setting-up-wisdom-ai/manage-domains/sql-playground-tab"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Context",
-            "pages": [
               "setting-up-wisdom-ai/advanced-data-modeling-creating-context",
-              "setting-up-wisdom-ai/context-modeling-guide-workflow",
-              "setting-up-wisdom-ai/context-libraries",
-              "improve-wisdom-ai-responses/enhancing-data-analysis-with-custom-business-context",
-              "improve-wisdom-ai-responses/how-to-create-metrics",
-              "product-updates/february-2026/knowledge-playground",
+              "improve-wisdom-ai-responses/validate-and-test-answers"
+            ]
+          },
+          {
+            "group": "Domains & Context",
+            "pages": [
+              "setting-up-wisdom-ai/getting-started-domains-context",
               {
-                "group": "Context Builder",
+                "group": "Domains",
                 "pages": [
-                  "product-updates/february-2026/context-builder-file-uploads",
-                  "product-updates/spring-2026/context-builder-connections"
+                  "setting-up-wisdom-ai/manage-domains/understand-domains",
+                  "setting-up-wisdom-ai/domain-groups",
+                  "setting-up-wisdom-ai/domain-groups-how-to",
+                  "setting-up-wisdom-ai/add-domain-specific-knowledge",
+                  {
+                    "group": "Manage Tables & Columns",
+                    "pages": [
+                      "setting-up-wisdom-ai/manage-tables-columns/document-tables-and-columns",
+                      "setting-up-wisdom-ai/manage-tables-columns/advanced-column-options",
+                      "setting-up-wisdom-ai/manage-tables-columns/set-up-rag"
+                    ]
+                  },
+                  "setting-up-wisdom-ai/cache-tables",
+                  "setting-up-wisdom-ai/smart-cache",
+                  "setting-up-wisdom-ai/manage-domains/domain-health",
+                  "setting-up-wisdom-ai/manage-domains/import-apache-ossie-model",
+                  {
+                    "group": "Domain Tabs",
+                    "pages": [
+                      "setting-up-wisdom-ai/manage-domains/overview-tab",
+                      "setting-up-wisdom-ai/manage-domains/data-sources-tab",
+                      "setting-up-wisdom-ai/manage-domains/context-tab",
+                      "setting-up-wisdom-ai/manage-domains/changelog-tab",
+                      "setting-up-wisdom-ai/manage-domains/advanced-tab",
+                      "setting-up-wisdom-ai/manage-domains/evaluation-tab",
+                      "setting-up-wisdom-ai/manage-domains/sql-playground-tab"
+                    ]
+                  }
                 ]
               },
               {
-                "group": "Reviewed Queries",
+                "group": "Context",
                 "pages": [
-                  "setting-up-wisdom-ai/feedback-mechanisms/reviewed-queries",
-                  "product-updates/february-2026/mcp-reviewed-queries"
+                  "setting-up-wisdom-ai/context-modeling-guide-workflow",
+                  "setting-up-wisdom-ai/context-libraries",
+                  "improve-wisdom-ai-responses/enhancing-data-analysis-with-custom-business-context",
+                  "improve-wisdom-ai-responses/how-to-create-metrics",
+                  "product-updates/february-2026/knowledge-playground",
+                  {
+                    "group": "Context Builder",
+                    "pages": [
+                      "product-updates/february-2026/context-builder-file-uploads",
+                      "product-updates/spring-2026/context-builder-connections"
+                    ]
+                  },
+                  {
+                    "group": "Reviewed Queries",
+                    "pages": [
+                      "setting-up-wisdom-ai/feedback-mechanisms/reviewed-queries",
+                      "product-updates/february-2026/mcp-reviewed-queries"
+                    ]
+                  }
                 ]
               }
             ]
@@ -145,9 +141,7 @@
           {
             "group": "Test & Improve Answers",
             "pages": [
-              "improve-wisdom-ai-responses/validate-and-test-answers",
               "improve-wisdom-ai-responses/use-evaluations-sets-and-runs",
-              "using-wisdom-ai-everyday/knowledge-signals-from-chat",
               "setting-up-wisdom-ai/feedback-mechanisms/monitor-negative-feedback",
               "setting-up-wisdom-ai/feedback-mechanisms/limited-context"
             ]
@@ -175,31 +169,15 @@
           {
             "group": "Chats",
             "pages": [
+              "admins/using-wisdom-ai-everyday/command-palette",
+              "using-wisdom-ai-everyday/work-with-csv-files",
+              "using-wisdom-ai-everyday/request-help-from-admins",
               {
-                "group": "Explorers",
+                "group": "Advanced Analysis",
                 "pages": [
-                  "chat/overview",
-                  "using-wisdom-ai-everyday/ask-better-questions",
-                  "explorers/using-wisdom-ai-everyday/command-palette",
-                  "product-updates/february-2026/ghost-text-completion",
-                  "improve-wisdom-ai-responses/attach-files-to-chat",
-                  "explorers-feedback/provide-feedback-to-the-system",
-                  {
-                    "group": "Advanced Analysis",
-                    "pages": [
-                      "advanced-features/deep-analysis",
-                      "advanced-features/python-interpreter-tool",
-                      "advanced-features/visualization-types-and-properties"
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "Admins",
-                "pages": [
-                  "admins/using-wisdom-ai-everyday/command-palette",
-                  "using-wisdom-ai-everyday/work-with-csv-files",
-                  "using-wisdom-ai-everyday/request-help-from-admins"
+                  "advanced-features/deep-analysis",
+                  "advanced-features/python-interpreter-tool",
+                  "advanced-features/visualization-types-and-properties"
                 ]
               }
             ]
@@ -207,37 +185,9 @@
           {
             "group": "Dashboards",
             "pages": [
-              {
-                "group": "Explorers",
-                "pages": [
-                  "using-wisdom-ai-everyday/turn-answers-into-dashboards",
-                  "explorers/chat-dashboard",
-                  "dashboards/tabs",
-                  "dashboards/instant-filters",
-                  "product-updates/february-2026/mcp-in-dashboards",
-                  "product-updates/february-2026/dual-axis-charts",
-                  "dashboards/dashboard-versioning",
-                  "dashboards/chat-filters",
-                  "dashboards/cached-data"
-                ]
-              },
-              {
-                "group": "Admins",
-                "pages": [
-                  "improve-wisdom-ai-responses/build-dashboards",
-                  "using-wisdom-ai-everyday/share-dashboards-and-set-access-control",
-                  "using-wisdom-ai-everyday/schedule-dashboards-notifications"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Live Apps",
-            "pages": [
-              "live-apps/overview",
-              "live-apps/create-live-app",
-              "live-apps/data-and-trust",
-              "live-apps/share-and-access"
+              "improve-wisdom-ai-responses/build-dashboards",
+              "using-wisdom-ai-everyday/share-dashboards-and-set-access-control",
+              "using-wisdom-ai-everyday/schedule-dashboards-notifications"
             ]
           },
           {
@@ -251,7 +201,8 @@
                 ]
               },
               "integrations/google-sheets",
-              "settings/connected-apps"
+              "settings/connected-apps",
+              "using-wisdom-ai-everyday/knowledge-management-via-graph-ql-api"
             ]
           },
           {
@@ -307,6 +258,55 @@
         ]
       },
       {
+        "tab": "Explorers",
+        "icon": "magnifying-glass",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "explorers/getting-started-explorers"
+            ]
+          },
+          {
+            "group": "Chats",
+            "pages": [
+              "chat/overview",
+              "using-wisdom-ai-everyday/ask-better-questions",
+              "explorers/using-wisdom-ai-everyday/command-palette",
+              "product-updates/february-2026/ghost-text-completion",
+              "improve-wisdom-ai-responses/attach-files-to-chat",
+              "using-wisdom-ai-everyday/knowledge-signals-from-chat",
+              "explorers-feedback/provide-feedback-to-the-system",
+              "explorers/chat-dashboard"
+            ]
+          },
+          {
+            "group": "Dashboards",
+            "tag": "Deprecated",
+            "pages": [
+              "dashboards/tabs",
+              "dashboards/instant-filters",
+              "using-wisdom-ai-everyday/turn-answers-into-dashboards",
+              "product-updates/february-2026/mcp-in-dashboards",
+              "product-updates/february-2026/dual-axis-charts",
+              "dashboards/dashboard-versioning",
+              "dashboards/chat-filters",
+              "dashboards/cached-data"
+            ]
+          },
+          {
+            "group": "Live Apps",
+            "tag": "Just shipped",
+            "pages": [
+              "live-apps/overview",
+              "live-apps/create-live-app",
+              "live-apps/data-and-trust",
+              "live-apps/share-and-access"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Developers",
         "icon": "code",
         "groups": [
@@ -353,10 +353,10 @@
           },
           {
             "group": "GraphQL API",
+            "boost": 0.05,
             "pages": [
               "integrations/graphql-api/GraphQL-API",
               "integrations/graphql-api/graphql-primer",
-              "using-wisdom-ai-everyday/knowledge-management-via-graph-ql-api",
               {
                 "group": "Objects",
                 "pages": [
@@ -389,7 +389,6 @@
                   "integrations/graphql-api/objects/domain-rls-config",
                   "integrations/graphql-api/objects/domain-web-search-config",
                   "integrations/graphql-api/objects/filter-applied-state",
-                  "integrations/graphql-api/objects/job-status",
                   "integrations/graphql-api/objects/join-input",
                   "integrations/graphql-api/objects/knowledge",
                   "integrations/graphql-api/objects/llm-tool-call-results",
@@ -516,6 +515,18 @@
         ]
       },
       {
+        "tab": "Early access",
+        "icon": "owl",
+        "groups": [
+          {
+            "group": "Owls",
+            "pages": [
+              "early-access/owls"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Recently Launched",
         "icon": "circle-arrow-up-right",
         "groups": [
@@ -570,18 +581,6 @@
                   "product-updates/february-2026/february-changelog"
                 ]
               }
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Early Access",
-        "icon": "owl",
-        "groups": [
-          {
-            "group": "Owls",
-            "pages": [
-              "early-access/owls"
             ]
           }
         ]
