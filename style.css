@@ -214,15 +214,11 @@ div.card:hover [data-component-part="card-title"] {
 .dark .wai-btn.ghost { color: #a5a0ff !important; border-color: #a5a0ff; border-bottom-color: #a5a0ff !important; }
 .wai-btn:hover { opacity: .88; }
 
-/* Large quick-start cards: solid colour, big light title, isometric SVG art, "LEARN MORE" link */
+/* Featured cards: provided SVG artwork (images/home/card-light.svg, card-dark.svg), whole card is the link */
 .wai-feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin: 1.5rem 0 2rem; }
-.wai-feature { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: 17rem; padding: 2rem; border-radius: .4rem; text-decoration: none !important; border-bottom: none !important; }
-.wai-feature.light { background: #d7efff; color: #1c2430 !important; }
-.wai-feature.dark { background: #2f3f58; color: #fff !important; }
-.wai-feature .wai-art { position: absolute; right: 0; bottom: 0; height: 100%; width: 52%; pointer-events: none; }
-.wai-feature .ttl { position: relative; max-width: 48%; font-size: 1.6rem; font-weight: 300; line-height: 1.25; letter-spacing: -.01em; }
-.wai-feature .go { position: relative; align-self: flex-start; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 2px; border-bottom: 1px solid currentColor; }
-.wai-feature:hover .go { opacity: .7; }
+.wai-feature-grid a { display: block; border-bottom: none !important; border-radius: .6rem; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+.wai-feature-grid a:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,32,122,.25); }
+.wai-feature-grid img { display: block; width: 100%; height: auto; margin: 0; border-radius: .6rem; }
 
 .wai-role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 1rem 0 2rem; }
 .wai-role { display: block; padding: 1.25rem; border-radius: .5rem; border: 1px solid #e4e4e7 !important; text-decoration: none !important; color: inherit !important; transition: border-color .15s, box-shadow .15s; }
