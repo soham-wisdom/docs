@@ -220,18 +220,6 @@ div.card:hover [data-component-part="card-title"] {
 .wai-feature-grid a:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,32,122,.25); }
 .wai-feature-grid img { display: block; width: 100%; height: auto; margin: 0; border-radius: .6rem; }
 
-.wai-role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 1rem 0 2rem; }
-.wai-role { display: block; padding: 1.25rem; border-radius: .5rem; background: #fff; border: 1px solid #e4e4e7 !important; text-decoration: none !important; color: inherit !important; transition: border-color .15s, box-shadow .15s, transform .15s; }
-.dark .wai-role { background: #18181b; border-color: #3f3f46 !important; }
-.wai-role:hover { border-color: #a1a1aa !important; box-shadow: 0 4px 18px rgba(0,0,0,.10); transform: translateY(-2px); }
-.dark .wai-role:hover { border-color: #71717a !important; box-shadow: 0 4px 22px rgba(0,0,0,.5); }
-.wai-role b { display: block; font-size: 1.1rem; margin-bottom: .25rem; color: #18181b; }
-.dark .wai-role b { color: #fafafa; }
-.wai-role span { font-size: .92rem; color: #52525b; }
-.dark .wai-role span { color: #c4c4cc; }
-.wai-role.admin { background: #f1f0ff; }
-.dark .wai-role.admin { background: #26234d; }
-
 /* Product spotlight cards: compact, 4 across on desktop, two-tone illustration */
 .wai-cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
 .wai-cap { border-radius: .5rem; border: 1px solid #e4e4e7; overflow: hidden; background: #fff; --s: #2a2475; --f: #ffffff; --a: #5b52ff; }
@@ -254,6 +242,6 @@ div.card:hover [data-component-part="card-title"] {
 .wai-band b { font-size: 1.1rem; }
 
 @media (max-width: 768px) {
-  .wai-feature-grid, .wai-role-grid { grid-template-columns: 1fr; }
+  .wai-feature-grid { grid-template-columns: 1fr; }
   .wai-hero h2 { font-size: 1.8rem; }
 }
