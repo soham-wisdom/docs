@@ -221,12 +221,16 @@ div.card:hover [data-component-part="card-title"] {
 .wai-feature-grid img { display: block; width: 100%; height: auto; margin: 0; border-radius: .6rem; }
 
 .wai-role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 1rem 0 2rem; }
-.wai-role { display: block; padding: 1.25rem; border-radius: .5rem; border: 1px solid #e4e4e7 !important; text-decoration: none !important; color: inherit !important; transition: border-color .15s, box-shadow .15s; }
-.dark .wai-role { border-color: #3f3f46 !important; }
-.wai-role:hover { border-color: #5b52ff !important; box-shadow: 0 4px 18px rgba(91,82,255,.18); }
-.wai-role b { display: block; font-size: 1.1rem; margin-bottom: .25rem; }
-.wai-role span { opacity: .75; font-size: .92rem; }
-.wai-role.admin { background: rgba(91,82,255,.07); border-color: rgba(91,82,255,.45) !important; }
+.wai-role { display: block; padding: 1.25rem; border-radius: .5rem; background: #fff; border: 1px solid #e4e4e7 !important; text-decoration: none !important; color: inherit !important; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.dark .wai-role { background: #18181b; border-color: #3f3f46 !important; }
+.wai-role:hover { border-color: #a1a1aa !important; box-shadow: 0 4px 18px rgba(0,0,0,.10); transform: translateY(-2px); }
+.dark .wai-role:hover { border-color: #71717a !important; box-shadow: 0 4px 22px rgba(0,0,0,.5); }
+.wai-role b { display: block; font-size: 1.1rem; margin-bottom: .25rem; color: #18181b; }
+.dark .wai-role b { color: #fafafa; }
+.wai-role span { font-size: .92rem; color: #52525b; }
+.dark .wai-role span { color: #c4c4cc; }
+.wai-role.admin { background: #f1f0ff; }
+.dark .wai-role.admin { background: #26234d; }
 
 /* Product spotlight cards: compact, 4 across on desktop, two-tone illustration */
 .wai-cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
@@ -236,7 +240,9 @@ div.card:hover [data-component-part="card-title"] {
 .dark .wai-cap .art { background: #211f3f; border-color: #3f3f46; }
 .wai-cap .art svg { height: 4.6rem; width: auto; }
 .wai-cap .body { padding: .8rem .95rem 1rem; }
-.wai-cap .cap-title { margin: 0 0 .1rem; font-size: 1rem; font-weight: 700; }
+.wai-cap .cap-title { margin: 0 0 .1rem; font-size: 1rem; font-weight: 700; color: #18181b; }
+.dark .wai-cap .cap-title { color: #fafafa; }
+.dark .wai-cap p { color: #c4c4cc; opacity: 1; }
 .wai-cap p { margin: 0 0 .5rem; opacity: .7; font-size: .82rem; }
 .wai-cap a { display: block; padding: .2rem 0; text-decoration: none !important; border-bottom: none !important; font-size: .85rem; line-height: 1.35; color: inherit !important; }
 .wai-cap a::before { content: "→"; color: #5b52ff; margin-right: .4rem; }

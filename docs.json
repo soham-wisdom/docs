@@ -48,7 +48,7 @@
         ]
       },
       {
-        "tab": "Docs by product",
+        "tab": "Product guides",
         "icon": "book-open",
         "groups": [
           {
@@ -289,14 +289,12 @@
         "groups": [
           {
             "group": "Get Started",
-            "icon": "rocket",
             "pages": [
               "integrations/developers"
             ]
           },
           {
             "group": "User Management",
-            "icon": "users",
             "pages": [
               "integrations/user-management/user-lifecycle",
               "integrations/user-management/user-attributes",
@@ -306,7 +304,6 @@
           },
           {
             "group": "Embeddings",
-            "icon": "table-columns",
             "pages": [
               "integrations/embeddings/embedding",
               "integrations/embeddings/session-management",
@@ -333,7 +330,6 @@
           },
           {
             "group": "GraphQL API",
-            "icon": "code",
             "pages": [
               "integrations/graphql-api/GraphQL-API",
               "integrations/graphql-api/graphql-primer",
@@ -490,7 +486,6 @@
           },
           {
             "group": "Deployment",
-            "icon": "cloud",
             "pages": [
               "deployment/deployment-models"
             ]
