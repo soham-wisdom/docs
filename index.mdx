@@ -28,104 +28,67 @@ Pick the path that matches your role.
 
 ## How WisdomAI works
 
-```mermaid
-flowchart LR
-  A["Connect data sources"] --> B["Model domains and context"]
-  B --> C["Ask in plain language"]
-  C --> D["Answers, dashboards, Live Apps"]
-  D --> E["Share and embed"]
-  D --> F["Feedback and review"]
-  F --> B
-  G["Access control and security"] -.-> B
-  G -.-> C
-  G -.-> D
-```
+<video
+  src="/videos/what-does-wisdomai-do-light.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  aria-label="Video showing how WisdomAI turns questions about your data into answers, dashboards, and apps."
+  className="w-full rounded-xl dark:hidden"
+/>
 
-<Accordion title="Text description of the diagram" icon="universal-access">
-  You connect your data sources, then model them as domains with business context. Users ask questions in plain language and get answers, dashboards, and Live Apps, which can be shared or embedded. Feedback from users flows back to admins, who update the domains and context so answers keep improving. Access control and security apply to the context, the questions, and the results.
-</Accordion>
+<video
+  src="/videos/what-does-wisdomai-do.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  aria-label="Video showing how WisdomAI turns questions about your data into answers, dashboards, and apps."
+  className="w-full rounded-xl hidden dark:block"
+/>
 
-## Explore by product
+## Product spotlight
 
 <div className="wai-cap-grid">
   <div className="wai-cap">
-    <div className="art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Connections illustration"><ellipse cx="32" cy="14" rx="16" ry="6"/><path d="M16 14v14c0 3.3 7.2 6 16 6s16-2.7 16-6V14"/><path d="M32 34v10M24 52h16M32 44v8"/><circle cx="32" cy="52" r="2"/></svg></div>
+    <div className="art"><svg viewBox="0 0 120 80" role="img" aria-label="Domains illustration"><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" strokeDasharray="3 4" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M60 38 L84 38"/><rect fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} x="80" y="14" width="32" height="26" rx="3"/><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M80 22 H112 M80 30 H112 M92 14 V40"/><rect fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} x="80" y="14" width="32" height="8" rx="3"/><path fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} d="M16 40 V52 a22 7 0 0 0 44 0 V40 Z"/><path fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} d="M16 40 a22 7 0 1 0 44 0 a22 7 0 1 0 -44 0 Z"/><path fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} d="M16 28 V40 a22 7 0 0 0 44 0 V28 Z"/><path fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} d="M16 28 a22 7 0 1 0 44 0 a22 7 0 1 0 -44 0 Z"/><path fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} d="M16 16 V28 a22 7 0 0 0 44 0 V16 Z"/><path fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} d="M16 16 a22 7 0 1 0 44 0 a22 7 0 1 0 -44 0 Z"/><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M28.5 30 a1.5 1.5 0 1 0 3.0 0 a1.5 1.5 0 1 0 -3.0 0 Z"/><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M28.5 42 a1.5 1.5 0 1 0 3.0 0 a1.5 1.5 0 1 0 -3.0 0 Z"/><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M28.5 54 a1.5 1.5 0 1 0 3.0 0 a1.5 1.5 0 1 0 -3.0 0 Z"/></svg></div>
     <div className="body">
-    <h4>Connections</h4>
-    <p>Connect warehouses, files, and repositories.</p>
-    <a href="/getting-started/connect-data-sources/supported-data-sources">Supported data sources</a>
-    <a href="/getting-started/connect-data-sources/connect-to-snowflake">Connect to Snowflake</a>
-    <a href="/getting-started/connect-data-sources/connect-to-google-bigquery">Connect to BigQuery</a>
+      <h4>Domains</h4>
+      <p>Scope what WisdomAI can answer.</p>
+      <a href="/setting-up-wisdom-ai/manage-domains/understand-domains">Understand Domains</a>
+      <a href="/setting-up-wisdom-ai/domain-groups">Domain groups</a>
+      <a href="/setting-up-wisdom-ai/manage-domains/domain-health">Domain health</a>
     </div>
   </div>
   <div className="wai-cap">
-    <div className="art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Domains and Context illustration"><rect x="8" y="10" width="20" height="14" rx="2"/><rect x="36" y="10" width="20" height="14" rx="2"/><rect x="22" y="40" width="20" height="14" rx="2"/><path d="M18 24v8h28v-8M32 32v8"/></svg></div>
+    <div className="art"><svg viewBox="0 0 120 80" role="img" aria-label="Agents illustration"><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" strokeDasharray="3 4" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M44 40 L22 20 M44 40 L22 60 M76 40 L100 40"/><rect fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} x="46" y="22" width="36" height="36" rx="8"/><rect fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} x="53" y="29" width="22" height="22" rx="5"/><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M64 33 V47 M57 40 H71"/><rect fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} x="8" y="8" width="22" height="16" rx="4"/><rect fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} x="8" y="56" width="22" height="16" rx="4"/><rect fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} x="98" y="32" width="18" height="16" rx="4"/><path fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} d="M16.5 16 a2.5 2.5 0 1 0 5.0 0 a2.5 2.5 0 1 0 -5.0 0 Z"/><path fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} d="M16.5 64 a2.5 2.5 0 1 0 5.0 0 a2.5 2.5 0 1 0 -5.0 0 Z"/><path fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} d="M104.5 40 a2.5 2.5 0 1 0 5.0 0 a2.5 2.5 0 1 0 -5.0 0 Z"/><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M56 22 V16 M72 22 V16 M56 58 V64 M72 58 V64"/></svg></div>
     <div className="body">
-    <h4>Domains & Context</h4>
-    <p>Model your data and define the business rules behind answers.</p>
-    <a href="/setting-up-wisdom-ai/manage-domains/understand-domains">Understand Domains</a>
-    <a href="/setting-up-wisdom-ai/context-modeling-guide-workflow">Context modeling workflow</a>
-    <a href="/improve-wisdom-ai-responses/how-to-create-metrics">Create metrics</a>
+      <h4>Agents</h4>
+      <p>Automate analysis on a goal.</p>
+      <a href="/setting-up-wisdom-ai/agents/agents">Agents overview</a>
+      <a href="/setting-up-wisdom-ai/agents/tutorial-create-agent">Tutorial: create an Agent</a>
+      <a href="/setting-up-wisdom-ai/agents/manage-agents">Manage Agents</a>
     </div>
   </div>
   <div className="wai-cap">
-    <div className="art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Test and Improve Answers illustration"><path d="M24 8h16M28 8v18L14 50a4 4 0 0 0 3.6 6h28.8a4 4 0 0 0 3.6-6L36 26V8"/><path d="M20 42h24"/></svg></div>
+    <div className="art"><svg viewBox="0 0 120 80" role="img" aria-label="Live Apps illustration"><rect fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} x="14" y="10" width="92" height="60" rx="5"/><rect fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} x="14" y="10" width="92" height="12" rx="5"/><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M14 22 H106"/><path fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} d="M22.2 16 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0 Z"/><path fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} d="M29.2 16 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0 Z"/><path fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} d="M36.2 16 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0 Z"/><rect fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} x="24" y="40" width="12" height="24" rx="2"/><rect fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} x="42" y="32" width="12" height="32" rx="2"/><rect fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} x="60" y="46" width="12" height="18" rx="2"/><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M80 32 H98 M80 40 H94 M80 48 H98"/><path fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} d="M96 54 L96 76 L102 70 L107 80 L111 78 L106 68 L114 68 Z"/></svg></div>
     <div className="body">
-    <h4>Test & Improve Answers</h4>
-    <p>Validate answers and improve them over time.</p>
-    <a href="/improve-wisdom-ai-responses/validate-and-test-answers">Validate and test answers</a>
-    <a href="/improve-wisdom-ai-responses/use-evaluations-sets-and-runs">Evaluation sets and runs</a>
-    <a href="/setting-up-wisdom-ai/feedback-mechanisms/reviewed-queries">Reviewed Queries</a>
+      <h4>Live Apps</h4>
+      <p>Build and share apps.</p>
+      <a href="/live-apps/overview">Live Apps overview</a>
+      <a href="/live-apps/create-live-app">Create a Live App</a>
+      <a href="/live-apps/share-and-access">Share and access</a>
     </div>
   </div>
   <div className="wai-cap">
-    <div className="art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Agents and Skills illustration"><rect x="14" y="20" width="36" height="28" rx="6"/><circle cx="25" cy="34" r="3"/><circle cx="39" cy="34" r="3"/><path d="M32 20v-8M28 12h8M26 43h12"/></svg></div>
+    <div className="art"><svg viewBox="0 0 120 80" role="img" aria-label="Security and Settings illustration"><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" strokeDasharray="3 4" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M12 40 H30 M90 40 H108"/><path fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} d="M60 6 L88 16 V38 C88 54 76 66 60 74 C44 66 32 54 32 38 V16 Z"/><path fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} d="M60 14 L80 21 V38 C80 50 71 59 60 65 C49 59 40 50 40 38 V21 Z"/><rect fill="#5b52ff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--a,#5b52ff)",stroke:"var(--s,#2a2475)"}} x="50" y="36" width="20" height="16" rx="3"/><path fill="none" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"none",stroke:"var(--s,#2a2475)"}} d="M54 36 V31 a6 6 0 0 1 12 0 V36"/><path fill="#ffffff" stroke="#2a2475" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{fill:"var(--f,#ffffff)",stroke:"var(--s,#2a2475)"}} d="M58 44 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 Z"/></svg></div>
     <div className="body">
-    <h4>Agents & Skills</h4>
-    <p>Automate analysis with Agents and reusable Skills.</p>
-    <a href="/setting-up-wisdom-ai/agents/agents">Agents overview</a>
-    <a href="/setting-up-wisdom-ai/agents/tutorial-create-agent">Tutorial: create an Agent</a>
-    <a href="/setting-up-wisdom-ai/manage-domains/skills">Skills</a>
-    </div>
-  </div>
-  <div className="wai-cap">
-    <div className="art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Chats and Dashboards illustration"><path d="M10 14h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H24l-8 7v-7h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z"/><path d="M48 26h6a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-2v6l-7-6H34"/></svg></div>
-    <div className="body">
-    <h4>Chats & Dashboards</h4>
-    <p>Ask questions, then turn answers into shared dashboards.</p>
-    <a href="/chat/overview">Chat overview</a>
-    <a href="/using-wisdom-ai-everyday/turn-answers-into-dashboards">Turn answers into dashboards</a>
-    <a href="/using-wisdom-ai-everyday/share-dashboards-and-set-access-control">Share dashboards and set access</a>
-    </div>
-  </div>
-  <div className="wai-cap">
-    <div className="art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Live Apps illustration"><rect x="8" y="10" width="48" height="44" rx="4"/><path d="M8 22h48M22 22v32"/><path d="M30 34h18M30 42h12"/></svg></div>
-    <div className="body">
-    <h4>Live Apps</h4>
-    <p>Build apps from a prompt and share them with your team.</p>
-    <a href="/live-apps/overview">Live Apps overview</a>
-    <a href="/live-apps/create-live-app">Create a Live App</a>
-    <a href="/live-apps/share-and-access">Share and access</a>
-    </div>
-  </div>
-  <div className="wai-cap">
-    <div className="art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Security and Settings illustration"><path d="M32 8l20 8v14c0 12-8.5 21-20 26C20.500 51 12 42 12 30V16z"/><path d="M24 32l6 6 11-12"/></svg></div>
-    <div className="body">
-    <h4>Security & Settings</h4>
-    <p>Control who can see what.</p>
-    <a href="/manage-account/row-level-access-control/row-level-access-control">Row-level access control</a>
-    <a href="/manage-account/users-management">User management</a>
-    <a href="/using-wisdom-ai-everyday/auditing">Auditing</a>
-    </div>
-  </div>
-  <div className="wai-cap">
-    <div className="art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Integrations illustration"><path d="M24 12v10M40 12v10M18 22h28v8a14 14 0 0 1-28 0z"/><path d="M32 44v10"/></svg></div>
-    <div className="body">
-    <h4>Integrations</h4>
-    <p>Use WisdomAI where you already work.</p>
-    <a href="/integrations/mcp-server">WisdomAI MCP server</a>
-    <a href="/integrations/connect-to-slack">Connect to Slack</a>
-    <a href="/integrations/google-sheets">Google Sheets</a>
+      <h4>Security & Settings</h4>
+      <p>Control who sees what.</p>
+      <a href="/manage-account/row-level-access-control/row-level-access-control">Row-level access control</a>
+      <a href="/manage-account/users-management">User management</a>
+      <a href="/using-wisdom-ai-everyday/auditing">Auditing</a>
     </div>
   </div>
 </div>
