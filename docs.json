@@ -53,7 +53,6 @@
         "groups": [
           {
             "group": "Get Started",
-            "icon": "rocket",
             "pages": [
               "admins/getting-started-admins",
               "explorers/getting-started-explorers"
@@ -61,7 +60,6 @@
           },
           {
             "group": "Connections",
-            "icon": "plug",
             "pages": [
               "getting-started/connect-data-sources/supported-data-sources",
               {
@@ -88,7 +86,6 @@
           },
           {
             "group": "Domains",
-            "icon": "database",
             "pages": [
               "setting-up-wisdom-ai/manage-domains/understand-domains",
               "setting-up-wisdom-ai/domain-groups",
@@ -122,7 +119,6 @@
           },
           {
             "group": "Context",
-            "icon": "book-open",
             "pages": [
               "setting-up-wisdom-ai/advanced-data-modeling-creating-context",
               "setting-up-wisdom-ai/context-modeling-guide-workflow",
@@ -148,7 +144,6 @@
           },
           {
             "group": "Test & Improve Answers",
-            "icon": "vial",
             "pages": [
               "improve-wisdom-ai-responses/validate-and-test-answers",
               "improve-wisdom-ai-responses/use-evaluations-sets-and-runs",
@@ -159,7 +154,6 @@
           },
           {
             "group": "Skills",
-            "icon": "wand-magic-sparkles",
             "pages": [
               "setting-up-wisdom-ai/manage-domains/skills",
               "setting-up-wisdom-ai/manage-domains/create-a-skill"
@@ -167,7 +161,6 @@
           },
           {
             "group": "Agents",
-            "icon": "robot",
             "pages": [
               "setting-up-wisdom-ai/agents/agents",
               "setting-up-wisdom-ai/agents/tutorial-create-agent",
@@ -181,7 +174,6 @@
           },
           {
             "group": "Chats",
-            "icon": "comments",
             "pages": [
               {
                 "group": "Explorers",
@@ -214,7 +206,6 @@
           },
           {
             "group": "Dashboards",
-            "icon": "chart-simple",
             "pages": [
               {
                 "group": "Explorers",
@@ -242,7 +233,6 @@
           },
           {
             "group": "Live Apps",
-            "icon": "grid-2",
             "pages": [
               "live-apps/overview",
               "live-apps/create-live-app",
@@ -252,7 +242,6 @@
           },
           {
             "group": "Security & Settings",
-            "icon": "shield-check",
             "pages": [
               {
                 "group": "Data Access Control",

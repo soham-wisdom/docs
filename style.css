@@ -200,3 +200,49 @@ div.card:hover [data-component-part="card-title"] {
 [id^="next-steps"] ~ div.card:hover [data-component-part="card-title"] {
   color: inherit;
 }
+
+/* ===== Home page (v3) ===== */
+.wai-hero { padding: 2.5rem 0 1.5rem; }
+.wai-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5b52ff; margin-bottom: .5rem; }
+.wai-hero h2 { font-size: 2.4rem; line-height: 1.15; font-weight: 800; margin: 0 0 .75rem; }
+.wai-hero p { font-size: 1.1rem; max-width: 42rem; opacity: .8; margin: 0 0 1.25rem; }
+.wai-btns { display: flex; gap: .75rem; flex-wrap: wrap; }
+.wai-btn { display: inline-block; padding: .6rem 1.2rem; border-radius: .6rem; font-weight: 600; text-decoration: none !important; border: 1.5px solid #5b52ff; border-bottom-color: #5b52ff !important; }
+.wai-btn.primary { background: #5b52ff; color: #fff !important; }
+.wai-btn.ghost { color: #5b52ff !important; }
+.wai-btn:hover { opacity: .88; }
+
+.wai-feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0; }
+.wai-feature { display: block; padding: 1.75rem; border-radius: 1rem; text-decoration: none !important; border-bottom: none !important; color: #fff !important; position: relative; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+.wai-feature:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(91,82,255,.35); }
+.wai-feature.a { background: linear-gradient(135deg, #5b52ff 0%, #8b5cf6 100%); }
+.wai-feature.b { background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%); }
+.wai-feature .tag { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.wai-feature .ttl { font-size: 1.5rem; font-weight: 700; margin: .4rem 0; line-height: 1.2; }
+.wai-feature .dsc { opacity: .9; margin-bottom: 1rem; }
+.wai-feature .go { font-weight: 600; }
+
+.wai-role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0 2rem; }
+.wai-role { display: block; padding: 1.25rem; border-radius: .9rem; border: 1px solid rgba(113,113,122,.3) !important; text-decoration: none !important; color: inherit !important; border-top: 4px solid #5b52ff !important; transition: box-shadow .15s, transform .15s; }
+.wai-role:hover { box-shadow: 0 6px 20px rgba(91,82,255,.18); transform: translateY(-2px); }
+.wai-role b { display: block; font-size: 1.1rem; margin-bottom: .25rem; }
+.wai-role span { opacity: .75; font-size: .92rem; }
+.wai-role.admin { background: rgba(91,82,255,.07); }
+
+.wai-cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1rem 0 2rem; }
+.wai-cap { padding: 1.25rem; border-radius: .9rem; border: 1px solid rgba(113,113,122,.3); }
+.dark .wai-cap { background: #18181b; border-color: #3f3f46; }
+.wai-cap h4 { margin: 0 0 .15rem; font-size: 1.05rem; font-weight: 700; }
+.wai-cap p { margin: 0 0 .6rem; opacity: .7; font-size: .9rem; }
+.wai-cap a { display: block; padding: .15rem 0; text-decoration: none !important; border-bottom: none !important; font-size: .93rem; color: #5b52ff !important; }
+.dark .wai-cap a { color: #a5a0ff !important; }
+.wai-cap a::before { content: "→ "; }
+.wai-cap a:hover { text-decoration: underline !important; }
+
+.wai-band { margin: 2rem 0; padding: 1.5rem 1.75rem; border-radius: 1rem; background: rgba(91,82,255,.08); border: 1px solid rgba(91,82,255,.3); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.wai-band b { font-size: 1.1rem; }
+
+@media (max-width: 768px) {
+  .wai-feature-grid, .wai-role-grid, .wai-cap-grid { grid-template-columns: 1fr; }
+  .wai-hero h2 { font-size: 1.8rem; }
+}

@@ -4,34 +4,40 @@ sidebarTitle: "What is WisdomAI?"
 keywords: ["what is wisdomai", "overview", "home", "introduction"]
 ---
 
-import ProductCards from "/snippets/product-cards.mdx"
+<div className="wai-hero">
+  <div className="wai-eyebrow">WisdomAI Documentation</div>
+  <h2>Ask your data anything. Get answers you can trust.</h2>
+  <p>WisdomAI turns plain-language questions into answers, charts, dashboards, and apps, grounded in the context your data team defines: what your tables mean, how metrics are calculated, and who can see what.</p>
+  <div className="wai-btns">
+    <a className="wai-btn primary" href="/getting-started/quickstart">Start the Quickstart</a>
+    <a className="wai-btn ghost" href="/admins/getting-started-admins">Docs for Admins</a>
+  </div>
+</div>
 
-WisdomAI lets you ask questions about your business data in plain language and get back answers, charts, dashboards, and apps. Every answer is grounded in the context your data team defines: what your tables mean, how your metrics are calculated, and who is allowed to see what.
-
-<CardGroup cols={2}>
-  <Card title="Quickstart" icon="rocket" href="/getting-started/quickstart" horizontal>
-    Connect data and ask your first question.
-  </Card>
-  <Card title="How WisdomAI works" icon="diagram-project" href="/getting-started/how-wisdom-ai-works" horizontal>
-    See how a question becomes a trusted answer.
-  </Card>
-</CardGroup>
+<div className="wai-feature-grid">
+  <a className="wai-feature a" href="/getting-started/quickstart">
+    <div className="tag">Quickstart</div>
+    <div className="ttl">Connect data and ask your first question</div>
+    <div className="dsc">Go from a data source to a trusted answer in minutes.</div>
+    <div className="go">Get started →</div>
+  </a>
+  <a className="wai-feature b" href="/getting-started/how-wisdom-ai-works">
+    <div className="tag">Concepts</div>
+    <div className="ttl">How WisdomAI works</div>
+    <div className="dsc">See how a question becomes a trusted answer, step by step.</div>
+    <div className="go">Learn more →</div>
+  </a>
+</div>
 
 ## Start here
 
 Pick the path that matches your role.
 
-<CardGroup cols={3}>
-  <Card title="Admins" icon="shield-check" href="/admins/getting-started-admins">
-    Connect your data, set up context, manage access, and configure agents and skills.
-  </Card>
-  <Card title="Explorers" icon="magnifying-glass" href="/explorers/getting-started-explorers">
-    Ask questions, analyze data, and share dashboards and apps.
-  </Card>
-  <Card title="Developers" icon="code" href="/integrations/developers">
-    Embed WisdomAI and build with the GraphQL API.
-  </Card>
-</CardGroup>
+<div className="wai-role-grid">
+  <a className="wai-role admin" href="/admins/getting-started-admins"><b>Admins</b><span>Connect your data, set up context, manage access, and configure agents and skills.</span></a>
+  <a className="wai-role" href="/explorers/getting-started-explorers"><b>Explorers</b><span>Ask questions, analyze data, and share dashboards and apps.</span></a>
+  <a className="wai-role" href="/integrations/developers"><b>Developers</b><span>Embed WisdomAI and build with the GraphQL API.</span></a>
+</div>
 
 ## How WisdomAI works
 
@@ -54,18 +60,72 @@ flowchart LR
 
 ## Explore by product
 
-<ProductCards />
+<div className="wai-cap-grid">
+  <div className="wai-cap">
+    <h4>Connections</h4>
+    <p>Connect warehouses, files, and repositories.</p>
+    <a href="/getting-started/connect-data-sources/supported-data-sources">Supported data sources</a>
+    <a href="/getting-started/connect-data-sources/connect-to-snowflake">Connect to Snowflake</a>
+    <a href="/getting-started/connect-data-sources/connect-to-google-bigquery">Connect to BigQuery</a>
+  </div>
+  <div className="wai-cap">
+    <h4>Domains & Context</h4>
+    <p>Model your data and define the business rules behind answers.</p>
+    <a href="/setting-up-wisdom-ai/manage-domains/understand-domains">Understand Domains</a>
+    <a href="/setting-up-wisdom-ai/context-modeling-guide-workflow">Context modeling workflow</a>
+    <a href="/improve-wisdom-ai-responses/how-to-create-metrics">Create metrics</a>
+  </div>
+  <div className="wai-cap">
+    <h4>Test & Improve Answers</h4>
+    <p>Validate answers and improve them over time.</p>
+    <a href="/improve-wisdom-ai-responses/validate-and-test-answers">Validate and test answers</a>
+    <a href="/improve-wisdom-ai-responses/use-evaluations-sets-and-runs">Evaluation sets and runs</a>
+    <a href="/setting-up-wisdom-ai/feedback-mechanisms/reviewed-queries">Reviewed Queries</a>
+  </div>
+  <div className="wai-cap">
+    <h4>Agents & Skills</h4>
+    <p>Automate analysis with Agents and reusable Skills.</p>
+    <a href="/setting-up-wisdom-ai/agents/agents">Agents overview</a>
+    <a href="/setting-up-wisdom-ai/agents/tutorial-create-agent">Tutorial: create an Agent</a>
+    <a href="/setting-up-wisdom-ai/manage-domains/skills">Skills</a>
+  </div>
+  <div className="wai-cap">
+    <h4>Chats & Dashboards</h4>
+    <p>Ask questions, then turn answers into shared dashboards.</p>
+    <a href="/chat/overview">Chat overview</a>
+    <a href="/using-wisdom-ai-everyday/turn-answers-into-dashboards">Turn answers into dashboards</a>
+    <a href="/using-wisdom-ai-everyday/share-dashboards-and-set-access-control">Share dashboards and set access</a>
+  </div>
+  <div className="wai-cap">
+    <h4>Live Apps</h4>
+    <p>Build apps from a prompt and share them with your team.</p>
+    <a href="/live-apps/overview">Live Apps overview</a>
+    <a href="/live-apps/create-live-app">Create a Live App</a>
+    <a href="/live-apps/share-and-access">Share and access</a>
+  </div>
+  <div className="wai-cap">
+    <h4>Security & Settings</h4>
+    <p>Control who can see what.</p>
+    <a href="/manage-account/row-level-access-control/row-level-access-control">Row-level access control</a>
+    <a href="/manage-account/users-management">User management</a>
+    <a href="/using-wisdom-ai-everyday/auditing">Auditing</a>
+  </div>
+  <div className="wai-cap">
+    <h4>Integrations</h4>
+    <p>Use WisdomAI where you already work.</p>
+    <a href="/integrations/mcp-server">WisdomAI MCP server</a>
+    <a href="/integrations/connect-to-slack">Connect to Slack</a>
+    <a href="/integrations/google-sheets">Google Sheets</a>
+  </div>
+</div>
 
-## What's new
-
-<CardGroup cols={2}>
-  <Card title="Recently launched" icon="circle-arrow-up-right" href="/product-updates/fall-2026/fall-features" horizontal>
-    The latest features and changes.
-  </Card>
-  <Card title="Early Access: Owls" icon="owl" href="/early-access/owls" horizontal>
-    AI analysts that work on a goal for you.
-  </Card>
-</CardGroup>
+<div className="wai-band">
+  <div><b>What's new</b><br />The latest features, changes, and Early Access programs.</div>
+  <div className="wai-btns">
+    <a className="wai-btn primary" href="/product-updates/fall-2026/fall-features">Recently launched</a>
+    <a className="wai-btn ghost" href="/early-access/owls">Early Access: Owls</a>
+  </div>
+</div>
 
 ## How WisdomAI is different
 
