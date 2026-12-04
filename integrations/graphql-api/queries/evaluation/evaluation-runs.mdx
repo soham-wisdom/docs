@@ -21,7 +21,7 @@ evaluationRuns(filter: EvaluationRunsFilterInput!, offset: Int, limit: Int): [Ev
 | Field | Type | Description |
 | :-- | :-- | :-- |
 | `evaluationSetIds` | `[ID!]` | Return only runs of these evaluation sets. |
-| `domainIds` | `[String!]` | Return only runs in these domains. [Note: Need clarification on the type of `domainIds`.] |
+| `domainIds` | `[ID!]` | Return only runs in these domains. |
 | `fullRunsOnly` | `Boolean` | Set to `true` to skip targeted runs, which are runs that used `evaluationCaseIds`. |
 
 Returns a list of [EvaluationRunSummary](/integrations/graphql-api/objects/evaluation-data-types#evaluationrunsummary) objects.
