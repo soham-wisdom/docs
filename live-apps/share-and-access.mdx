@@ -11,11 +11,14 @@ Give teammates access to an app with the same control model you use for dashboar
 To share an app, follow these steps:
 
 1. Open the app and click **Share**.
-![App menu open with Share highlighted above Transfer ownership, Version history, and Delete](/images/share-live-app.png)
-2. Add people and pick a role. A Viewer can open and use the app. An Editor can also change it.
-![Share dialog with two people added and a role dropdown open showing Viewer and Editor options](/images/share-live-apps.png)
-3. Or open it to your organization. Under **General access**, turn on **Everyone in your organization can view**.
-![Share dialog's General access section with Everyone in your organization can view turned on](/images/general-access-live-apps.png)
+![Share dialog with the email field, user group and organization options, and the access list](/images/share-access-live-apps.png)
+2. Enter a person's name or email, choose **Viewer** or **Editor**, and select **Add**.
+3. Use **User group** to add a group, or **Everyone in your organization** to allow organization-wide viewing.
+4. Use the access list to review or change roles, then copy the app link.
+
+Share changes access immediately. Publishing controls which version viewers see. Sharing a draft with viewers does not make it available before its first publish. See [Publish or discard a draft](/live-apps/create-live-app#publish-or-discard-a-draft).
+
+Viewers can use the published app and filter their own view. Editors can change the app's draft. Sharing does not override the permissions on the underlying data.
 
 ## What each role can do
 
@@ -32,11 +35,11 @@ An app is interactive for everyone who can open it, and nothing you do while con
 
 - Filter. Use the app's filter controls to narrow what you see. Selections apply to your view only.
 - Dive deeper with Annotate. Point at a chart or number or ask about it. The conversation that opens is scoped to that element.
-- Ask in chat. The chat panel on the left carries the app as context. Ask it to explain what a view is showing, or take the analysis further with follow-up questions.
+- Ask in chat. If chat is enabled for viewers, open it to ask about the app's data or follow up on a chart or metric.
 - Scope an analysis in chat. Name the view or metric you mean, and the analysis runs on that data instead of the whole app.
 - Take the data with you. Every widget's menu has **Download data (CSV)**, and **Refresh data** re-runs the app's queries on demand.
 
-Changing the app itself, meaning its layout, text, and widgets, requires editor access. Data is scoped by each viewer's permissions, so the same app can show different numbers to different people. That is expected behavior, driven by row-level security. Everyone opens the same live version of the app. When an editor changes it, viewers see the change on their next load.
+Changing the app itself, meaning its layout, text, and widgets, requires editor access. Data is scoped by each viewer's permissions, so the same app can show different numbers to different people. That is expected behavior, driven by row-level security. Viewers see the latest published version. An editor must publish draft changes before viewers can see them.
 
 ## Governance notes
 
@@ -56,9 +59,75 @@ Sharing an app never bypasses sign-in or the security rules already on your data
 For the data alone, open any widget's menu and choose **Download data (CSV)**.
 ![Widget menu open with Download source data (CSV) highlighted below View data source](/images/download-csv-live-apps.png)
 
-Presentation apps support PowerPoint export. Open the presentation and choose **Export PPTX** in its presentation controls.
+### Download a Live App as PDF, Excel, or PowerPoint
 
-The downloaded deck is a copy of the presentation at export time. This option applies to presentation apps, regular app pages continue to offer **Download HTML**.
+Use a PDF report, Excel workbook, or PowerPoint deck when you need to share a file or continue working outside WisdomAI.
+
+An editor can ask app chat to add any of these download options to any Live App. The options need to be built into the app before viewers can use them. Their labels and layout depend on the app.
+
+Ask app chat to add PDF, Excel, or PowerPoint downloads to any Live App. In a presentation app that already offers PowerPoint export, use **Export PPTX** in its presentation controls.
+
+### Add a download option
+
+1. Open the app's builder chat.
+2. Name the format and explain what the file should contain.
+3. Review the generated download option.
+4. Set representative filters and download a test file. Check its contents and layout in the application that will use it.
+5. Publish the app so viewers can use the download.
+
+<Tabs>
+  <Tab title="PDF">
+    Example request:
+
+    *Add a Download PDF option with the headline metrics, current charts, active filters, and a short analysis.*
+
+    Open the PDF and check its pages, charts, and labels.
+
+    ![In-app PDF report preview for a selected region, with the filter label, headline metrics, chart, and table](/images/export-pdf-live-apps.png)
+  </Tab>
+  <Tab title="Excel">
+    Example request:
+
+    *Add a Download Excel button for this table. Put the filtered rows and column headers in an .xlsx workbook.*
+
+    Open the workbook in Excel or another spreadsheet app and check the rows, columns, values, and dates.
+
+    An ordinary table can stay a table in the Live App and produce a separate Excel workbook when downloaded.
+
+    ![In-app Excel workbook preview with dates, column headers, numeric values, and a total row](/images/export-excel-live-apps.png)
+  </Tab>
+  <Tab title="PowerPoint">
+    Example request:
+
+    *Add a Download PowerPoint option with a title slide, the main findings, and the current charts.*
+
+    Open the .pptx file and check slide layout, chart labels, and readability.
+
+    ![In-app PowerPoint preview showing slide 1 of a three-slide deck](/images/export-powerpoint-live-apps.png)
+  </Tab>
+</Tabs>
+
+### Download as a viewer
+
+1. Open the published app and apply the filters you need.
+2. Select its PDF, Excel, or PowerPoint download option.
+3. Open the downloaded file and check the selected period, filters, and contents before sharing it.
+
+The file is an offline copy based on the data and filters used to build it. It does not refresh when the Live App changes. Each person's download follows the data they can access in the app. Anyone receiving the file can see the data included in it.
+
+### Choose an export format
+
+| Need | Use |
+| --- | --- |
+| A report to read or print | PDF |
+| Rows and columns for further work | Excel |
+| A deck for a meeting or presentation | PowerPoint |
+| An interactive snapshot that opens in a browser | **Download HTML** from the app menu |
+| Source data from one widget | The widget's **Download data (CSV)** |
+
+<Note>
+  App definition export (**Export app (JSON)**) is separate. It moves an app between environments and does not produce reports, workbooks, or decks. See the next section.
+</Note>
 
 ## Move an app between environments
 

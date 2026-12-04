@@ -309,6 +309,8 @@
               "live-apps/overview",
               "live-apps/create-live-app",
               "live-apps/data-and-trust",
+              "live-apps/summaries",
+              "live-apps/brand-kit",
               "live-apps/share-and-access"
             ]
           }

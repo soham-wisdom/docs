@@ -1,0 +1,76 @@
+---
+title: Brand Kit for Live Apps
+sidebarTitle: Brand Kit
+boost: 3
+keywords: ['live app', 'live apps', 'brand kit', 'branding', 'theme', 'design']
+---
+
+Give new Live Apps a shared logo, colors, font, and design guidelines. Set up your organization's kit once so builders can reuse it across apps.
+
+An organization admin configures the kit. This guide covers one organization kit per workspace.
+
+<Note>
+  Brand Kit is in Beta. Access can depend on workspace enablement.
+</Note>
+
+## Set up the organization kit
+
+To set up the organization kit, follow these steps:
+
+1. Open **Settings** and choose **Brand Kit** under **Organization**.
+2. Choose **Bring in your brand**. If a kit already exists, use **Replace** to import a new design or **Edit** to adjust it.
+    ![Import options for brand files, an existing app, or an assistant-written brand kit](/images/brand-kit-import.png)
+3. Choose how to bring in the design.
+4. Review the imported settings and the sample app preview.
+5. Select **Save**.
+
+| Import route | What to do |
+| --- | --- |
+| Add brand files | Add a brand guide, design or theme files, or screenshots of your product. |
+| Start from an app | Select an existing Live App whose look you want to reuse. |
+| Have an assistant write it | Copy the provided prompt into your coding or chat assistant with your brand sources. Add the `brand-kit.md` file it produces. |
+
+<Note>
+  You can also choose **Build it manually** and enter the design settings directly.
+</Note>
+
+Importing fills in a draft for review. Nothing is saved until you select **Save**. When you replace an existing design, its colors, font, shape, chart colors, theme variables, and guidelines are replaced. Its name, logos, and images stay.
+
+After you save, the **Brand Kit** page shows the organization kit with its guidelines and a sample app preview. Use **Replace** to import a new design or **Edit** to adjust it.
+
+![Saved organization brand kit with its guidelines and a sample app preview](/images/brand-kit-overview.png)
+
+## Review the kit
+
+Check the logo for light backgrounds and add a dark-background version if needed. Review the primary and accent colors, chart colors, font, corners, and density. Use the light and dark previews to check the result.
+
+![Brand kit editor showing the logo, colors, and a live preview](/images/brand-kit-editor.png)
+
+Use **Guidelines** for short, specific design instructions. For example, describe heading capitalization, number formatting, or the tone of app text.
+
+The preview shows a sample app. Generated apps use the kit's styling, while their layouts depend on the app prompt.
+
+## Use the kit in a new app
+
+After the organization kit is saved and enabled, new Live Apps start with that design. Describe the app you need in the usual way. See [Create a Live App](/live-apps/create-live-app).
+
+## Apply an updated kit to an existing app
+
+Existing apps keep their saved look when the organization kit changes.
+
+Open an existing app's builder chat and ask:
+
+*Apply the latest organization brand kit to this app. Keep its data, calculations, and interactions.*
+
+Review the updated draft and publish it when ready. Viewers continue using the published version until you publish the changes. See [Publish or discard a draft](/live-apps/create-live-app#publish-or-discard-a-draft).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Create a Live App" icon="pencil" href="/live-apps/create-live-app">
+    Write a prompt and refine the result.
+  </Card>
+  <Card title="Live Apps overview" icon="diagram-project" href="/live-apps/overview">
+    What Live Apps are and what you can do with them.
+  </Card>
+</CardGroup>

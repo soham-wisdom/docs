@@ -52,6 +52,8 @@ A focused, specific prompt produces a more useful app than a generic one.
 - State hard limits in the prompt text, such as the exact date range. Do not rely on an attached file to carry them.
 - Say how the app should be organized if you have an opinion, such as sections, tabs, or a hero metric at the top.
 - Attach a reference image if you have a target look. WisdomAI uses attached images as visual reference during generation.
+- To follow your organization's design, set up a [Brand Kit](/live-apps/brand-kit). New apps start with its logo, colors, font, and guidelines.
+- To explain findings beside the data, ask for a [summary](/live-apps/summaries).
 - To build on a text analysis, such as tickets classified by team, describe it in the prompt. See [AI functions](/chat/ai-functions#reuse-the-analysis-in-a-dashboard-or-live-app).
 
 ## Refine the app
@@ -72,9 +74,51 @@ If an app fails to render after a change, editors see **Fix with AI**, which sen
 
 ## Publish or discard a draft
 
-An app can have unpublished changes. Editors can review the draft while viewers continue seeing the last published version.
+New Live Apps start as drafts. When you edit a published app, viewers keep using the last published version until you publish the changes.
 
-Choose **Publish** to make the draft available to viewers. Choose **Discard** to remove the unpublished changes and keep the published version.
+### Build and review changes
+
+Open the app as an editor. Use app chat to add a chart, table, summary, export option, or another change. Review the resulting draft and check its data and interactions.
+
+Use **Undo** and **Redo** in the app's three-dot menu to step through draft edits. These actions change the draft. Publishing makes the reviewed draft available to viewers.
+
+![App menu with Undo and Redo for draft edits, with Redo disabled because no edit was undone](/images/draft-undo-redo-live-apps.png)
+
+### Publish an app for the first time
+
+1. Use **Share** to give collaborators access. Editors can help build the draft. Viewers can open the app after it is published. See [Share a Live App and Manage Access](/live-apps/share-and-access).
+2. Select **Publish** and review the app. Under **Location**, change its folder if needed. If **Enable Chat** is available, choose whether viewers can ask questions in the app.
+3. Review any **Context learnings** offered by the builder, as described in [Publish an update](#publish-an-update).
+4. Select **Add a message** if you want to include a note for viewers.
+5. Select **Publish app**.
+
+### Publish an update
+
+1. Select **Publish** and review the draft changes under **Current version**.
+2. Review any **Context learnings**. Building an app can produce suggestions for reusable knowledge or reviewed queries. Open **Context learnings** in the Publish panel to review them.
+    
+    If you have permission to update domain context, inspect the suggestions and accept the ones you want to keep. You can discard a suggestion or choose **Decide later**.
+    <Note>
+      Publishing the app does not accept these suggestions. Nothing is added to domain context until an authorized reviewer accepts it.
+    </Note>
+3. Use **Add a message** to explain what changed.
+4. Select **Publish as v3**, or the next version number shown.
+
+![Publish panel with numbered steps: Publish button, Context learnings, message field, and Publish as v3 button](/images/publish-draft-live-apps.png)
+
+To remove draft edits and keep the published app, choose **Discard changes** and confirm.
+
+### Preview or restore a published version
+
+The Publish panel shows the live version and **Previous versions**. Open a version and select **Preview** to inspect it while viewers continue using the live app.
+
+To make an earlier version live again, publish that version or use **Rollback** from its preview and confirm. This creates a new published version with the earlier content and discards any open draft changes.
+
+### Unpublish or republish
+
+In **More publishing actions**, choose **Unpublish** and confirm to take the app offline for viewers. Editors can still open and edit it.
+
+To restore viewer access, select **Republish app**. If there is an open draft, republishing includes those changes.
 
 ## Switch views
 
@@ -114,6 +158,12 @@ Summary and text widgets are left out of migration. Review the new app for any c
 <CardGroup cols={2}>
   <Card title="See the Data Behind a Live App" icon="database" href="/live-apps/data-and-trust">
     Inspect widgets, read the SQL, and manage freshness.
+  </Card>
+  <Card title="Add Summaries to a Live App" icon="sparkles" href="/live-apps/summaries">
+    Explain findings beside your data, with references.
+  </Card>
+  <Card title="Make Live Apps Follow Your Design" icon="palette" href="/live-apps/brand-kit">
+    Set up a Brand Kit for new apps.
   </Card>
   <Card title="Share a Live App and Manage Access" icon="unlock" href="/live-apps/share-and-access">
     Roles, organization-wide sharing, and exports.
