@@ -365,6 +365,7 @@
             "pages": [
               "integrations/graphql-api/GraphQL-API",
               "integrations/graphql-api/graphql-primer",
+              "integrations/graphql-api/evaluation-sets",
               {
                 "group": "Objects",
                 "pages": [
@@ -396,6 +397,7 @@
                   "integrations/graphql-api/objects/domain-model",
                   "integrations/graphql-api/objects/domain-rls-config",
                   "integrations/graphql-api/objects/domain-web-search-config",
+                  "integrations/graphql-api/objects/evaluation-data-types",
                   "integrations/graphql-api/objects/filter-applied-state",
                   "integrations/graphql-api/objects/job-history",
                   "integrations/graphql-api/objects/join-input",
@@ -440,6 +442,15 @@
                     "pages": [
                       "integrations/graphql-api/queries/dashboard/dashboard",
                       "integrations/graphql-api/queries/dashboard/dashboards"
+                    ]
+                  },
+                  {
+                    "group": "Evaluation",
+                    "pages": [
+                      "integrations/graphql-api/queries/evaluation/eval-sets",
+                      "integrations/graphql-api/queries/evaluation/evaluation-runs",
+                      "integrations/graphql-api/queries/evaluation/evaluation-run",
+                      "integrations/graphql-api/queries/evaluation/evaluation-run-group"
                     ]
                   },
                   {
@@ -502,6 +513,18 @@
                       "integrations/graphql-api/mutations/domain/create-domain",
                       "integrations/graphql-api/mutations/domain/duplicate-domain",
                       "integrations/graphql-api/mutations/domain/update-data-sources"
+                    ]
+                  },
+                  {
+                    "group": "Evaluation",
+                    "pages": [
+                      "integrations/graphql-api/mutations/evaluation/create-eval-set",
+                      "integrations/graphql-api/mutations/evaluation/update-eval-set",
+                      "integrations/graphql-api/mutations/evaluation/delete-eval-set",
+                      "integrations/graphql-api/mutations/evaluation/set-eval-set-locked",
+                      "integrations/graphql-api/mutations/evaluation/run-evaluation",
+                      "integrations/graphql-api/mutations/evaluation/schedule-eval-set",
+                      "integrations/graphql-api/mutations/evaluation/pause-scheduled-eval"
                     ]
                   }
                 ]
