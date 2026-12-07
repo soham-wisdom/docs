@@ -55,7 +55,7 @@ export const PathCards = ({ step }) => {
     use: [
       {
         label: "Start here",
-        title: "Getting started for Explorers",
+        title: "Getting started for Business Users",
         description: "Ask your first question and turn the answer into a dashboard.",
         href: "/explorers/getting-started-explorers",
       },

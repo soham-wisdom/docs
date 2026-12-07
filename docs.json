@@ -176,7 +176,7 @@
             "group": "Chats",
             "pages": [
               {
-                "group": "Explorers",
+                "group": "Business Users",
                 "pages": [
                   "chat/overview",
                   "using-wisdom-ai-everyday/ask-better-questions",
@@ -208,7 +208,7 @@
             "group": "Dashboards",
             "pages": [
               {
-                "group": "Explorers",
+                "group": "Business Users",
                 "pages": [
                   "using-wisdom-ai-everyday/turn-answers-into-dashboards",
                   "explorers/chat-dashboard",
