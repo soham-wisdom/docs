@@ -176,6 +176,14 @@
             "group": "Chats",
             "pages": [
               {
+                "group": "Admins",
+                "pages": [
+                  "admins/using-wisdom-ai-everyday/command-palette",
+                  "using-wisdom-ai-everyday/work-with-csv-files",
+                  "using-wisdom-ai-everyday/request-help-from-admins"
+                ]
+              },
+              {
                 "group": "Business Users",
                 "pages": [
                   "chat/overview",
@@ -193,20 +201,20 @@
                     ]
                   }
                 ]
-              },
-              {
-                "group": "Admins",
-                "pages": [
-                  "admins/using-wisdom-ai-everyday/command-palette",
-                  "using-wisdom-ai-everyday/work-with-csv-files",
-                  "using-wisdom-ai-everyday/request-help-from-admins"
-                ]
               }
             ]
           },
           {
             "group": "Dashboards",
             "pages": [
+              {
+                "group": "Admins",
+                "pages": [
+                  "improve-wisdom-ai-responses/build-dashboards",
+                  "using-wisdom-ai-everyday/share-dashboards-and-set-access-control",
+                  "using-wisdom-ai-everyday/schedule-dashboards-notifications"
+                ]
+              },
               {
                 "group": "Business Users",
                 "pages": [
@@ -219,14 +227,6 @@
                   "dashboards/dashboard-versioning",
                   "dashboards/chat-filters",
                   "dashboards/cached-data"
-                ]
-              },
-              {
-                "group": "Admins",
-                "pages": [
-                  "improve-wisdom-ai-responses/build-dashboards",
-                  "using-wisdom-ai-everyday/share-dashboards-and-set-access-control",
-                  "using-wisdom-ai-everyday/schedule-dashboards-notifications"
                 ]
               }
             ]
