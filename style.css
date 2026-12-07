@@ -220,6 +220,24 @@ div.card:hover [data-component-part="card-title"] {
 .wai-feature-grid a:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,32,122,.25); }
 .wai-feature-grid img { display: block; width: 100%; height: auto; margin: 0; border-radius: .6rem; }
 
+/* Home carousel (Start here + How WisdomAI works) */
+.wai-carousel { margin: 1.5rem 0 2rem; }
+.wai-carousel-viewport { overflow: hidden; border-radius: .6rem; }
+.wai-carousel-track { display: flex; transition: transform .35s ease; }
+.wai-carousel-slide { flex: 0 0 100%; min-width: 0; height: 0; overflow: hidden; }
+.wai-carousel-slide.active { height: auto; overflow: visible; }
+.wai-carousel-track { align-items: flex-start; }
+.wai-carousel-slide .wai-feature-grid { margin: 0; }
+.wai-carousel-nav { display: flex; align-items: center; justify-content: center; gap: .9rem; margin-top: .9rem; }
+.wai-carousel-arrow { width: 2rem; height: 2rem; border-radius: 9999px; border: 1.5px solid #5b52ff; background: transparent; color: #5b52ff; font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.dark .wai-carousel-arrow { border-color: #a5a0ff; color: #a5a0ff; }
+.wai-carousel-arrow:hover { background: #5b52ff; color: #fff; }
+.wai-carousel-dots { display: flex; gap: .5rem; }
+.wai-carousel-dots .dot { width: .6rem; height: .6rem; padding: 0; border-radius: 9999px; border: none; background: #d4d4d8; cursor: pointer; }
+.dark .wai-carousel-dots .dot { background: #52525b; }
+.wai-carousel-dots .dot.active { background: #5b52ff; width: 1.4rem; }
+@media (prefers-reduced-motion: reduce) { .wai-carousel-track { transition: none; } }
+
 /* Product spotlight cards: compact, 4 across on desktop, two-tone illustration */
 .wai-cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
 .wai-cap { border-radius: .5rem; border: 1px solid #e4e4e7; overflow: hidden; background: #fff; --s: #2a2475; --f: #ffffff; --a: #5b52ff; }
