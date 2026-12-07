@@ -6,38 +6,52 @@ keywords: ["what is wisdomai", "overview", "home", "introduction"]
 
 WisdomAI lets you ask questions about your business data in plain language and get back answers, charts, dashboards, and apps. Every answer is grounded in the context your data team defines: what your tables mean, how your metrics are calculated, and who is allowed to see what.
 
+export const HomeCarousel = () => {
+  const [i, setI] = useState(0);
+  const slides = [
+    <div key="a" className="wai-feature-grid">
+      <a href="/getting-started/connect-data-sources/supported-data-sources">
+        <img noZoom src="/images/home/card-light.svg" alt="Connect data and ask your first question. Learn more about supported data sources." />
+      </a>
+      <a href="/getting-started/how-wisdom-ai-works">
+        <img noZoom src="/images/home/card-dark.svg" alt="See how WisdomAI turns questions into answers. Learn more about how WisdomAI works." />
+      </a>
+    </div>,
+    <div key="c">
+      <video src="/videos/what-does-wisdomai-do-light.mp4" autoPlay loop muted playsInline aria-label="Video showing how WisdomAI turns questions about your data into answers, dashboards, and apps." className="w-full rounded-xl dark:hidden" />
+      <video src="/videos/what-does-wisdomai-do.mp4" autoPlay loop muted playsInline aria-label="Video showing how WisdomAI turns questions about your data into answers, dashboards, and apps." className="w-full rounded-xl hidden dark:block" />
+    </div>,
+  ];
+  const labels = ["Start here", "How WisdomAI works"];
+  const n = slides.length;
+  const go = (k) => setI((k + n) % n);
+  return (
+    <div className="wai-carousel" role="region" aria-roledescription="carousel" aria-label="Start here and How WisdomAI works">
+      <div className="wai-carousel-viewport">
+        <div className="wai-carousel-track" style={{ transform: `translateX(-${i * 100}%)` }}>
+          {slides.map((s, k) => (
+            <div className={k === i ? "wai-carousel-slide active" : "wai-carousel-slide"} key={k} role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}: ${labels[k]}`} aria-hidden={k !== i}>
+              {s}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="wai-carousel-nav">
+        <button type="button" className="wai-carousel-arrow" aria-label="Previous slide" onClick={() => go(i - 1)}>‹</button>
+        <div className="wai-carousel-dots">
+          {labels.map((l, k) => (
+            <button type="button" key={k} className={k === i ? "dot active" : "dot"} aria-label={`Go to slide ${k + 1}: ${l}`} aria-current={k === i} onClick={() => go(k)} />
+          ))}
+        </div>
+        <button type="button" className="wai-carousel-arrow" aria-label="Next slide" onClick={() => go(i + 1)}>›</button>
+      </div>
+    </div>
+  );
+};
+
 ## Start here
 
-<div className="wai-feature-grid">
-  <a href="/getting-started/connect-data-sources/supported-data-sources">
-    <img noZoom src="/images/home/card-light.svg" alt="Connect data and ask your first question. Learn more about supported data sources." />
-  </a>
-  <a href="/getting-started/how-wisdom-ai-works">
-    <img noZoom src="/images/home/card-dark.svg" alt="See how WisdomAI turns questions into answers. Learn more about how WisdomAI works." />
-  </a>
-</div>
-
-## How WisdomAI works
-
-<video
-  src="/videos/what-does-wisdomai-do-light.mp4"
-  autoPlay
-  loop
-  muted
-  playsInline
-  aria-label="Video showing how WisdomAI turns questions about your data into answers, dashboards, and apps."
-  className="w-full rounded-xl dark:hidden"
-/>
-
-<video
-  src="/videos/what-does-wisdomai-do.mp4"
-  autoPlay
-  loop
-  muted
-  playsInline
-  aria-label="Video showing how WisdomAI turns questions about your data into answers, dashboards, and apps."
-  className="w-full rounded-xl hidden dark:block"
-/>
+<HomeCarousel />
 
 ## Product spotlight
 
