@@ -15,7 +15,11 @@ This page describes the User object that represents a user account in WisdomAI.
 </ParamField>
 
 <ParamField path="name" type="String!" required>
-  The user's display name.
+  The user's name. Shown in the **Name** column of the admin Users screen.
+</ParamField>
+
+<ParamField path="isNameEditable" type="Boolean!" required>
+  Whether you can change the user's name with [updateUserName](/integrations/graphql-api/mutations/user/update-user-name). It is `false` when the name comes from the user's identity provider (SSO or SCIM).
 </ParamField>
 
 <ParamField path="profilePicture" type="String!" required>

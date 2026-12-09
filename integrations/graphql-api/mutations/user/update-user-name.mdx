@@ -1,0 +1,102 @@
+---
+title: "Update User Name"
+---
+
+The `updateUserName` mutation sets the name of an existing user. Use it to change a name after the user is created, because [`createUsers`](/integrations/graphql-api/mutations/user/create-users) does not change the name of a user that already exists.
+
+## Signature
+
+```graphql
+updateUserName(userId: ID!, name: String!, workspaceID: ID): UpdateUserNameResponse!
+```
+
+## Arguments
+
+<ParamField path="userId" type="ID!" required>
+  The ID of the user to rename. Use [listUsers](/integrations/graphql-api/queries/user/list-users) to find user IDs.
+</ParamField>
+
+<ParamField path="name" type="String!" required>
+  The new name. It can't be blank.
+</ParamField>
+
+<ParamField path="workspaceID" type="ID">
+  The user's workspace. Required for multi-workspace deployments.
+</ParamField>
+
+<Note>
+  The caller needs permission to manage users in the workspace, and the user must belong to that workspace.
+</Note>
+
+<Warning>
+  The mutation fails when the user's name comes from their identity provider (SSO or SCIM). The `isNameEditable` field on the [User](/integrations/graphql-api/objects/user) object shows whether the name can be changed.
+</Warning>
+
+## Response
+
+<ParamField path="status" type="ResponseStatus!">
+  Indicates whether the operation succeeded. See [ResponseStatus](/integrations/graphql-api/objects/response-status).
+</ParamField>
+
+## Usage example
+
+```graphql
+mutation UpdateUserName($userId: ID!, $name: String!, $workspaceID: ID) {
+  updateUserName(userId: $userId, name: $name, workspaceID: $workspaceID) {
+    status {
+      code
+      message
+    }
+  }
+}
+```
+
+<RequestExample>
+
+```bash Request
+curl -s -X POST \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <access_token>" \
+  -d '{
+    "query": "mutation UpdateUserName($userId: ID!, $name: String!, $workspaceID: ID) { updateUserName(userId: $userId, name: $name, workspaceID: $workspaceID) { status { code message } } }",
+    "variables": {
+      "userId": "user_abc123",
+      "name": "Alice Smith",
+      "workspaceID": "workspace_123"
+    }
+  }' \
+  https://{ACCOUNT}.askwisdom.ai/graphql
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json Success
+{
+  "data": {
+    "updateUserName": {
+      "status": {
+        "code": "OK",
+        "message": "User name updated successfully"
+      }
+    }
+  }
+}
+```
+
+</ResponseExample>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Create users" icon="user-plus" href="/integrations/graphql-api/mutations/user/create-users">
+    Provision users and set their names at creation
+  </Card>
+  <Card title="List users" icon="users" href="/integrations/graphql-api/queries/user/list-users">
+    Find user IDs
+  </Card>
+  <Card title="User" icon="user" href="/integrations/graphql-api/objects/user">
+    Fields on the User object, including isNameEditable
+  </Card>
+</CardGroup>
