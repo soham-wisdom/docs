@@ -19,7 +19,7 @@ This page describes the User object that represents a user account in WisdomAI.
 </ParamField>
 
 <ParamField path="isNameEditable" type="Boolean!" required>
-  Whether you can change the user's name with [updateUserName](/integrations/graphql-api/mutations/user/update-user-name). It is `false` when the name comes from the user's identity provider (SSO or SCIM).
+  Whether you can change the user's name with [updateUserName](/integrations/graphql-api/mutations/user/update-user-name). It is `false` when the user's identity provider (SSO or SCIM) manages the name. In that case, `updateUserName` returns an error if the new name differs from the current name. Sending the current name succeeds.
 </ParamField>
 
 <ParamField path="profilePicture" type="String!" required>

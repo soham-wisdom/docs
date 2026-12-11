@@ -29,14 +29,22 @@ updateUserName(userId: ID!, name: String!, workspaceID: ID): UpdateUserNameRespo
 </Note>
 
 <Warning>
-  The mutation fails when the user's name comes from their identity provider (SSO or SCIM). The `isNameEditable` field on the [User](/integrations/graphql-api/objects/user) object shows whether the name can be changed.
+  If the user's name is managed by their identity provider (SSO or SCIM), the mutation returns no data and the `errors` array contains an error when the new name differs from the current name. If you send the name the user already has, the mutation succeeds. The `isNameEditable` field on the [User](/integrations/graphql-api/objects/user) object shows whether the name can be changed.
 </Warning>
 
 ## Response
 
 <ParamField path="status" type="ResponseStatus!">
-  Indicates whether the operation succeeded. See [ResponseStatus](/integrations/graphql-api/objects/response-status).
+  Indicates whether the operation succeeded. See [ResponseStatus](/integrations/graphql-api/objects/response-status). On success, `code` is `OK` and `message` is empty.
 </ParamField>
+
+## Errors
+
+The mutation returns these error messages:
+
+- **Blank name:** `Name cannot be empty`
+- **User outside the workspace:** `User is not a member of this organization`
+- **Name managed by your identity provider:** `Your identity provider manages this name. Update it in your identity provider.` This error occurs only when the requested name differs from the current name.
 
 ## Usage example
 
@@ -78,10 +86,20 @@ curl -s -X POST \
     "updateUserName": {
       "status": {
         "code": "OK",
-        "message": "User name updated successfully"
+        "message": ""
       }
     }
   }
+}
+```
+
+```json Error (identity provider)
+{
+  "errors": [
+    {
+      "message": "Your identity provider manages this name. Update it in your identity provider."
+    }
+  ]
 }
 ```
 
