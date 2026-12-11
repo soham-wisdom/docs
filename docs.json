@@ -505,6 +505,7 @@
                     "group": "User",
                     "pages": [
                       "integrations/graphql-api/mutations/user/create-users",
+                      "integrations/graphql-api/mutations/user/update-user-name",
                       "integrations/graphql-api/mutations/user/set-user-attributes",
                       "integrations/graphql-api/mutations/user/delete-users-from-workspace"
                     ]
