@@ -33,7 +33,18 @@ The process combines health assessments with actionable recommendations to help 
 
 ## View and filter suggestions
 
-Open a domain and select the **Health** tab. Suggestions are listed in groups, sorted by priority from High to Low. Priority counts at the top of the tab show how many suggestions there are at each priority, and the **Origin**, **Fix**, **Type**, and **Status** filters help you narrow the list.
+Open a domain and select the **Health** tab. Suggestions are listed in groups, sorted by priority from High to Low. Priority counts at the top of the tab show how many suggestions there are at each priority, and the **Origin**, **Fix**, **Type**, and **Status** filters help you narrow the list. Select the filter icon to show them.
+
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/domain-health-01-priority-groups.png"
+      alt="The Health tab, showing the priority counts, the filter and search controls, the Run Analysis button, and the issue groups"
+      lightAlt="The Health tab, showing the priority counts, the filter and search controls, the Run Analysis button, and the issue groups"
+      darkAlt="The Health tab, showing the priority counts, the filter and search controls, the Run Analysis button, and the issue groups"
+    />
+  </Frame>
+</div>
 
 Each suggestion has a priority:
 
@@ -53,49 +64,112 @@ Suggestions are grouped into the following issue groups. Each group shows its pr
 | **Out of date with the schema** | Context that no longer matches the domain's schema. |
 | **Unused schema** | Schema items that aren't being used. |
 
-{/* REVIEW (Jason): Verified in the video: the five groups and their order, the priority count row, the "Showing 17 of 17" text, and the group summaries (User-facing and Proactive). The descriptions of Explorer requests, Missing context and Duplicate context are supported by the example rows and summaries ("From Priya K. · Explorer", "2 gaps · 9 conversations", "1 pair"). The descriptions of Out of date with the schema and Unused schema are still inferred from the names, so please provide the official definitions. Also confirm: (a) what User-facing and Proactive mean (they aren't explained on this page); (b) that the priority table above, carried over from the pre-redesign page, still applies, and whether each group always has the same priority (the video shows Explorer requests and Missing context as High, Duplicate context and Out of date with the schema as Medium, and Unused schema as Low). */}
+Not every group is always shown, and other groups, such as **Unreliable reviewed queries**, can also appear.
+
+{/* REVIEW (Jason): Verified in the video: the five groups and their order, the priority count row, the "Showing 17 of 17" text, and the group summaries (User-facing and Proactive). The descriptions of Explorer requests, Missing context and Duplicate context are supported by the example rows and summaries ("From Priya K. · Explorer", "2 gaps · 9 conversations", "1 pair"). The descriptions of Out of date with the schema and Unused schema are still inferred from the names, so please provide the official definitions. Also confirm: (a) what User-facing and Proactive mean (they aren't explained on this page); (b) that the priority table above, carried over from the pre-redesign page, still applies. Update from the new screenshots: a group's priority isn't always the same. Out of date with the schema is Medium (3) in the first screenshot but High (3) in the Auto-fixed screenshot (the video showed Explorer requests and Missing context as High, Duplicate context and Out of date with the schema as Medium, and Unused schema as Low). (c) The Auto-fixed screenshot also shows a sixth group, Unreliable reviewed queries (High, Proactive, 1 item), which isn't in the table above. Please provide its definition, and confirm when each group appears. The first screenshot is the only one that shows five groups, so the sentence under the table says only that not every group is always shown. */}
 
 To find the suggestions you want to act on:
 
 1. Select a priority in the counts at the top of the tab, such as **High**, to show only suggestions with that priority.
-2. Use the **Type** filter to narrow the list by suggestion type: **Clarifications**, **Reviewed queries**, **Knowledge**, **Context gaps**, **Tables**, **Columns**, **Metrics**, or **Joins**. These options are separate from the issue groups listed above.
+2. Use the **Type** filter to narrow the list by suggestion type: **Clarifications**, **Reviewed queries**, **Knowledge**, **Context gaps**, **Tables**, **Columns**, **Metrics**, or **Joins**. Each option shows how many suggestions match it. These options are separate from the issue groups listed above.
 3. Use the **Fix** filter to find suggestions with fixes ready, those needing your input, or those waiting for the next run.
 4. Use the **Status** filter to view suggestions that haven't been reviewed, have been accepted, or have been declined.
+
+<div style={{ width: "100%", maxWidth: "560px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/domain-health-02-type-filter.png"
+      alt="The Health tab with the filters open and the Type menu showing Clarifications, Reviewed queries, Knowledge, Context gaps, Tables, Columns, Metrics, and Joins, each with a suggestion count"
+      lightAlt="The Health tab with the filters open and the Type menu showing Clarifications, Reviewed queries, Knowledge, Context gaps, Tables, Columns, Metrics, and Joins, each with a suggestion count"
+      darkAlt="The Health tab with the filters open and the Type menu showing Clarifications, Reviewed queries, Knowledge, Context gaps, Tables, Columns, Metrics, and Joins, each with a suggestion count"
+    />
+  </Frame>
+</div>
+
 5. Select a group to expand it and see its individual suggestions. Each suggestion shows its title, the type of change it proposes (for example, **Add reviewed query** or **Add knowledge**), where it came from, and a **Review** button.
 
-{/* REVIEW (Jason): In the video, selecting High hides the Medium and Low groups, which is how step 1 was written. The video doesn't show the filters. Confirmed from the updated UI: the Health tab has four filters, Origin, Fix, Type, and Status. Fix options: All, With fixes ready, Needs your input, Waiting on next run. Status options: Not reviewed, Accepted, Declined. Type options: Clarifications, Reviewed queries, Knowledge, Context gaps, Tables, Columns, Metrics, Joins. Steps 2 to 4 describe the Type, Fix, and Status filters from these labels. Still to confirm: (a) the Origin filter's options and meaning (it isn't described on this page yet); (b) what each Type option means, and how the options relate to the issue groups and to the change types shown on each suggestion, such as Add reviewed query and Add knowledge; (c) what "Needs your input" and "Waiting on next run" mean exactly; (d) where accepted and declined suggestions appear when Status is set, since this page says an accepted suggestion is removed from its group and from the priority counts, and what the default Status view is; (e) whether more than one option can be selected in a filter, and whether the priority counts and the four filters can be combined; (f) how to clear a priority filter and what the search control opens. The text under "Showing" stayed at 17 of 17 after High was selected, so please confirm that counter. */}
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/domain-health-03-expanded-group.png"
+      alt="The Explorer requests group expanded, listing each suggestion with its priority, title, change type, requester, and a Review button"
+      lightAlt="The Explorer requests group expanded, listing each suggestion with its priority, title, change type, requester, and a Review button"
+      darkAlt="The Explorer requests group expanded, listing each suggestion with its priority, title, change type, requester, and a Review button"
+    />
+  </Frame>
+</div>
 
-> **[Screenshot pending: Redesigned Health tab with priority filters and grouped issues]**
-
-> **[Screenshot pending: Expanded issue group showing individual suggestions]**
+{/* REVIEW (Jason): In the video, selecting High hides the Medium and Low groups, which is how step 1 was written. The video doesn't show the filters. Confirmed from the updated UI and the new screenshots: the Health tab has four filters, Origin, Fix, Type, and Status, which appear when you select the filter icon (it shows a count badge, and a Clear link sits next to the suggestion count). Fix options: All, With fixes ready, Needs your input, Waiting on next run. Status options: Not reviewed, Accepted, Declined. Type options: Clarifications, Reviewed queries, Knowledge, Context gaps, Tables, Columns, Metrics, Joins, and the Type menu shows how many suggestions match each option (in the screenshot: All 18, Reviewed queries 5, Knowledge 7, Context gaps 2, Columns 4, the others 0). In that screenshot Status is set to Not reviewed and the other three filters to All, which suggests Not reviewed is the default view; please confirm. Steps 2 to 4 describe the Type, Fix, and Status filters from these labels. Still to confirm: (a) the Origin filter's options and meaning (its menu isn't shown in any screenshot, and it isn't described on this page yet); (b) what each Type option means, and how the options relate to the issue groups and to the change types shown on each suggestion, such as Add reviewed query and Add knowledge; (c) what "Needs your input" and "Waiting on next run" mean exactly; (d) where accepted and declined suggestions appear when Status is set, since this page says an accepted suggestion disappears from the pending list; (e) whether more than one option can be selected in a filter, and whether the priority counts and the four filters can be combined; (f) how to clear a priority filter, whether Clear resets the filters as well, and what the search control opens (the Auto-fixed screenshot shows a "Search suggestions" field and no priority counts); (g) the counter: the screenshots read "18 suggestions" and "Showing 7 of 13", where the video read "Showing 17 of 17" and stayed at 17 of 17 after High was selected. Please confirm what each form of the counter means. */}
 
 ## Review a suggestion
 
 To review a suggestion:
 
 1. In the **Health** tab, expand an issue group and click **Review** on a suggestion. A drawer opens on the right side of the page.
-2. Inspect the reason for the suggestion and any proposed SQL or context changes. For a suggested Reviewed Query, for example, the drawer shows who requested it, why it's suggested, and the suggested SQL.
+2. Inspect the reason for the suggestion and any proposed SQL or context changes. What the drawer shows depends on the suggestion type. For an Explorer request, for example, it shows who requested the suggestion, their question, and the suggested SQL. For a suggestion that updates a reviewed query, it shows why it's suggested and a SQL diff.
 3. Click **Accept** or **Decline** at the bottom of the drawer.
 
 The top of the drawer shows the suggestion type and priority, and your position in the list, with arrows on either side.
 
+<div style={{ width: "100%", maxWidth: "680px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/domain-health-04-review-drawer.png"
+      alt="The review drawer for an Explorer query request, showing who requested it, the question, the suggested SQL, and the Decline and Accept buttons"
+      lightAlt="The review drawer for an Explorer query request, showing who requested it, the question, the suggested SQL, and the Decline and Accept buttons"
+      darkAlt="The review drawer for an Explorer query request, showing who requested it, the question, the suggested SQL, and the Decline and Accept buttons"
+    />
+  </Frame>
+</div>
+
 When you accept a suggestion, the drawer closes, the suggestion disappears from the pending list, and the priority counts are updated. The **Status** filter also includes an **Accepted** option.
 
-> **[Screenshot pending: Review drawer showing a suggested Reviewed Query with its SQL]**
+SQL diffs stay collapsed until you open them. When expanded, the diff shows the **Current** SQL next to the **Suggested** SQL, with removed parts in red and added parts in green. Select **Hide** to collapse it again.
 
-SQL diffs stay collapsed until you open them.
+<div style={{ width: "100%", maxWidth: "680px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/domain-health-05-sql-diff.png"
+      alt="The review drawer for an Update reviewed query suggestion, with the reason and an expanded SQL diff comparing the current and suggested SQL"
+      lightAlt="The review drawer for an Update reviewed query suggestion, with the reason and an expanded SQL diff comparing the current and suggested SQL"
+      darkAlt="The review drawer for an Update reviewed query suggestion, with the reason and an expanded SQL diff comparing the current and suggested SQL"
+    />
+  </Frame>
+</div>
 
-> **[Screenshot pending: SQL diff expanded in the review drawer]**
-
-{/* REVIEW (Jason): Verified in the video (Explorer request > Net revenue by region for last quarter): the Review button on each suggestion, the right-hand drawer with the type and priority, the title, Requested by, Why, and Suggested reviewed query sections, the position indicator with arrows, the close button, and the Decline and Accept buttons at the bottom. After Accept, the drawer closes, the row briefly turns green, then disappears, and High drops from 10 to 9 in the priority row and from 8 to 7 in the group. No confirmation dialog or message is shown. Not verified: (a) what the arrows in the drawer do (they probably move between suggestions, which would fit "1 of 10" matching High 10); (b) the drawer layout for suggestion types other than a reviewed query (for example, Add knowledge, Missing context, or schema suggestions) and whether "Requested by" and "Why" appear for them; (c) what Decline does on screen; (d) two claims from the pre-redesign page, which weren't shown and were removed from the page body pending confirmation: that accepting a suggestion applies the change and it takes effect on the next query, and that declining a suggestion dismisses it for 90 days. (The FAQ still says an accepted suggestion takes effect on the next query.) The Status filter confirms that accepted and declined suggestions can be viewed, but it doesn't verify the 90-day dismissal or what Decline does on screen. The paragraph on accepting a suggestion (the drawer closes, the suggestion disappears from the pending list, the priority counts update, and the Status filter has an Accepted option) should be confirmed in an environment with actual suggestions. (e) The drawer in the video has no SQL diff. Confirm which suggestion types show a diff and how it's opened. */}
+{/* REVIEW (Jason): Verified in the video (Explorer request > Net revenue by region for last quarter): the Review button on each suggestion, the right-hand drawer with the type and priority, the title, Requested by, Why, and Suggested reviewed query sections, the position indicator with arrows, the close button, and the Decline and Accept buttons at the bottom. After Accept, the drawer closes, the row briefly turns green, then disappears, and High drops from 10 to 9 in the priority row and from 8 to 7 in the group. No confirmation dialog or message is shown. Confirmed from the new screenshots: the drawer layout depends on the type. An Explorer query request shows Requested by (name and date), the Question, and the SQL in an editor with Run, Ask AI, and Format buttons and a Result line ("Not run yet"), with no Why section. An Update reviewed query suggestion (Beta) shows the reviewed query title, Why, an SQL diff with Hide, and "Detected by the continuous context management agent" with a date. The diff shows Current and Suggested side by side, with a summary of what was removed and added. The position indicator reads "6 of 18" in one drawer and "1 of 3" in the other. Not verified: (a) what the arrows do and what the position counts (the whole filtered list or the group); (b) the drawer layout for other types, such as Add knowledge, Missing context, and schema suggestions; (c) what Decline does on screen; (d) two claims from the pre-redesign page, which weren't shown and were removed from the page body pending confirmation: that accepting a suggestion applies the change and it takes effect on the next query, and that declining a suggestion dismisses it for 90 days. (The Self-Improving Context page on main says automatic fixes skip any fix an admin declined on the same item in the last 90 days, which may support the 90-day claim, but its FAQ says an undone fix isn't suggested again, with no time limit. Please confirm the actual behavior.) (The FAQ still says an accepted suggestion takes effect on the next query.) The Status filter confirms that accepted and declined suggestions can be viewed, but it doesn't verify the 90-day dismissal or what Decline does on screen. The paragraph on accepting a suggestion (the drawer closes, the suggestion disappears from the pending list, the priority counts update, and the Status filter has an Accepted option) should be confirmed in an environment with actual suggestions. (e) Whether the SQL diff is collapsed by default (the screenshot shows it expanded, with Hide), which other suggestion types show a diff, and what the Run, Ask AI, and Format buttons and the pencil icon next to the question do, including whether edits are kept when you accept. */}
 
 ## Automatic fixes
 
-Some fixes can be applied automatically and appear alongside suggestions awaiting review. You can undo an automatic fix.
+Some fixes are applied automatically by the continuous context management agent. When fixes have been applied, they are listed in the **Auto-fixed** section (labeled Beta), above the groups of suggestions awaiting review. Each fix shows its title, its date, the type of change (for example, **Update knowledge** or **Update reviewed query**), and a short summary of the change.
 
-> **[Screenshot pending: Automatic fixes shown alongside suggestions waiting for review, with the Undo action]**
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/domain-health-06-auto-fixed.png"
+      alt="The Auto-fixed section at the top of the Health tab, listing four applied fixes with an Undo button for each and an Undo all button"
+      lightAlt="The Auto-fixed section at the top of the Health tab, listing four applied fixes with an Undo button for each and an Undo all button"
+      darkAlt="The Auto-fixed section at the top of the Health tab, listing four applied fixes with an Undo button for each and an Undo all button"
+    />
+  </Frame>
+</div>
 
-{/* REVIEW (Jason): Automatic fixes, Undo, and collapsed SQL diffs come from your summary. None of them appear in the launch video, so nothing on this page describes where they appear or how they work. Please confirm: (a) which fixes are applied automatically and whether this is configurable; (b) where the Undo action appears, whether it needs confirmation, and what it reverts (for example, whether the related suggestion returns to the review list); (c) that the priority and type filters apply to automatic fixes as well as to suggestions waiting for review. The Fix filter (All, With fixes ready, Needs your input, Waiting on next run) is confirmed in the UI, but how it relates to automatic fixes and Undo isn't, so nothing here assumes it does. */}
+You can undo an automatic fix. Select **Undo** next to a fix you don't want, and a confirmation dialog opens. The one shown here, for an **Update knowledge** fix, states that the change is reverted and the fix is declined, so Health won't propose it again. Select **Undo** to confirm. The section header also has an **Undo all** button.
+
+<div style={{ width: "100%", maxWidth: "560px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/domain-health-07-undo-dialog.png"
+      alt="The Undo confirmation dialog for an Update knowledge fix, stating that the change is reverted and the fix is declined, with Cancel and Undo buttons"
+      lightAlt="The Undo confirmation dialog for an Update knowledge fix, stating that the change is reverted and the fix is declined, with Cancel and Undo buttons"
+      darkAlt="The Undo confirmation dialog for an Update knowledge fix, stating that the change is reverted and the fix is declined, with Cancel and Undo buttons"
+    />
+  </Frame>
+</div>
+
+For how automatic fixes are tested and applied, when **Undo** isn't available, and how to turn them on or off, see [Self-Improving Context](/setting-up-wisdom-ai/manage-domains/self-improving-context).
+
+{/* REVIEW (Jason): Automatic fixes and Undo don't appear in the launch video. Confirmed from the new screenshots: the Auto-fixed group (Beta) appears above the groups of suggestions, with the text "The continuous context management agent made these improvements to your context. Undo any you don't want.", an "Applied 4 fixes" count, an Undo all button, and an Undo button and an unlabeled icon button on each fix. The fix types shown are Update knowledge and Update reviewed query. The Undo confirmation for an Update knowledge fix says "The change is reverted and the fix is declined, so Health won't propose it again." The page says this only for that fix type. Cross-check with the Self-Improving Context page on main (not on this branch): it describes the same Auto-fixed card, Undo, Undo all, and the same dialog text. It also says the card appears after a fix is applied, that the icon next to Undo opens the change in the review drawer, that Undo is unavailable when someone edited the item afterward or when you have view-only access, and that the feature can be turned off per workspace and per domain. This page now links to it and doesn't repeat those details. Terminology differs: that page says "card", and this page says "section" to avoid confusion with the issue groups. Please pick one. That page also calls the feature Self-Improving Context, while the UI text says "continuous context management agent" (and the Health dimensions above mention a Context Quality Agent). Please confirm these are the same feature and which name to use here. Not confirmed: (a) whether the dialog says the same for Update reviewed query fixes and for Undo all (that page says Undo "declines the recommendation" for any change, but its dialog screenshot is for an Update knowledge fix, so this page states it only for that fix type); (b) whether an undone fix appears under the Declined status, and how its 90-day rule (see the Review a suggestion comment) applies; (c) whether the priority, type, Fix, and Status filters apply to auto-fixed items, and how the "Showing 7 of 13" counter treats them. The Fix filter (All, With fixes ready, Needs your input, Waiting on next run) is confirmed in the UI, but how it relates to automatic fixes and Undo isn't, so nothing here assumes it does. */}
 
 ## Target users
 
@@ -134,7 +208,7 @@ Domain Health is available to:
   </Accordion>
 </AccordionGroup>
 
-{/* REVIEW (Jason): The FAQ answers are carried over from the pre-redesign page, with only the tab name ("Health tab") and the word "suggestion" updated. Not confirmed for the redesign: (a) accepting a suggestion applies the change on the next query (also stated in "Review a suggestion"); (b) weekly automated runs, per account and per domain; (c) how context quality is measured and what happens when a domain has no Reviewed Queries; (d) the schema quality versus context quality definitions; (e) MCP data source support; (f) the Learning chip and the production-ready threshold. Nothing was removed pending confirmation. */}
+{/* REVIEW (Jason): The FAQ answers are carried over from the pre-redesign page, with only the tab name ("Health tab") and the word "suggestion" updated. Not confirmed for the redesign: (a) accepting a suggestion applies the change on the next query (also stated in "Review a suggestion"); (b) weekly automated runs, per account and per domain; (c) how context quality is measured and what happens when a domain has no Reviewed Queries; (d) the schema quality versus context quality definitions; (e) MCP data source support; (f) the Learning chip and the production-ready threshold. Nothing was removed pending confirmation. Recommendation for (a): the redesigned Review a suggestion section no longer makes this claim, because the redesign doesn't show it, while this FAQ answer still states it as fact ("Yes. The change takes effect on the next query."). Unless Jason confirms it, remove that sentence before publishing and keep only what is confirmed (an accepted suggestion leaves the pending list). For (b): the Self-Improving Context page on main says Scheduled runs run twice a month by default, with a custom schedule, which differs from "weekly" here. Please confirm the default and whether weekly is a custom option. */}
 
 ## Next steps
 
