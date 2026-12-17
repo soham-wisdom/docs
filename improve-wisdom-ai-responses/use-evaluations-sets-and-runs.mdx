@@ -1,201 +1,217 @@
 ---
-title: "Use Evaluations Sets and Runs"
+title: "Use Evaluation Sets and Runs"
 ---
 
-This article describes the concepts of Evaluation Sets and Evaluation Runs, which are tools used to test and validate your AI's domain performance.
+Create and run Evaluation Sets to test how accurately your domain converts natural language questions into database queries, leveraging your domain's context and data. Review evaluation results, identify failing questions, and investigate issues to improve accuracy.
 
-## Evaluation Sets
+## Create an Evaluation Set
 
-In the Evaluation Sets tab, you can create specific sets of prompts that simulate user interactions and provide expected SQL outputs alongside these prompts. This allows for a direct comparison to see how accurately the AI converts natural language into database queries.
+An Evaluation Set is a collection of questions that simulate user interactions. For each question, you can provide the expected SQL, so you can measure how accurately the AI converts natural language into database queries.
 
 To create an Evaluation Set:
 
-1. Open a Domain and click on the **Evaluation** tab.
-2. Navigate to the **Evaluation Sets** Sub-tab.
-3. Click **Add Evaluation**.
+1. Open a domain and select the **Evaluation** tab.
+2. In the **Sets** section, click **New set** and choose **Upload CSV** or **Empty set**.
+3. Enter a name for the set.
+4. **Grading instructions (optional):** Additional guidance on how all answers should be graded. These instructions apply to all questions in the set.
+5. Configure the set's questions. For each question, you can set:
+   - **Question:** The natural-language question to ask, as a user would.
+   - **Ground truth SQL (optional):** The expected SQL query for the question. The AI's generated SQL is compared against it.
+   - **Expectations (optional):** Criteria that the answer should meet.
+   - **Judge instructions for this question (optional):** Guidance on how to grade the answer to this question only. To apply guidance to every question, use the set-level **Grading instructions** in step 4.
+6. Create the set. It appears in the **Sets** section.
 
-<img
-  alt="Image showing the Evaluations tab"
-  lightAlt="Image showing the Evaluations tab"
-  darkAlt="Image showing the Evaluations tab"
-  src="/images/add-evaluation-set-01.png"
-  className="dark:hidden"
-/>
-<img
-  alt="Image showing the Evaluations tab"
-  lightAlt="Image showing the Evaluations tab"
-  darkAlt="Image showing the Evaluations tab"
-  src="/dark-img/add-evaluation.png"
-  className="hidden dark:block"
-/>
+{/* REVIEW (Jason): The launch video confirms the Sets section and the New set button, but doesn't show the set creation flow, so steps 2 to 6 aren't verified on screen. Confirmed by Jason's updated wording: the step order, and that grading instructions can be set for the whole set (optional, applying to all answers) and per question, and Ground truth SQL, Expectations, and per-question instructions are optional. The screenshot shows the field labels as Grading instructions (set level, with "applies to all questions") and Judge instructions for this question (question level), so the steps use those labels; Jason's earlier label for the set-level field was "Grading instructions for all questions (optional)". The screenshot also shows the final button as Create set. Still to confirm: (a) whether step 6 should name the button (the screenshot shows Create set); (b) the expected CSV columns/format, which this page doesn't describe yet; (c) the definition of Expectations; (d) whether a CSV upload can include set-level grading instructions. The order of the steps (name, set-level grading instructions, then questions) was provided by Jason. The GraphQL API exposes plain-language `assertions` and per-turn `gradingInstructions`, plus set-level `customGradingInstructions`; the mapping of Expectations to `assertions` and of the two instruction fields to `customGradingInstructions` and `gradingInstructions` is assumed, not verified. */}
 
-4. Fill out the **Create Evaluation Set** Form, providing a set **Name** and presenting a natural language query. Optionally, you can import CSV and also ground truth SQL.
-5. Click on **Create Evaluation Set**. The new Evaluation set will appear listed.
-
-<img
-  alt="Image showing the Add Evaluations form"
-  lightAlt="Image showing the Add Evaluations form"
-  darkAlt="Image showing the Add Evaluations form"
-  src="/images/new-ui-evaluetion-set.png"
-  className="dark:hidden"
-/>
-<img
-  alt="Image showing the Add Evaluations form"
-  lightAlt="Image showing the Add Evaluations form"
-  darkAlt="Image showing the Add Evaluations form"
-  src="/dark-img/add-evaluation-form.png"
-  className="hidden dark:block"
-/>
+<div style={{ width: "100%", maxWidth: "680px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-01-create-set.png"
+      alt="The New set dialog, showing the set name, grading instructions, the question list, and the question editor with Ground truth SQL and Expectations"
+      lightAlt="The New set dialog, showing the set name, grading instructions, the question list, and the question editor with Ground truth SQL and Expectations"
+      darkAlt="The New set dialog, showing the set name, grading instructions, the question list, and the question editor with Ground truth SQL and Expectations"
+    />
+  </Frame>
+</div>
 
 <Note>
   The WisdomAI SDK does not support creating or viewing Evaluation Sets. To manage Evaluation Sets programmatically, use the [GraphQL API](/integrations/graphql-api/evaluation-sets).
 </Note>
 
-## Evaluation Runs
+## Run an evaluation
 
-Evaluation Runs are where the AI processes your defined Evaluation Sets. After running these evaluations, you can review the results to identify areas for improvement.
+To run an Evaluation Set:
 
-To run an Evaluation, go to the **Evaluations Set** tab, select an evaluation, and click on the **run icon**. You will see the results in the Evaluation Runs tab.
+1. In the **Sets** section, open the Evaluation Set you want to run.
+2. Click **Run all**.
+3. Select all questions, or select only the questions you want to run.
+4. Choose an execution mode from the options available to you.
+5. Run the evaluation.
+6. When the run finishes, review the scores and individual question results. See [Review evaluation results](#review-evaluation-results).
 
-<img
-  alt="Run Evaluation Pn"
-  lightAlt="Run Evaluation Pn"
-  darkAlt="Run Evaluation Pn"
-  src="/images/run-action-icon.png"
-  className="dark:hidden"
-/>
-<img
-  alt="Run Evaluation Pn"
-  lightAlt="Run Evaluation Pn"
-  darkAlt="Run Evaluation Pn"
-  src="/dark-img/run-evaluation.png"
-  className="hidden dark:block"
-/>
+{/* REVIEW (Jason): The launch video doesn't show a run being started, so this whole flow is unverified on screen. Confirm: (a) how a user opens a set from the Sets section (the set names appear as links in the mock UI); (b) the execution modes available and what each one means. The Run history "Trigger" column in the mock UI shows modes such as Classic and Thinking, but this page doesn't define them; (c) the label of the button that starts the run in step 4. */}
 
-### Evaluation Run indicators
+<div style={{ width: "100%", maxWidth: "500px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-02-run-a-set-focused.png"
+      alt="The Run a set dialog, showing the set, question selection, execution mode, and repetitions"
+      lightAlt="The Run a set dialog, showing the set, question selection, execution mode, and repetitions"
+      darkAlt="The Run a set dialog, showing the set, question selection, execution mode, and repetitions"
+    />
+  </Frame>
+</div>
 
-Evaluation Run Indicators provide a concise overview of the Run's progress and outcome. These indicators offer immediate feedback on the Evaluation's status and score, detailing how well the AI's generated responses matched the expected results. They are:
+## Review evaluation results
 
-- **Status:** Signals its progress or completion.
-  - Running: The evaluation run is currently in progress.
-  - Completed: The evaluation run has finished successfully.
-- **Score:** Reflects the result of the completed Evaluation. It tells you how many conversations passed based on the predefined **evaluation criteria** (i.e., Prompt \+ Expected SQL result added in the Evaluation set modal).
+After running an Evaluation Set, you can track its performance over time, review individual question results, and compare previous runs.
 
-<Tip>
-  The Score evaluation criteria refer to how much the generated answer matches the expected SQL result defined previously.
-</Tip>
+### Set results
 
-<img
-  alt="Evaluation Runs Indicatorsv2 Pn"
-  lightAlt="Evaluation Runs Indicatorsv2 Pn"
-  darkAlt="Evaluation Runs Indicatorsv2 Pn"
-  src="/images/evaluation-runs-indicatorsv2.png"
-  className="dark:hidden"
-/>
-<img
-  alt="Evaluation Runs Indicatorsv2 Pn"
-  lightAlt="Evaluation Runs Indicatorsv2 Pn"
-  darkAlt="Evaluation Runs Indicatorsv2 Pn"
-  src="/dark-img/evaluation-runs-indicatorsv2.png"
-  className="hidden dark:block"
-/>
+The **Sets** section gives you an overview of how your evaluations are performing.
 
-### Evaluation Run report
+- **Score trend:** A graph of each set's score over time. Change the period with **View last**.
+- **Set table:** Each set's **Latest** score, the change since the previous run (**Δ**), and its **Next run**.
 
-When you click the **View Report** option, you will see comprehensive details about how the evaluation run performed. Here's a breakdown of the information you'll find:
+Open an Evaluation Set to see how it performed in a run and which of its questions passed or failed.
 
-- **View Domain:** A link that allows you to navigate to the specific domain that was evaluated.
-- **Soft Match:** This **Score** indicates the overall performance of the Evaluation. It shows how many of the evaluation criteria were successfully met out of the total. It is named as Soft Match since results may be considered a match even if they are not the same as the expected (provided) SQL.
-- **Individual Session Details**: The report organizes the evaluation results by individual sessions or queries (e.g., Session 1, Session 2).
-
-<img
-  alt="View Report 01v2 Gi"
-  lightAlt="View Report 01v2 Gi"
-  darkAlt="View Report 01v2 Gi"
-  src="/images/view-report-01v2-1.gif"
-  className="dark:hidden"
-/>
-<img
-  alt="View Report 01v2 Gi"
-  lightAlt="View Report 01v2 Gi"
-  darkAlt="View Report 01v2 Gi"
-  src="/images/view-report-dk.gif"
-  className="hidden dark:block"
-/>
-
-For each session, the report is broken down into several components, allowing you to analyze the AI's performance thoroughly.
-
-- **Session Title:** This states the query or task that was evaluated for that particular session (e.g., "Calculate total revenue for closed won opportunities using ACV.").
-- **Evaluation Details:** This expandable section provides specific insights into the session's outcome. The core components are detailed in the table below.
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-03c-set-results-mixed.png"
+      alt="An Evaluation Set's results, showing the score, passing and failing counts, the score trend, and each question's status"
+      lightAlt="An Evaluation Set's results, showing the score, passing and failing counts, the score trend, and each question's status"
+      darkAlt="An Evaluation Set's results, showing the score, passing and failing counts, the score trend, and each question's status"
+    />
+  </Frame>
+</div>
 
 | Component | Description |
 | :-- | :-- |
-| **Prompt** | The specific input prompt that was used for the session. |
-| **Manual Score** | An option for you to manually score the Evaluation (✅ or ❌), which overrides the automated score. |
-| **Automated Score** | The system automatically assigns the score. This corresponds to the **Soft Match**. |
-| **Ground Truth** | The expected or correct outcome, typically the ideal SQL query (`SELECT SUM(amount) FROM Opportunity`). |
-| **Generated Result** | The output produced by the system, including the generated SQL query and the final result (e.g., `"$137.55M"`). |
+| **Score summary** | The set's score, how it changed compared with the previous run, the number of passing and failing questions, and how consistent the answers were. |
+| **Review failing** | Opens the failing questions as a review queue. See [Investigate failing questions](#investigate-failing-questions). |
+| **Score trend** | A graph of the set's score over time. Change the period with the selector above the graph. |
+| **Question list** | Each question with its **Repetitions** result and its **Status**. Use the **Status** filter and the search control to narrow the list. |
 
-<img
-  alt="Gif showing the Session Details"
-  lightAlt="Gif showing the Session Details"
-  darkAlt="Gif showing the Session Details"
-  src="/images/evaluation-inspec-1.gif"
-  className="dark:hidden"
-/>
-<img
-  alt="Gif showing the Session Details"
-  lightAlt="Gif showing the Session Details"
-  darkAlt="Gif showing the Session Details"
-  src="/images/evaluation-inspec-v2.gif"
-  className="hidden dark:block"
-/>
+{/* REVIEW (Jason): The table above describes only what the opened-set screenshot shows (score summary, Review failing, score trend, and the question list with Repetitions and Status). The Judge reasoning, Grade by hand, Ground truth, Generated, and Open conversation elements shown in the video belong to the review queue, so they are described under Investigate failing questions. The video doesn't show the Evaluation Set view itself or passing questions. Confirm: (a) what the Status tags in the screenshot mean (still, new, and answers differ), what "0 of 1" under Repetitions counts, what the change is measured against (the screenshot shows "2 vs 17 Dec"), and whether the run shown at the top can be switched; (b) that the final query result (for example "$137.55M") and the Expectations and Grading instructions results appear somewhere; the old page described a "Generated Result" with the query result; (c) whether the old "Reviewed Status" and AI workstream details (tool selected, examples referenced, plan followed) still exist behind Open conversation. They were removed from this page because they can't be verified. */}
+
+<Tip>
+  The score reflects how well the generated answer matches the criteria defined for each question, including the expected SQL result.
+</Tip>
 
 <Warning>
-  Providing an incorrect SQL code will lead to a syntax or semantic error. The system will display a red message detailing the nature of the error, often including the location within the query where the problem occurred, to aid in correction.
-
-  <img
-    alt="Example showing an Incorrect Sql in Red"
-    lightAlt="Example showing an Incorrect Sql in Red"
-    darkAlt="Example showing an Incorrect Sql in Red"
-    src="/images/incorrect-sql-example.png"
-    className="dark:hidden"
-  />
-  <img
-    alt="Example showing an Incorrect Sql in Red"
-    lightAlt="Example showing an Incorrect Sql in Red"
-    darkAlt="Example showing an Incorrect Sql in Red"
-    src="/dark-img/incorrect-sql-example.png"
-    className="hidden dark:block"
-  />
+  Incorrect Ground truth SQL causes a syntax or semantic error. The error message describes the problem and often where in the query it occurred, so you can correct it.
 </Warning>
 
-- **Conversation:** You can expand this section to review the entire conversational exchange related to that specific session. This includes:
-  - **AI Workstream:** Offers a look into the AI's process, showing the tool it selected, the examples it referenced, and the step-by-step plan it followed to generate the response.
-  - **Reviewed Status**: Confirms whether the response has been reviewed and summarizes the outcome (e.g., "The user received a complete response... so no further action or information is needed.").
+### Run history
 
-<img
-  alt="Show Chat V2"
-  lightAlt="Gif showing the Conversation in Detail"
-  darkAlt="Gif showing the Conversation in Detail"
-  title="Show Chat V2"
-  src="/images/show-chat-1f.gif"
-  className="dark:hidden"
-/>
-<img
-  alt="Show Chat V2"
-  lightAlt="Gif showing the Conversation in Detail"
-  darkAlt="Gif showing the Conversation in Detail"
-  title="Show Chat V2"
-  src="/images/show-chat-v3.gif"
-  className="hidden dark:block"
-/>
+Use **Run history** to review previous executions, compare scores, and track changes in performance. Each entry shows:
 
-Navigating the report helps you understand the system's processing, verify generated results, and review the underlying conversational logic.
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-run-history-focused.png"
+      alt="The Run history table, listing each run with its set, time, trigger, score, repetitions, consistency, change, and status"
+      lightAlt="The Run history table, listing each run with its set, time, trigger, score, repetitions, consistency, change, and status"
+      darkAlt="The Run history table, listing each run with its set, time, trigger, score, repetitions, consistency, change, and status"
+    />
+  </Frame>
+</div>
+
+- **Set:** The Evaluation Set that was run.
+- **When:** When the run started.
+- **Trigger:** What started the run, such as the number of questions run and the execution mode.
+- **Score:** How many questions passed out of the total, and the percentage.
+- **Repetitions:** One dot for each time a question was run. Red dots are failed repetitions and green dots are passed repetitions.
+- **Consistency:** Share of questions whose repetitions gave equivalent answers, as judged by the SQL judge. A single run is compared with the previous run of its set.
+- **Change:** Shows what happened compared to the previous run.
+- **Status:** Whether the run is in progress (**Running**) or finished (**Completed**).
+
+Use what you find to decide how to improve the domain, for example by updating its context or changing the eval itself. See [Context tab](/setting-up-wisdom-ai/manage-domains/context-tab).
+
+{/* REVIEW (Jason): The launch video never scrolls to Run history, so this list comes from the mock-UI screenshot only. The introduction and the Consistency and Change definitions are Jason's confirmed wording. Still to confirm: (a) the Change values (the mock UI shows "No change" and "2 broke") and how they map to the description; (b) that Running is still a status value and how to open a run to see its questions. */}
+
+## Review failing questions
+
+When questions fail, use **Needs attention** to investigate them. It brings failing questions from all your Evaluation Sets into one place, so you don't need to open each set one by one.
+
+### Find failing questions
+
+1. Open the Evaluation tab and find **Needs attention**. It lists failing questions from your latest runs, grouped by set, with the total.
+2. Expand a set to see its failing questions. Each set shows its score, the change since the previous run, and how many of its questions are failing. For each question:
+   - **Last run** shows when the question was most recently run.
+   - **Last 3 runs** shows the question's three most recent runs. Each group of dots is one run, and each dot is one repetition (red for failed, green for passed).
+
+{/* REVIEW (Jason): The video shows set groups that expand and collapse, but it doesn't explain the change indicator next to the score (the video shows "No change", "▼ 2" and "▲ 25"). Confirm what it measures (percentage points or number of questions). */}
+
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-needs-attention-focused.png"
+      alt="The Needs attention section, with failing questions grouped by Evaluation Set and each question's Last run and Last 3 runs"
+      lightAlt="The Needs attention section, with failing questions grouped by Evaluation Set and each question's Last run and Last 3 runs"
+      darkAlt="The Needs attention section, with failing questions grouped by Evaluation Set and each question's Last run and Last 3 runs"
+    />
+  </Frame>
+</div>
+
+### Investigate failing questions
+
+1. Click **Review** at the top of **Needs attention** to open all failing questions as a review queue. To review only some, select them with the checkboxes first.
+2. Step through the questions in the queue. The list on the left shows each failing question and its status.
+3. Compare the expected SQL (**Ground truth**) with the **Generated** SQL. They appear side by side.
+4. Check the **Judge reasoning**, which shows the automatic grade (**Auto**, with a **Pass** or **Fail** result) and the judge's explanation. A question can pass even if the generated SQL isn't identical to the Ground truth SQL, as long as the result meets the criteria. To override the automatic grade, use **Grade by hand** and select **Pass** or **Fail**.
+5. To see the full conversation for the question, click **Open conversation**.
+
+{/* REVIEW (Jason): The video shows the top-level Review button (with nothing selected) opening all 31 failing questions in the queue, so the first part of step 1 is verified. It doesn't show selecting a subset with the checkboxes (the checkboxes are visible), or how the queue behaves after that. The sentence about selecting a subset in step 1 follows the Evaluation Tab page. The page previously said the SQL differences are highlighted; the screenshot doesn't clearly show that, so the claim was removed (confirm whether differences are highlighted). Also not shown: (a) how to move between questions (clicking an item in the left list, or other controls); (b) what happens to a question after you grade it by hand; (c) what happens to the queue when you leave it. */}
+
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-05-review-queue.png"
+      alt="The review queue, with the list of failing questions on the left and the Ground truth and Generated SQL side by side"
+      lightAlt="The review queue, with the list of failing questions on the left and the Ground truth and Generated SQL side by side"
+      darkAlt="The review queue, with the list of failing questions on the left and the Ground truth and Generated SQL side by side"
+    />
+  </Frame>
+</div>
+
+### Review with Domain Agent
+
+If Domain Agent (Beta) is enabled, you can use it to investigate failing questions and suggest fixes.
+
+1. Click **Review with Domain Agent** to investigate a failing question. The agent explains what it found and suggests a fix.
+2. Review the suggested fix and choose whether to apply it: the option that applies the fix and reruns the question (for example, **Yes, add it and rerun**), or **No, leave unchanged**.
+3. If you apply the fix, Domain Agent stages the change in a draft and reruns the affected question.
+
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-06-domain-agent-fix.png"
+      alt="Domain Agent reviewing a failing question and proposing a fix, with options to accept or leave it unchanged"
+      lightAlt="Domain Agent reviewing a failing question and proposing a fix, with options to accept or leave it unchanged"
+      darkAlt="Domain Agent reviewing a failing question and proposing a fix, with options to accept or leave it unchanged"
+    />
+  </Frame>
+</div>
+
+<Note>
+  Changes remain in a draft and aren't published until you approve them.
+</Note>
+
+{/* REVIEW (Jason): Still to confirm: (a) how and where you approve and publish a draft, and who can; (b) the kinds of fixes Domain Agent can propose (the screenshot shows one that adds an expectation to the question, with the expected SQL unchanged); (c) what No, leave unchanged does to the queue; (d) whether the label of the apply option varies by fix (the screenshot shows "Yes, add it and rerun"; an earlier version of this page said "Yes, correct and rerun"), which is why the steps use neutral wording. */}
 
 ## Next steps
 
 <CardGroup cols={2}>
+  <Card title="Evaluation Tab" icon="clipboard-check" href="/setting-up-wisdom-ai/manage-domains/evaluation-tab">
+    See an overview of the Sets, Needs attention, and Run history sections of the Evaluation tab.
+  </Card>
+
+  <Card title="Domain Health" icon="heart-pulse" href="/setting-up-wisdom-ai/manage-domains/domain-health">
+    Review prioritized suggestions that improve your domain's schema, context, and usage signals.
+  </Card>
+
   <Card title="Manage Domains" icon="sliders" href="/setting-up-wisdom-ai/manage-domains/understand-domains">
     Manage and customize your data domains to refine context and improve query results.
   </Card>
