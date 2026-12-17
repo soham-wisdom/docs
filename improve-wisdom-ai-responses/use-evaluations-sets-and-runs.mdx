@@ -89,6 +89,8 @@ Use **Run history** to review previous executions, compare scores, and track cha
 - **Change:** Shows what happened compared to the previous run.
 - **Status:** Whether the run is in progress (**Running**) or finished (**Completed**).
 
+Use what you find to decide how to improve the domain, for example by updating its context or changing the eval itself. See [Context tab](/setting-up-wisdom-ai/manage-domains/context-tab).
+
 {/* REVIEW (Jason): The launch video never scrolls to Run history, so this list comes from the mock-UI screenshot only. The introduction and the Consistency and Change definitions are Jason's confirmed wording. Still to confirm: (a) the Change values (the mock UI shows "No change" and "2 broke") and how they map to the description; (b) that Running is still a status value and how to open a run to see its questions. */}
 
 > **[Screenshot pending: Evaluation results for a set (passing and failing statuses, score trend, and individual question results) and the Run history section]**
@@ -115,8 +117,6 @@ When questions fail, use **Needs attention** to investigate them. It brings fail
 3. Compare the expected SQL (**Ground truth**) with the **Generated** SQL. They appear side by side, with the differences highlighted.
 4. Check the **Judge reasoning** result. To override the automatic grade, use **Grade by hand** and select **Pass** or **Fail**.
 5. To see the full conversation for the question, click **Open conversation**.
-
-Use what you find to decide how to improve the domain, for example by updating its context or changing the eval itself. See [Context tab](/setting-up-wisdom-ai/manage-domains/context-tab).
 
 {/* REVIEW (Jason): The video shows the top-level Review button (with nothing selected) opening all 31 failing questions in the queue, so the first part of step 1 is verified. It doesn't show selecting a subset with the checkboxes (the checkboxes are visible), or how the queue behaves after that. The sentence about selecting a subset in step 1 follows the Evaluation Tab page. Also not shown: (a) how to move between questions (clicking an item in the left list, or other controls); (b) what happens to a question after you grade it by hand; (c) what happens to the queue when you leave it. */}
 
