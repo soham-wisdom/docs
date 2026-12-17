@@ -2,7 +2,7 @@
 title: "Use Evaluation Sets and Runs"
 ---
 
-Create and run Evaluation Sets to test your AI's performance within a domain. Review evaluation results, identify failing questions, and investigate issues to improve accuracy.
+Create and run Evaluation Sets to test how accurately your domain converts natural language questions into database queries, leveraging your domain's context and data. Review evaluation results, identify failing questions, and investigate issues to improve accuracy.
 
 ## Create an Evaluation Set
 
@@ -23,14 +23,16 @@ To create an Evaluation Set:
 
 {/* REVIEW (Jason): The launch video confirms the Sets section and the New set button, but doesn't show the set creation flow, so steps 2 to 6 aren't verified on screen. Confirmed by Jason's updated wording: the step order, and that grading instructions can be set for the whole set (optional, applying to all answers) and per question, and Ground truth SQL, Expectations, and per-question instructions are optional. The screenshot shows the field labels as Grading instructions (set level, with "applies to all questions") and Judge instructions for this question (question level), so the steps use those labels; Jason's earlier label for the set-level field was "Grading instructions for all questions (optional)". The screenshot also shows the final button as Create set. Still to confirm: (a) whether step 6 should name the button (the screenshot shows Create set); (b) the expected CSV columns/format, which this page doesn't describe yet; (c) the definition of Expectations; (d) whether a CSV upload can include set-level grading instructions. The order of the steps (name, set-level grading instructions, then questions) was provided by Jason. The GraphQL API exposes plain-language `assertions` and per-turn `gradingInstructions`, plus set-level `customGradingInstructions`; the mapping of Expectations to `assertions` and of the two instruction fields to `customGradingInstructions` and `gradingInstructions` is assumed, not verified. */}
 
-<Frame>
-  <img
-    src="/images/evaluation-01-create-set.png"
-    alt="The New set dialog, showing the set name, grading instructions, the question list, and the question editor with Ground truth SQL and Expectations"
-    lightAlt="The New set dialog, showing the set name, grading instructions, the question list, and the question editor with Ground truth SQL and Expectations"
-    darkAlt="The New set dialog, showing the set name, grading instructions, the question list, and the question editor with Ground truth SQL and Expectations"
-  />
-</Frame>
+<div style={{ width: "100%", maxWidth: "680px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-01-create-set.png"
+      alt="The New set dialog, showing the set name, grading instructions, the question list, and the question editor with Ground truth SQL and Expectations"
+      lightAlt="The New set dialog, showing the set name, grading instructions, the question list, and the question editor with Ground truth SQL and Expectations"
+      darkAlt="The New set dialog, showing the set name, grading instructions, the question list, and the question editor with Ground truth SQL and Expectations"
+    />
+  </Frame>
+</div>
 
 <Note>
   The WisdomAI SDK does not support creating or viewing Evaluation Sets. To manage Evaluation Sets programmatically, use the [GraphQL API](/integrations/graphql-api/evaluation-sets).
@@ -49,16 +51,16 @@ To run an Evaluation Set:
 
 {/* REVIEW (Jason): The launch video doesn't show a run being started, so this whole flow is unverified on screen. Confirm: (a) how a user opens a set from the Sets section (the set names appear as links in the mock UI); (b) the execution modes available and what each one means. The Run history "Trigger" column in the mock UI shows modes such as Classic and Thinking, but this page doesn't define them; (c) the label of the button that starts the run in step 4. */}
 
-<Frame>
-  <img
-    src="/images/evaluation-02-run-a-set.png"
-    alt="The Run a set dialog, showing the set, question selection, and execution mode"
-    lightAlt="The Run a set dialog, showing the set, question selection, and execution mode"
-    darkAlt="The Run a set dialog, showing the set, question selection, and execution mode"
-    className="mx-auto"
-    style={{ width: "100%", maxWidth: "580px" }}
-  />
-</Frame>
+<div style={{ width: "100%", maxWidth: "500px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-02-run-a-set.png"
+      alt="The Run a set dialog, showing the set, question selection, and execution mode"
+      lightAlt="The Run a set dialog, showing the set, question selection, and execution mode"
+      darkAlt="The Run a set dialog, showing the set, question selection, and execution mode"
+    />
+  </Frame>
+</div>
 
 ## Review evaluation results
 
@@ -73,14 +75,16 @@ The **Sets** section gives you an overview of how your evaluations are performin
 
 Open an Evaluation Set to see how it performed in a run and which of its questions passed or failed.
 
-<Frame>
-  <img
-    src="/images/evaluation-03c-set-results-mixed.png"
-    alt="An Evaluation Set's results, showing the score, passing and failing counts, the score trend, and each question's status"
-    lightAlt="An Evaluation Set's results, showing the score, passing and failing counts, the score trend, and each question's status"
-    darkAlt="An Evaluation Set's results, showing the score, passing and failing counts, the score trend, and each question's status"
-  />
-</Frame>
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-03c-set-results-mixed.png"
+      alt="An Evaluation Set's results, showing the score, passing and failing counts, the score trend, and each question's status"
+      lightAlt="An Evaluation Set's results, showing the score, passing and failing counts, the score trend, and each question's status"
+      darkAlt="An Evaluation Set's results, showing the score, passing and failing counts, the score trend, and each question's status"
+    />
+  </Frame>
+</div>
 
 | Component | Description |
 | :-- | :-- |
@@ -116,6 +120,17 @@ Use what you find to decide how to improve the domain, for example by updating i
 
 {/* REVIEW (Jason): The launch video never scrolls to Run history, so this list comes from the mock-UI screenshot only. The introduction and the Consistency and Change definitions are Jason's confirmed wording. Still to confirm: (a) the Change values (the mock UI shows "No change" and "2 broke") and how they map to the description; (b) that Running is still a status value and how to open a run to see its questions. */}
 
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-run-history-focused.png"
+      alt="The Run history table, listing each run with its set, time, trigger, score, repetitions, consistency, change, and status"
+      lightAlt="The Run history table, listing each run with its set, time, trigger, score, repetitions, consistency, change, and status"
+      darkAlt="The Run history table, listing each run with its set, time, trigger, score, repetitions, consistency, change, and status"
+    />
+  </Frame>
+</div>
+
 ## Review failing questions
 
 When questions fail, use **Needs attention** to investigate them. It brings failing questions from all your Evaluation Sets into one place, so you don't need to open each set one by one.
@@ -129,6 +144,17 @@ When questions fail, use **Needs attention** to investigate them. It brings fail
 
 {/* REVIEW (Jason): The video shows set groups that expand and collapse, but it doesn't explain the change indicator next to the score (the video shows "No change", "▼ 2" and "▲ 25"). Confirm what it measures (percentage points or number of questions). */}
 
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-needs-attention-focused.png"
+      alt="The Needs attention section, with failing questions grouped by Evaluation Set and each question's Last run and Last 3 runs"
+      lightAlt="The Needs attention section, with failing questions grouped by Evaluation Set and each question's Last run and Last 3 runs"
+      darkAlt="The Needs attention section, with failing questions grouped by Evaluation Set and each question's Last run and Last 3 runs"
+    />
+  </Frame>
+</div>
+
 ### Investigate failing questions
 
 1. Click **Review** at the top of **Needs attention** to open all failing questions as a review queue. To review only some, select them with the checkboxes first.
@@ -139,14 +165,16 @@ When questions fail, use **Needs attention** to investigate them. It brings fail
 
 {/* REVIEW (Jason): The video shows the top-level Review button (with nothing selected) opening all 31 failing questions in the queue, so the first part of step 1 is verified. It doesn't show selecting a subset with the checkboxes (the checkboxes are visible), or how the queue behaves after that. The sentence about selecting a subset in step 1 follows the Evaluation Tab page. The page previously said the SQL differences are highlighted; the screenshot doesn't clearly show that, so the claim was removed (confirm whether differences are highlighted). Also not shown: (a) how to move between questions (clicking an item in the left list, or other controls); (b) what happens to a question after you grade it by hand; (c) what happens to the queue when you leave it. */}
 
-<Frame>
-  <img
-    src="/images/evaluation-05-review-queue.png"
-    alt="The review queue, with the list of failing questions on the left and the Ground truth and Generated SQL side by side"
-    lightAlt="The review queue, with the list of failing questions on the left and the Ground truth and Generated SQL side by side"
-    darkAlt="The review queue, with the list of failing questions on the left and the Ground truth and Generated SQL side by side"
-  />
-</Frame>
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-05-review-queue.png"
+      alt="The review queue, with the list of failing questions on the left and the Ground truth and Generated SQL side by side"
+      lightAlt="The review queue, with the list of failing questions on the left and the Ground truth and Generated SQL side by side"
+      darkAlt="The review queue, with the list of failing questions on the left and the Ground truth and Generated SQL side by side"
+    />
+  </Frame>
+</div>
 
 ### Review with Domain Agent
 
@@ -156,14 +184,16 @@ If Domain Agent (Beta) is enabled, you can use it to investigate failing questio
 2. Review the suggested fix and choose whether to apply it: the option that applies the fix and reruns the question (for example, **Yes, add it and rerun**), or **No, leave unchanged**.
 3. If you apply the fix, Domain Agent stages the change in a draft and reruns the affected question.
 
-<Frame>
-  <img
-    src="/images/evaluation-06-domain-agent-fix.png"
-    alt="Domain Agent reviewing a failing question and proposing a fix, with options to accept or leave it unchanged"
-    lightAlt="Domain Agent reviewing a failing question and proposing a fix, with options to accept or leave it unchanged"
-    darkAlt="Domain Agent reviewing a failing question and proposing a fix, with options to accept or leave it unchanged"
-  />
-</Frame>
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+  <Frame>
+    <img
+      src="/images/evaluation-06-domain-agent-fix.png"
+      alt="Domain Agent reviewing a failing question and proposing a fix, with options to accept or leave it unchanged"
+      lightAlt="Domain Agent reviewing a failing question and proposing a fix, with options to accept or leave it unchanged"
+      darkAlt="Domain Agent reviewing a failing question and proposing a fix, with options to accept or leave it unchanged"
+    />
+  </Frame>
+</div>
 
 <Note>
   Changes remain in a draft and aren't published until you approve them.
