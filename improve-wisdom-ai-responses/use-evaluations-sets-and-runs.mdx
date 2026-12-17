@@ -12,14 +12,16 @@ To create an Evaluation Set:
 
 1. Open a domain and select the **Evaluation** tab.
 2. In the **Sets** section, click **New set** and choose **Upload CSV** or **Empty set**.
-3. Enter a name for the set and configure its questions. For each question, you can set:
+3. Enter a name for the set.
+4. **Grading instructions for all questions (optional):** Additional guidance on how all answers should be graded.
+5. Configure the set's questions. For each question, you can set:
    - **Question:** The natural-language question to ask, as a user would.
    - **Ground truth SQL (optional):** The expected SQL query for the question. The AI's generated SQL is compared against it.
-   - **Expectations:** Criteria that the answer should meet.
-   - **Grading instructions:** Additional guidance on how the answer should be graded.
-4. Create the set. It appears in the **Sets** section.
+   - **Expectations (optional):** Criteria that the answer should meet.
+   - **Grading instructions (optional):** Guidance on how to grade the answer to this question only. To apply guidance to every question, use the set-level grading instructions in step 4.
+6. Create the set. It appears in the **Sets** section.
 
-{/* REVIEW (Jason): The launch video confirms the Sets section and the New set button, but doesn't show the set creation flow, so steps 2 to 4 come from the confirmed flow in the request and aren't verified on screen. Confirm: (a) the exact label of the final button in step 4; (b) the expected CSV columns/format, which this page doesn't describe yet; (c) the definitions of Expectations and Grading instructions, and whether grading instructions apply per question, per set, or both. The GraphQL API exposes plain-language `assertions` and per-turn `gradingInstructions`, plus set-level `customGradingInstructions`; the UI mapping is assumed, not verified. */}
+{/* REVIEW (Jason): The launch video confirms the Sets section and the New set button, but doesn't show the set creation flow, so steps 2 to 6 aren't verified on screen. Confirmed by Jason's updated wording: the step order, and that grading instructions can be set for the whole set (Grading instructions for all questions, optional, applying to all answers) and per question, and Ground truth SQL, Expectations, and per-question Grading instructions are optional. Still to confirm: (a) the exact label of the final button in step 6; (b) the expected CSV columns/format, which this page doesn't describe yet; (c) the definition of Expectations; (d) whether a CSV upload can include set-level grading instructions. The order of the steps (name, set-level grading instructions, then questions) was provided by Jason. The GraphQL API exposes plain-language `assertions` and per-turn `gradingInstructions`, plus set-level `customGradingInstructions`; the mapping of Expectations to `assertions` is assumed, not verified. */}
 
 > **[Screenshot pending: Create Evaluation Set dialog, showing the question editor with Ground truth SQL, expectations, and grading instructions]**
 
@@ -83,10 +85,11 @@ Use **Run history** to review previous executions, compare scores, and track cha
 - **Trigger:** What started the run, such as the number of questions run and the execution mode.
 - **Score:** How many questions passed out of the total, and the percentage.
 - **Repetitions:** One dot for each time a question was run. Red dots are failed repetitions and green dots are passed repetitions.
-- **Consistency** and **Change:** Additional indicators for comparing runs over time.
+- **Consistency:** Share of questions whose repetitions gave equivalent answers, as judged by the SQL judge. A single run is compared with the previous run of its set.
+- **Change:** Shows what happened compared to the previous run.
 - **Status:** Whether the run is in progress (**Running**) or finished (**Completed**).
 
-{/* REVIEW (Jason): The launch video never scrolls to Run history, so this list comes from the mock-UI screenshot only. Define Consistency and Change (the mock UI shows values such as "100%", "No change", and "2 broke", and info icons on Repetitions and Consistency), and confirm Running is still a status value and how to open a run to see its questions. */}
+{/* REVIEW (Jason): The launch video never scrolls to Run history, so this list comes from the mock-UI screenshot only. The introduction and the Consistency and Change definitions are Jason's confirmed wording. Still to confirm: (a) the Change values (the mock UI shows "No change" and "2 broke") and how they map to the description; (b) that Running is still a status value and how to open a run to see its questions. */}
 
 > **[Screenshot pending: Evaluation results for a set (passing and failing statuses, score trend, and individual question results) and the Run history section]**
 

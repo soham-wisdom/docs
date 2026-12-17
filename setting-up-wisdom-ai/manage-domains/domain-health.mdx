@@ -22,7 +22,7 @@ The process combines health assessments with actionable recommendations to help 
     Click **Run Analysis** in the Health tab. The tab also shows when the analysis last ran. Run an analysis before a planned rollout or after a significant domain change.
   </Step>
   <Step title="Recommendations" icon="lightbulb">
-    After each analysis, WisdomAI surfaces suggestions in the Health tab, grouped by type and sorted by priority. See [View and filter suggestions](#view-and-filter-suggestions) and [Review a suggestion](#review-a-suggestion).
+    After each analysis, WisdomAI surfaces suggestions in the Health tab, grouped by issue and sorted by priority. See [View and filter suggestions](#view-and-filter-suggestions) and [Review a suggestion](#review-a-suggestion).
   </Step>
   <Step title="End-user readiness signals" icon="user-check">
     When a domain's health score falls below the production-ready threshold, a persistent banner appears in chat and Explorer interfaces. Lower-health domains also display a **Learning** chip next to the domain name in the selector dropdown, visible to all users.
@@ -33,7 +33,7 @@ The process combines health assessments with actionable recommendations to help 
 
 ## View and filter suggestions
 
-Open a domain and select the **Health** tab. Suggestions are listed in groups, sorted by priority from High to Low. Priority counts at the top of the tab show how many suggestions there are at each priority, and filter and search controls help you narrow the list.
+Open a domain and select the **Health** tab. Suggestions are listed in groups, sorted by priority from High to Low. Priority counts at the top of the tab show how many suggestions there are at each priority, and the **Origin**, **Fix**, **Type**, and **Status** filters help you narrow the list.
 
 Each suggestion has a priority:
 
@@ -43,7 +43,7 @@ Each suggestion has a priority:
 | **Medium** | Knowledge additions for uncovered tables or ambiguous definitions |
 | **Low** | Hygiene improvements such as adding descriptions or renaming columns |
 
-Suggestions are grouped into the following issue types. Each group shows its priority, the number of suggestions it contains, and a short summary on the right.
+Suggestions are grouped into the following issue groups. Each group shows its priority, the number of suggestions it contains, and a short summary on the right.
 
 | Issue group | What it covers |
 | :-- | :-- |
@@ -58,10 +58,12 @@ Suggestions are grouped into the following issue types. Each group shows its pri
 To find the suggestions you want to act on:
 
 1. Select a priority in the counts at the top of the tab, such as **High**, to show only suggestions with that priority.
-2. Use the filter control to narrow the list by issue type.
-3. Select a group to expand it and see its individual suggestions. Each suggestion shows its title, the type of change it proposes (for example, **Add reviewed query** or **Add knowledge**), where it came from, and a **Review** button.
+2. Use the **Type** filter to narrow the list by suggestion type: **Clarifications**, **Reviewed queries**, **Knowledge**, **Context gaps**, **Tables**, **Columns**, **Metrics**, or **Joins**. These options are separate from the issue groups listed above.
+3. Use the **Fix** filter to find suggestions with fixes ready, those needing your input, or those waiting for the next run.
+4. Use the **Status** filter to view suggestions that haven't been reviewed, have been accepted, or have been declined.
+5. Select a group to expand it and see its individual suggestions. Each suggestion shows its title, the type of change it proposes (for example, **Add reviewed query** or **Add knowledge**), where it came from, and a **Review** button.
 
-{/* REVIEW (Jason): In the video, selecting High hides the Medium and Low groups, which is how step 1 was written. The video doesn't show how to clear a priority filter, how filtering by issue type works (step 2 follows the confirmed summary), what the filter and search icons open, or whether priority and type filters can be combined. The text under "Showing" stayed at 17 of 17 after High was selected, so please confirm that counter. */}
+{/* REVIEW (Jason): In the video, selecting High hides the Medium and Low groups, which is how step 1 was written. The video doesn't show the filters. Confirmed from the updated UI: the Health tab has four filters, Origin, Fix, Type, and Status. Fix options: All, With fixes ready, Needs your input, Waiting on next run. Status options: Not reviewed, Accepted, Declined. Type options: Clarifications, Reviewed queries, Knowledge, Context gaps, Tables, Columns, Metrics, Joins. Steps 2 to 4 describe the Type, Fix, and Status filters from these labels. Still to confirm: (a) the Origin filter's options and meaning (it isn't described on this page yet); (b) what each Type option means, and how the options relate to the issue groups and to the change types shown on each suggestion, such as Add reviewed query and Add knowledge; (c) what "Needs your input" and "Waiting on next run" mean exactly; (d) where accepted and declined suggestions appear when Status is set, since this page says an accepted suggestion is removed from its group and from the priority counts, and what the default Status view is; (e) whether more than one option can be selected in a filter, and whether the priority counts and the four filters can be combined; (f) how to clear a priority filter and what the search control opens. The text under "Showing" stayed at 17 of 17 after High was selected, so please confirm that counter. */}
 
 > **[Screenshot pending: Redesigned Health tab with priority filters and grouped issues]**
 
@@ -77,7 +79,7 @@ To review a suggestion:
 
 The top of the drawer shows the suggestion type and priority, and your position in the list, with arrows on either side.
 
-Accepting a suggestion applies the change, and it takes effect on the next query. The drawer closes, and the suggestion is removed from its group and from the priority counts. Declining a suggestion dismisses it for 90 days.
+When you accept a suggestion, the drawer closes, the suggestion disappears from the pending list, and the priority counts are updated. The **Status** filter also includes an **Accepted** option.
 
 > **[Screenshot pending: Review drawer showing a suggested Reviewed Query with its SQL]**
 
@@ -85,7 +87,7 @@ SQL diffs stay collapsed until you open them.
 
 > **[Screenshot pending: SQL diff expanded in the review drawer]**
 
-{/* REVIEW (Jason): Verified in the video (Explorer request > Net revenue by region for last quarter): the Review button on each suggestion, the right-hand drawer with the type and priority, the title, Requested by, Why, and Suggested reviewed query sections, the position indicator with arrows, the close button, and the Decline and Accept buttons at the bottom. After Accept, the drawer closes, the row briefly turns green, then disappears, and High drops from 10 to 9 in the priority row and from 8 to 7 in the group. No confirmation dialog or message is shown. Not verified: (a) what the arrows in the drawer do (they probably move between suggestions, which would fit "1 of 10" matching High 10); (b) the drawer layout for suggestion types other than a reviewed query (for example, Add knowledge, Missing context, or schema suggestions) and whether "Requested by" and "Why" appear for them; (c) what Decline does on screen; (d) that accepted changes apply immediately and that declined suggestions are dismissed for 90 days. The last two statements come from the pre-redesign page and weren't shown. (e) The drawer in the video has no SQL diff. Confirm which suggestion types show a diff and how it's opened. */}
+{/* REVIEW (Jason): Verified in the video (Explorer request > Net revenue by region for last quarter): the Review button on each suggestion, the right-hand drawer with the type and priority, the title, Requested by, Why, and Suggested reviewed query sections, the position indicator with arrows, the close button, and the Decline and Accept buttons at the bottom. After Accept, the drawer closes, the row briefly turns green, then disappears, and High drops from 10 to 9 in the priority row and from 8 to 7 in the group. No confirmation dialog or message is shown. Not verified: (a) what the arrows in the drawer do (they probably move between suggestions, which would fit "1 of 10" matching High 10); (b) the drawer layout for suggestion types other than a reviewed query (for example, Add knowledge, Missing context, or schema suggestions) and whether "Requested by" and "Why" appear for them; (c) what Decline does on screen; (d) two claims from the pre-redesign page, which weren't shown and were removed from the page body pending confirmation: that accepting a suggestion applies the change and it takes effect on the next query, and that declining a suggestion dismisses it for 90 days. (The FAQ still says an accepted suggestion takes effect on the next query.) The Status filter confirms that accepted and declined suggestions can be viewed, but it doesn't verify the 90-day dismissal or what Decline does on screen. The paragraph on accepting a suggestion (the drawer closes, the suggestion disappears from the pending list, the priority counts update, and the Status filter has an Accepted option) should be confirmed in an environment with actual suggestions. (e) The drawer in the video has no SQL diff. Confirm which suggestion types show a diff and how it's opened. */}
 
 ## Automatic fixes
 
@@ -93,7 +95,7 @@ Some fixes can be applied automatically and appear alongside suggestions awaitin
 
 > **[Screenshot pending: Automatic fixes shown alongside suggestions waiting for review, with the Undo action]**
 
-{/* REVIEW (Jason): Automatic fixes, Undo, and collapsed SQL diffs come from your summary. None of them appear in the launch video, so nothing on this page describes where they appear or how they work. Please confirm: (a) which fixes are applied automatically and whether this is configurable; (b) where the Undo action appears, whether it needs confirmation, and what it reverts (for example, whether the related suggestion returns to the review list); (c) that the priority and type filters apply to automatic fixes as well as to suggestions waiting for review. */}
+{/* REVIEW (Jason): Automatic fixes, Undo, and collapsed SQL diffs come from your summary. None of them appear in the launch video, so nothing on this page describes where they appear or how they work. Please confirm: (a) which fixes are applied automatically and whether this is configurable; (b) where the Undo action appears, whether it needs confirmation, and what it reverts (for example, whether the related suggestion returns to the review list); (c) that the priority and type filters apply to automatic fixes as well as to suggestions waiting for review. The Fix filter (All, With fixes ready, Needs your input, Waiting on next run) is confirmed in the UI, but how it relates to automatic fixes and Undo isn't, so nothing here assumes it does. */}
 
 ## Target users
 
