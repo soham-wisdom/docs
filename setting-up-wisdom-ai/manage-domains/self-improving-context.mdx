@@ -11,8 +11,6 @@ This page explains what Self-Improving Context changes, when it runs, how to rev
   Self-Improving Context is in beta. Contact your WisdomAI account team to turn it on for your organization.
 </Note>
 
-<video src="/videos/self-improving-context.mp4" controls playsInline />
-
 ## Prerequisites
 
 Self-Improving Context applies only recommendations that [Domain Health](/setting-up-wisdom-ai/manage-domains/domain-health) has already found. Before you start, check that you have:
@@ -21,7 +19,7 @@ Self-Improving Context applies only recommendations that [Domain Health](/settin
 - **Edit access to the domain:** Required to undo changes or change the domain's settings.
 - **Organization admin access:** Required to change workspace settings.
 
-## How it works
+## How WisdomAI tests and applies fixes
 
 Each fix goes through four stages before it reaches your domain:
 
@@ -40,7 +38,7 @@ Each fix goes through four stages before it reaches your domain:
   </Step>
 </Steps>
 
-### When it runs
+### When automatic fixes run
 
 Self-Improving Context applies fixes that pass after two scheduled runs:
 
@@ -49,9 +47,13 @@ Self-Improving Context applies fixes that pass after two scheduled runs:
 | **Nightly** | A staleness check finds context that no longer matches your schema, such as renamed columns, broken reviewed queries, and outdated knowledge. |
 | **Weekly** | The full Domain Health run covers all other recommendation types. |
 
-To start a Domain Health run at any time, click **Run Analysis** on the domain.
+To start a Domain Health run at any time, click **Run Analysis** on the domain. The button shows **Analyzing** until the run finishes.
 
-### What it can change
+<Frame>
+  ![Health tab of a domain during a run, with the Analyzing button, the date of the last run, and suggestions grouped by issue](/images/self-improving-context-run-analysis.png)
+</Frame>
+
+### What WisdomAI can change automatically
 
 WisdomAI applies updates to existing context automatically. New skills and removals always need an admin.
 
@@ -65,15 +67,11 @@ WisdomAI applies updates to existing context automatically. New skills and remov
 | Adding a new skill | No. An admin reviews it in Domain Health. |
 | Removing knowledge, skills, or any other context | No. An admin must approve every removal. |
 
-## Review changes
+## Review automatic changes
 
-The **Domain Auto-fixes** card lists the changes from recent runs and shows how many fixes were applied. The screenshots in this section show the card's earlier name, **Auto-fixed**. To review the changes:
+The **Domain Auto-fixes** card lists the changes from recent runs and shows how many fixes were applied. The screenshot of the card shows its earlier name, **Auto-fixed**. To review the changes:
 
 1. Open a domain and go to **Health** > **Recommendations**. The **Domain Auto-fixes** card sits above the Health groups.
-
-   <Frame>
-     ![Recommendations tab with the auto-fixes card closed, showing Applied 5 fixes](/images/self-improving-context-card-closed.png)
-   </Frame>
 
 2. Expand the card to see every change, newest first. Each change shows:
    - The date of the run that made it.
@@ -92,7 +90,7 @@ The **Domain Auto-fixes** card lists the changes from recent runs and shows how 
 
 The domain's [Changelog](/setting-up-wisdom-ai/manage-domains/changelog-tab) also records every change, marked as made by WisdomAI with the source **Auto-fix**.
 
-## Undo a change
+## Undo an automatic change
 
 You can undo one change or every change listed in the card. Undo reverts only the change WisdomAI made and doesn't touch anything else in the domain.
 
@@ -120,7 +118,7 @@ WisdomAI updates a domain automatically only when Self-Improving Context is on f
   Turning the feature off doesn't reverse changes already made. To reverse them, use **Undo all** in each domain.
 </Note>
 
-### For the whole workspace
+### Change the workspace setting
 
 Changing the workspace setting requires organization admin access.
 
@@ -135,7 +133,7 @@ Changing the workspace setting requires organization admin access.
 
 On the same page, you can turn **Weekly runs** on or off and see which domains use a setting different from the workspace default.
 
-### For one domain
+### Change the setting for one domain
 
 Changing a domain's setting requires edit access to that domain.
 
