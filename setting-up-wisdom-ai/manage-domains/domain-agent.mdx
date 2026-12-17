@@ -1,0 +1,104 @@
+---
+title: "Domain Agent"
+tag: "Beta"
+---
+
+The Domain Agent builds and manages your domain context for you. Describe what you want in the agent's chat, and it makes the changes in a draft. Nothing goes live until an admin reviews and publishes the draft.
+
+<Note>
+  The Domain Agent is in beta and was previously called Domain Copilot.
+</Note>
+
+## Prerequisites
+
+To use the Domain Agent, you need:
+
+- The **Administrator** or **Data Administrator** role. See [Access Management](/manage-account/access-management).
+- Access to the domain you want to change.
+- At least one data connection, if you want to build a new domain.
+
+The agent works with your permissions. It can't see or change data, connections, or context that you can't access.
+
+## Open the Domain Agent
+
+You can start from three places, depending on whether the domain already exists:
+
+| To | Start here |
+| :-- | :-- |
+| Build a new domain from the home page | On the home page, select **Build** > **Domains** > **Create a new domain**. |
+| Build a new domain from the Domains page | Go to **Domains** and select **Build with Domain Agent**. |
+| Change an existing domain | Open the domain and select **Ask Domain Agent**. |
+
+The chat opens on the left and the domain on the right.
+
+In this example, the agent finds 21 columns with no description, writes one for each, and saves them in a draft. Other changes follow the same steps: ask, review the draft, and publish.
+
+<Frame>
+  ![GIF showing a request to the Domain Agent to draft missing column descriptions, then the draft opened for review](/images/domain-agent-demo-gif-v2.gif)
+</Frame>
+
+## What you can ask for
+
+Use these prompts as a starting point and adapt them to your domain.
+
+| Task | What the agent does | Example prompt |
+| :-- | :-- | :-- |
+| **Build a domain** | Picks tables, writes descriptions, and drafts starter evaluation questions. | "Build a domain for our sales pipeline from the Snowflake connection." |
+| **Make bulk changes** | Lists every object it plans to change, flags conflicts, and puts all the changes in one draft. | "Add the region filter to every reviewed query that uses the orders table." |
+| **Fix domain issues** | Checks [Domain Health](/setting-up-wisdom-ai/manage-domains/domain-health), stale or contradictory knowledge, and missing descriptions. It drafts a fix only after you agree. | "What's wrong with this domain?" |
+| **Create and run evaluations** | Suggests questions for you to pick and edit, then creates and runs the [evaluation set](/improve-wisdom-ai-responses/use-evaluations-sets-and-runs). | "Create five evaluation questions for this domain." |
+| **Fix failed evaluations** | Finds what the failures have in common, drafts fixes, and reruns the affected questions. | "Look at my failing evals across all eval sets and fix what's missing." |
+| **Trace a wrong answer** | Finds the cause of a bad answer in a chat, Live App, or agent. If the cause is in the domain, it drafts the smallest fix. If not, it tells you. | "This chat gave the wrong revenue total for last week. Find out why and fix it." |
+| **Learn from recent chats** | Suggests missing metrics, synonyms, or knowledge, with links to the source chats. | "Look at the last 7 days of chats and suggest metrics to add." |
+| **Clean up context** | Finds unused knowledge, skills, and agents, or moves context to another domain. | "Find unused knowledge entries and suggest what to remove." |
+| **Debug a failed sync** | Explains the error and tells you what to do next. | "Why did my sync fail?" |
+
+### Write better requests
+
+A clear request helps the agent change the right things:
+
+- **Describe the outcome, not the steps:** "Fix my failing evals" works better than a list of objects to edit.
+- **Name the scope:** Mention the domain, schema, table, time window, or evaluation set.
+- **Set limits on bulk changes:** Say what should stay the same as well as what should change.
+- **Paste links:** The agent can open the chats, Live Apps, agents, and evaluation runs you link to.
+
+## Work with the agent
+
+The agent shows each step as it works and asks when it needs a decision, such as which connection to use. Large tasks can take several minutes or longer.
+
+To end the current task, click the stop button in the message box. Changes already in the draft stay there until you publish or discard them.
+
+## Review and publish changes
+
+When the agent finishes a task, it posts a summary of the changes and a link to the draft.
+
+1. Open the link, or go to the domain's [Changelog](/setting-up-wisdom-ai/manage-domains/changelog-tab) and select **Drafts**.
+2. Select a changed item to compare the **Published** value with the one **In your draft**. To remove only that item's changes, click **Discard**.
+3. Click **Publish**, or ask for more changes in the same conversation. The agent adds them to the same draft.
+
+To discard the whole draft, open the draft's three-dot menu and select **Discard draft**. The published domain doesn't change.
+
+## Limitations
+
+The Domain Agent has these limits during the beta:
+
+- **Roles:** Context Managers and custom roles don't have access yet.
+- **Domains:** Each conversation works on one domain. The agent can't merge domains and doesn't support personal domains.
+- **Live Apps:** The agent can't build Live Apps. To create one, see [Create a Live App](/live-apps/create-live-app).
+- **Schema changes:** The agent can update the queries and context you point it to, but it can't list everything a schema change affects.
+- **Owls:** The agent works with [Owls](/early-access/owls), but doesn't handle every scenario yet.
+
+To report a problem, contact your WisdomAI account team. Include a link to the conversation, what you asked for, and what you expected.
+
+## Next steps
+
+Learn more about the context the agent manages and how to check its quality.
+
+<CardGroup cols={2}>
+  <Card title="Domain Health" icon="heart-pulse" href="/setting-up-wisdom-ai/manage-domains/domain-health">
+    See how WisdomAI scores a domain and recommends improvements.
+  </Card>
+  <Card title="Context Tab" icon="book-open" href="/setting-up-wisdom-ai/manage-domains/context-tab">
+    Review the knowledge, metrics, and reviewed queries in your domain.
+  </Card>
+</CardGroup>

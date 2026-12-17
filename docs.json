@@ -223,6 +223,7 @@
             "group": "Domains",
             "pages": [
               "setting-up-wisdom-ai/manage-domains/understand-domains",
+              "setting-up-wisdom-ai/manage-domains/domain-agent",
               "setting-up-wisdom-ai/domain-groups",
               "setting-up-wisdom-ai/domain-groups-how-to",
               "setting-up-wisdom-ai/add-domain-specific-knowledge",
@@ -237,6 +238,7 @@
               "setting-up-wisdom-ai/cache-tables",
               "setting-up-wisdom-ai/smart-cache",
               "setting-up-wisdom-ai/manage-domains/domain-health",
+              "setting-up-wisdom-ai/manage-domains/self-improving-context",
               "setting-up-wisdom-ai/manage-domains/import-apache-ossie-model"
             ]
           },
