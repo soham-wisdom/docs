@@ -237,6 +237,7 @@
               "setting-up-wisdom-ai/cache-tables",
               "setting-up-wisdom-ai/smart-cache",
               "setting-up-wisdom-ai/manage-domains/domain-health",
+              "setting-up-wisdom-ai/manage-domains/self-improving-context",
               "setting-up-wisdom-ai/manage-domains/import-apache-ossie-model"
             ]
           },
