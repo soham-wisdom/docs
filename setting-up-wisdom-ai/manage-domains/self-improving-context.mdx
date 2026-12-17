@@ -1,0 +1,204 @@
+---
+title: "Self-Improving Context"
+tag: "Beta"
+---
+
+Self-Improving Context keeps your domains up to date as your data changes. After each Domain Health check, WisdomAI tests the recommended improvements and applies the ones that pass. It lists every change with the reason it was made, and you can undo a change from the same list.
+
+This page explains what Self-Improving Context changes, when it runs, how to review and undo changes, and how to turn it on or off.
+
+<Note>
+  Self-Improving Context is in beta. Contact your WisdomAI account team to turn it on for your organization.
+</Note>
+
+{/* VIDEO PLACEHOLDER: add the demo video here once the link is available. */}
+
+## Prerequisites
+
+Self-Improving Context applies only recommendations that [Domain Health](/setting-up-wisdom-ai/manage-domains/domain-health) has already found. Before you start, check that you have:
+
+- **The feature turned on for your organization:** Once your account team turns it on, it is enabled by default for your workspace and every domain. You can [turn it off](#turn-self-improving-context-on-or-off) for the workspace or for individual domains at any time.
+- **Edit access to the domain:** Required to undo changes or change the domain's settings.
+- **Organization admin access:** Required to change workspace settings.
+
+## How it works
+
+Each fix goes through four stages before it reaches your domain:
+
+<Steps>
+  <Step title="Domain Health finds an improvement">
+    For example, a reviewed query stopped working after a column was renamed, or knowledge refers to a column that no longer exists.
+  </Step>
+  <Step title="WisdomAI tests the fix">
+    WisdomAI runs repaired SQL against your warehouse and checks table and column names against your current schema. It skips any fix that an admin declined on the same item in the last 90 days.
+  </Step>
+  <Step title="The change goes through two automatic checks">
+    The change must apply cleanly to the domain and pass WisdomAI's rules for safe changes.
+  </Step>
+  <Step title="The change is applied or left for an admin">
+    If Self-Improving Context is on for both the workspace and the domain, WisdomAI applies the changes that pass. If either setting is off, the changes wait in Domain Health for an admin to review.
+  </Step>
+</Steps>
+
+### When it runs
+
+Self-Improving Context applies fixes that pass after two scheduled runs:
+
+| Run | What it covers |
+| :-- | :-- |
+| **Nightly** | A staleness check finds context that no longer matches your schema, such as renamed columns, broken reviewed queries, and outdated knowledge. |
+| **Weekly** | The full Domain Health run covers all other recommendation types. |
+
+To start a Domain Health run at any time, click **Run Analysis** on the domain.
+
+### What it can change
+
+WisdomAI applies updates to existing context automatically. New skills and removals always need an admin.
+
+| Type of change | Applied automatically |
+| :-- | :-- |
+| Repaired SQL in a reviewed query | Yes |
+| Updated knowledge text | Yes |
+| Updated or added column descriptions | Yes |
+| Edits to an existing skill | Yes |
+| Formula fixes | Yes |
+| Adding a new skill | No. An admin reviews it in Domain Health. |
+| Removing knowledge, skills, or any other context | No. An admin must approve every removal. |
+
+## Review changes
+
+The **Domain Auto-fixes** card lists the changes from recent runs and shows how many fixes were applied. To review them:
+
+1. Open a domain and go to **Health** > **Recommendations**. The **Domain Auto-fixes** card sits above the Health groups.
+
+   {/* IMAGE PLACEHOLDER 1: the Domain Auto-fixes card, collapsed */}
+
+2. Expand the card to see every change, newest first. Each change shows:
+   - The date of the run that made it.
+   - The type of change, such as **Update knowledge**, **Update reviewed query**, or **Add column description**.
+   - The content before and after the change.
+
+   {/* IMAGE PLACEHOLDER 2: the Domain Auto-fixes card, expanded */}
+
+3. Click a change to open it in the review drawer, where you can see the full change and the reason WisdomAI made it.
+
+   {/* IMAGE PLACEHOLDER 3: a change open in the review drawer */}
+
+The domain's [Changelog](/setting-up-wisdom-ai/manage-domains/changelog-tab) also records every change, marked as made by WisdomAI with the source **Auto-fix**.
+
+## Undo a change
+
+You can undo one change or every change listed in the card. Undo reverts only the change WisdomAI made and doesn't touch anything else in the domain.
+
+1. In the **Domain Auto-fixes** card, click **Undo** next to the change. To undo every change in the card, click **Undo all**.
+2. Confirm the action.
+
+   {/* IMAGE PLACEHOLDER 4: the Undo confirmation dialog */}
+
+WisdomAI reverts the change and declines the recommendation, so Domain Health won't suggest the same fix again.
+
+### When Undo isn't available
+
+Undo is missing in two cases:
+
+- **Someone edited the item after WisdomAI changed it:** The change is marked **Changed since**, and Undo is turned off to protect the later edit. To go back to an earlier version, restore it from the Changelog or edit the item directly.
+- **You have view-only access:** You see the same list of changes, without the **Undo** and **Undo all** buttons.
+
+{/* IMAGE PLACEHOLDER 5: the card as seen by a viewer, with no Undo buttons */}
+
+## Turn Self-Improving Context on or off
+
+WisdomAI updates a domain automatically only when Self-Improving Context is on for both the workspace and that domain. When it's off, Domain Health keeps finding improvements, and they wait for an admin to review.
+
+<Note>
+  Turning the feature off doesn't reverse changes already made. To reverse them, use **Undo all** in each domain.
+</Note>
+
+### For the whole workspace
+
+Changing the workspace setting requires organization admin access.
+
+1. Open the workspace menu at the bottom left.
+2. Go to **Organization settings** > **Domain Health**.
+3. Turn **Auto-fix** on or off.
+
+   {/* IMAGE PLACEHOLDER 6: Organization settings > Domain Health */}
+
+On the same page, you can turn **Weekly runs** on or off and see which domains use a setting different from the workspace default.
+
+### For one domain
+
+Changing a domain's setting requires edit access to that domain.
+
+1. Open the domain and go to the [**Advanced**](/setting-up-wisdom-ai/manage-domains/advanced-tab) tab.
+2. Find **Health auto-fix**.
+3. Turn **Apply verified fixes automatically** on or off.
+
+   {/* IMAGE PLACEHOLDER 7: the domain's Advanced tab with Health auto-fix */}
+
+## Limitations
+
+Self-Improving Context has these limits during the beta:
+
+- **Answer accuracy isn't measured:** Tests confirm that fixes run and match your schema. WisdomAI doesn't check fixes against your domain's [evaluation questions](/improve-wisdom-ai-responses/use-evaluations-sets-and-runs).
+- **There are no notifications:** Changes appear only in the **Domain Auto-fixes** card and the Changelog.
+- **The schedule is fixed:** You can't customize when the nightly and weekly runs happen.
+
+## Troubleshooting
+
+Use this table to find the likely cause of a problem and how to fix it.
+
+| What you see | Likely cause | What to do |
+| :-- | :-- | :-- |
+| Something in the domain changed, and nobody on your team made the change. | Self-Improving Context applied a fix after a Domain Health run. | Check the **Domain Auto-fixes** card, or look for the source **Auto-fix** in the Changelog. |
+| A change looks wrong. | The fix passed testing but isn't right for your domain. | Click **Undo** on the change, then tell your WisdomAI account team so they can improve the reviewer. |
+| A change has no **Undo** button. | Someone edited the item after the change was made. | Restore the earlier version from the Changelog, or edit the item directly. |
+| You see changes but no **Undo** buttons at all. | You have view-only access to the domain. | Ask a domain admin or editor to undo the change or give you edit access. |
+| A recommendation you expected wasn't applied. | It didn't pass testing, it's a type that always needs an admin, or Self-Improving Context is off for the workspace or domain. | Check both settings, then look for the recommendation in Domain Health. |
+| Nothing has been applied recently. | Weekly runs are turned off, or there was nothing to fix. | Check **Weekly runs** in **Organization settings** > **Domain Health**, or click **Run Analysis** on the domain. |
+| The card shows "Couldn't load auto-fix activity." | The activity couldn't be loaded. | Refresh the page. If the message stays, contact WisdomAI support with the domain name. |
+
+{/* IMAGE PLACEHOLDER 8: the "Couldn't load auto-fix activity" message */}
+
+## FAQs
+
+These are common questions about how Self-Improving Context behaves.
+
+<AccordionGroup>
+  <Accordion title="How is this different from Domain Health?">
+    Domain Health finds what needs updating and lists recommendations. Self-Improving Context tests those recommendations and applies the ones that pass, so your team doesn't have to work through each one.
+  </Accordion>
+
+  <Accordion title="Will it overwrite edits my team made?">
+    No. If someone edits an item after a fix, Undo is turned off for that fix so the later edit is never reverted.
+  </Accordion>
+
+  <Accordion title="Can it delete knowledge or skills?">
+    No. Removing context always requires an admin.
+  </Accordion>
+
+  <Accordion title="Does it use warehouse compute?">
+    Yes. Some tests run queries against your warehouse to confirm that repaired SQL works.
+  </Accordion>
+
+  <Accordion title="Who can undo a change?">
+    Anyone with edit access to the domain.
+  </Accordion>
+
+  <Accordion title="If I undo a change, will it come back?">
+    No. Undo also declines the recommendation, so the same fix isn't suggested again for that item.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+Learn more about the checks behind each fix and where changes are recorded.
+
+<CardGroup cols={2}>
+  <Card title="Domain Health" icon="heart-pulse" href="/setting-up-wisdom-ai/manage-domains/domain-health">
+    See how WisdomAI scores a domain and finds the recommendations that Self-Improving Context applies.
+  </Card>
+  <Card title="Changelog Tab" icon="clock-rotate-left" href="/setting-up-wisdom-ai/manage-domains/changelog-tab">
+    Track every change made to a domain, including automatic fixes.
+  </Card>
+</CardGroup>
