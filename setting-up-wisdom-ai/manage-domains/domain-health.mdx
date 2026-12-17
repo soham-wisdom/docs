@@ -4,7 +4,7 @@ keywords: ["domain health", "domain score"]
 boost: 0.15
 ---
 
-Domain Health gives domain administrators a clear, scored signal of whether a domain is well-configured and ready for reliable use. It evaluates three dimensions (schema, context, and usage), combines them into a single score, and surfaces a prioritized list of specific improvements you can accept or decline with one click. This guide walks you through how the score is calculated, how to run an analysis, and how to act on recommendations.
+Domain Health gives domain administrators a clear, scored signal of whether a domain is well-configured and ready for reliable use. It evaluates three dimensions (schema, context, and usage), combines them into a single score, and surfaces a prioritized list of specific improvements that you can review and then accept or decline. This guide walks you through how the score is calculated, how to run an analysis, and how to find, filter, and act on suggestions in the Health tab.
 
 ## How it works
 
@@ -19,41 +19,107 @@ A combination of deep data evaluations with actionable workflows across four pro
     - **Usage signals** track conversation volume, negative feedback rate, and limited-context rate.
   </Step>
   <Step title="Running an analysis" icon="play">
-    Click **Run Analysis** in the Domain Health tab. Use this before a planned rollout or after a significant domain change.
+    Click **Run Analysis** in the Health tab. The tab also shows when the analysis last ran (for example, **Last run Dec 14, 4:48 AM**). Use this before a planned rollout or after a significant domain change.
   </Step>
   <Step title="Recommendations" icon="lightbulb">
-    After each analysis, WisdomAI surfaces a prioritized list of specific actions:
-
-    | Priority | What it covers |
-    | :-- | :-- |
-    | **HIGH** | Direct SQL or knowledge fixes with a measurable impact on eval scores |
-    | **MEDIUM** | Knowledge additions for uncovered tables or ambiguous definitions |
-    | **LOW** | Hygiene improvements such as adding descriptions or renaming columns |
-
-    Each recommendation can be accepted (applied immediately) or declined (dismissed for 90 days).
+    After each analysis, WisdomAI surfaces suggestions in the Health tab, grouped by type and sorted by priority. See [View and filter suggestions](#view-and-filter-suggestions) and [Review a suggestion](#review-a-suggestion).
   </Step>
   <Step title="End-user readiness signals" icon="user-check">
     When a domain's health score falls below the production-ready threshold, a persistent banner appears in chat and explorer interfaces. Lower-health domains also display a **Learning** chip next to the domain name in the selector dropdown, visible to all users.
   </Step>
 </Steps>
 
-<video src="/videos/domain-health-v1.mp4" autoPlay loop muted playsInline controls />
+{/* REVIEW (Jason): Verified in the launch video: the tab is named Health, and the Run Analysis button and the "Last run" timestamp are in the Health tab. Not verified: the video never shows the health score, the three dimensions (schema, context, usage), the readiness banner, or the Learning chip, so those explanations are carried over unchanged from the pre-redesign page. Please confirm they still apply and where the score appears. Also confirm what the arrow on the Run Analysis button opens, and what the Review button with the sparkle icon next to the "Last run" timestamp does. The old walkthrough video (videos/domain-health-v1.mp4) was removed from this page because it shows the pre-redesign UI. The file is still in the repo. */}
+
+## View and filter suggestions
+
+Open a domain and select the **Health** tab. The tab lists suggestions in groups, sorted by priority from High to Low. At the top of the tab, a row of priority counts (for example, **High 10**, **Medium 3**, **Low 4**) shows how many suggestions there are at each priority. The tab also has filter and search controls, and shows how many suggestions are displayed (for example, **Showing 17 of 17**).
+
+Each suggestion has a priority:
+
+| Priority | What it covers |
+| :-- | :-- |
+| **High** | Direct SQL or knowledge fixes with a measurable impact on eval scores |
+| **Medium** | Knowledge additions for uncovered tables or ambiguous definitions |
+| **Low** | Hygiene improvements such as adding descriptions or renaming columns |
+
+Suggestions are grouped into the following issue types. Each group shows its priority and the number of suggestions it contains, and a short summary on the right, such as **User-facing · 8 requests** or **Proactive · 1 pair**.
+
+| Issue group | What it covers |
+| :-- | :-- |
+| **Explorer requests** | Suggestions based on requests from Explorer users, such as a reviewed query or knowledge that a user asked for. |
+| **Missing context** | Gaps in the domain's context that were found in conversations. |
+| **Duplicate context** | Pairs of context entries that duplicate each other. |
+| **Out of date with the schema** | Context that no longer matches the domain's schema. |
+| **Unused schema** | Schema items that aren't being used. |
+
+{/* REVIEW (Jason): Verified in the video: the five groups and their order, the priority count row, the "Showing 17 of 17" text, and the group summaries (User-facing and Proactive). The descriptions of Explorer requests, Missing context and Duplicate context are supported by the example rows and summaries ("From Priya K. · Explorer", "2 gaps · 9 conversations", "1 pair"). The descriptions of Out of date with the schema and Unused schema are still inferred from the names, so please provide the official definitions. Also confirm: (a) what User-facing and Proactive mean (they aren't explained on this page); (b) that the priority table above, carried over from the pre-redesign page, still applies, and whether each group always has the same priority (the video shows Explorer requests and Missing context as High, Duplicate context and Out of date with the schema as Medium, and Unused schema as Low). */}
+
+To find the suggestions you want to act on:
+
+1. Check the priority counts at the top of the tab to see where the High priority suggestions are.
+2. Select a priority (for example, **High**) to show only the suggestions with that priority.
+3. Use the filter control to narrow the list by issue type.
+4. Select a group to expand it and see its individual suggestions. Each suggestion shows its title, the type of change it proposes (for example, **Add reviewed query** or **Add knowledge**), where it came from, and a **Review** button.
+
+{/* REVIEW (Jason): In the video, selecting High hides the Medium and Low groups, which is how step 2 was written. The video doesn't show how to clear a priority filter, how filtering by issue type works (step 3 follows the confirmed summary), what the filter and search icons open, or whether priority and type filters can be combined. The text under "Showing" stayed at 17 of 17 after High was selected, so please confirm that counter. */}
+
+> **[Screenshot pending: Redesigned Health tab with priority filters and grouped issues]**
+
+> **[Screenshot pending: Expanded issue group showing individual suggestions]**
+
+## Review a suggestion
+
+To review a suggestion:
+
+1. Open the **Health** tab.
+2. Review the prioritized suggestions.
+3. Expand an issue group.
+4. Click **Review** on an individual suggestion. A drawer opens on the right side of the page.
+5. In the drawer, inspect the reason for the suggestion and any proposed SQL or context changes. For a suggested Reviewed Query, for example, the drawer shows who requested it, why it's suggested, and the suggested SQL.
+6. Review the suggested action, then click **Accept** or **Decline** at the bottom of the drawer.
+
+The top of the drawer shows the suggestion type and priority (for example, **Explorer request · High**), your position in the list (for example, **1 of 10**) with arrows on either side, and a close button.
+
+When you accept a suggestion, the drawer closes and the suggestion is removed from its group. The priority counts update to match.
+
+> **[Screenshot pending: Review drawer showing a suggested Reviewed Query with its SQL]**
+
+SQL diffs stay collapsed until you open them.
+
+> **[Screenshot pending: SQL diff expanded in the review drawer]**
+
+Accepting a suggestion applies the change, and it takes effect on the next query. Declining a suggestion dismisses it for 90 days.
+
+{/* REVIEW (Jason): Verified in the video (Explorer request > Net revenue by region for last quarter): the Review button on each suggestion, the right-hand drawer with the type and priority, the title, Requested by, Why, and Suggested reviewed query sections, the position indicator with arrows, the close button, and the Decline and Accept buttons at the bottom. After Accept, the drawer closes, the row briefly turns green, then disappears, and High drops from 10 to 9 in the priority row and from 8 to 7 in the group. No confirmation dialog or message is shown. Not verified: (a) what the arrows in the drawer do (they probably move between suggestions, which would fit "1 of 10" matching High 10); (b) the drawer layout for suggestion types other than a reviewed query (for example, Add knowledge, Missing context, or schema suggestions) and whether "Requested by" and "Why" appear for them; (c) what Decline does on screen; (d) that accepted changes apply immediately and that declined suggestions are dismissed for 90 days. The last two statements come from the pre-redesign page and weren't shown. (e) The drawer in the video has no SQL diff. Confirm which suggestion types show a diff and how it's opened. */}
+
+## Automatic fixes
+
+Domain Health can also apply some fixes automatically. Automatic fixes appear alongside the suggestions that are waiting for your review. You can undo an automatic fix.
+
+You can filter suggestions and fixes by priority and type.
+
+> **[Screenshot pending: Automatic fixes shown alongside suggestions waiting for review, with the Undo action]**
+
+{/* REVIEW (Jason): Automatic fixes, Undo, and collapsed SQL diffs come from your summary. None of them appear in the launch video, so nothing on this page describes where they appear or how they work. Please confirm: (a) which fixes are applied automatically and whether this is configurable; (b) where the Undo action appears, whether it needs confirmation, and what it reverts (for example, whether the related suggestion returns to the review list); (c) that the priority and type filters apply to automatic fixes as well as to suggestions waiting for review. */}
 
 ## Target users
 
 Domain Health is available to:
 
-- **Domain Admins**: Run analyses, review recommendations, and monitor scores over time.
+- **Domain Admins**: Run analyses, review suggestions, and monitor scores over time.
 - **Data Analysts**: See the readiness banner and Learning chip when a domain is below threshold.
+
+{/* REVIEW (Jason): The two roles above are carried over from the pre-redesign page. Not confirmed for the redesigned Health tab: which roles or permissions can run an analysis, review suggestions, and accept or decline them, and which roles see the readiness banner and Learning chip. Nothing was changed pending confirmation. */}
 
 ## FAQs
 
 <AccordionGroup>
   <Accordion title="How often does the automated health check run?">
-    Analysis runs can be triggered manually from the Domain Health tab. Weekly automated runs can also be enabled, per account and per domain.
+    Analysis runs can be triggered manually from the Health tab. Weekly automated runs can also be enabled, per account and per domain.
   </Accordion>
 
-  <Accordion title="Does accepting a recommendation apply changes immediately?">
+  <Accordion title="Does accepting a suggestion apply changes immediately?">
     Yes. The change takes effect on the next query.
   </Accordion>
 
@@ -74,9 +140,19 @@ Domain Health is available to:
   </Accordion>
 </AccordionGroup>
 
+{/* REVIEW (Jason): The FAQ answers are carried over from the pre-redesign page, with only the tab name ("Health tab") and the word "suggestion" updated. Not confirmed for the redesign: (a) accepting a suggestion applies the change on the next query (also stated in "Review a suggestion"); (b) weekly automated runs, per account and per domain; (c) how context quality is measured and what happens when a domain has no Reviewed Queries; (d) the schema quality versus context quality definitions; (e) MCP data source support; (f) the Learning chip and the production-ready threshold. Nothing was removed pending confirmation. */}
+
 ## Next steps
 
 <CardGroup cols={2}>
+  <Card title="Use Evaluation Sets and Runs" icon="clipboard-check" href="/improve-wisdom-ai-responses/use-evaluations-sets-and-runs">
+    Test how your domain answers specific questions, and review failing questions to find what needs fixing.
+  </Card>
+
+  <Card title="Evaluation Tab" icon="flask" href="/setting-up-wisdom-ai/manage-domains/evaluation-tab">
+    See an overview of the Sets, Needs attention, and Run History sections of the Evaluation tab.
+  </Card>
+
   <Card title="Advanced data modeling" icon="sitemap" href="/setting-up-wisdom-ai/advanced-data-modeling-creating-context">
     Learn how to add the metrics, joins, and context that improve your schema and context quality scores.
   </Card>
