@@ -4,30 +4,36 @@ title: "Evaluation Tab"
 
 The Evaluation tab is used to test and validate AI behavior within a domain. Within this section, you can create specific sets of prompts to simulate user interactions. Provide expected SQL outputs alongside these prompts to directly measure the AI's accuracy in translating natural language into correct database queries. After running evaluations, you can review the results to identify areas for improvement.
 
+### **Evaluation Sets**
+
+At the top of the Evaluation tab, you can find the Evaluation Sets section, where you can create and manage collections of prompts for evaluating AI behavior. Add a new evaluation set by clicking **New set** in the top right of the Evaluation tab, and choosing **Upload CSV** or **Empty set**. Existing evaluation sets are listed in this view, allowing you to review and manage them over time. You can also see the performance of your eval sets over time on the graph.
+
 <Frame>
   <img
-    src="/images/new-ui-evaluation-tab.png"
-    alt="UI snippet showing the Evaluation Tab"
-    lightAlt="UI snippet showing the Evaluation Tab"
-    darkAlt="UI snippet showing the Evaluation Tab"
-    className="dark:hidden"
-  />
-  <img
-    src="/dark-img/new-ui-evaluation-tab.png"
-    alt="UI snippet showing the Evaluation Tab"
-    lightAlt="UI snippet showing the Evaluation Tab"
-    darkAlt="UI snippet showing the Evaluation Tab"
-    className="hidden dark:block"
+    src="/images/evaluation.png"
+    alt="UI snippet showing the Evaluation tab, the Sets section, and the New set button"
+    lightAlt="UI snippet showing the Evaluation tab, the Sets section, and the New set button"
+    darkAlt="UI snippet showing the Evaluation tab, the Sets section, and the New set button"
   />
 </Frame>
 
-### **Evaluation Sets**
+<Note>
+  If enabled for you, Domain Agent in Beta can also create Evaluation Sets for you.
+</Note>
 
-Create and manage collections of prompts for evaluating AI behavior. Add a new evaluation set by providing a name and a JSON definition containing prompts, optionally including expected SQL. Existing evaluation sets are listed in this view, allowing you to review and manage them over time.
+### **Needs Attention**
 
-### **Evaluation Runs**
+In the middle of the Evaluation tab, the **Needs attention** section shows all failing eval questions from your latest Evaluation Runs, grouped by Evaluation Set. The **Last run** column shows when that eval question was most recently run. The **Last 3 runs** column represents the three most recent Evaluation Runs for the eval question, where each group of dots is the Evaluation Run and each dot represents a single time the eval question was run (also called a repetition).
 
-Find a list of completed evaluation runs and their results. This view allows you to review past executions, compare outcomes, and track how AI performance changes over time.
+You can then select which failing eval questions you want to investigate and fix by selecting them with the checkbox on the left, and then clicking **Review**.
+
+<Note>
+  If enabled for you, Domain Agent in Beta can also investigate and suggest fixes for your failing eval questions after you click Review.
+</Note>
+
+### **Run History**
+
+At the bottom of the Evaluation tab, find a list of completed evaluation runs and their results. This view allows you to review past executions, compare outcomes, and track how AI performance changes over time.
 
 <Note>
   To learn how to create an Evaluation Set, understand indicators, and review results, consult the related article [Use Evaluation Sets and Runs](/improve-wisdom-ai-responses/use-evaluations-sets-and-runs).
