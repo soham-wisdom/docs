@@ -11,16 +11,15 @@ An Evaluation Set is a collection of questions that simulate user interactions. 
 To create an Evaluation Set:
 
 1. Open a domain and select the **Evaluation** tab.
-2. In the **Sets** section, click **New set**.
-3. Choose **Upload CSV** or **Empty set**.
-4. Enter a name for the set and configure its questions. For each question, you can set:
+2. In the **Sets** section, click **New set** and choose **Upload CSV** or **Empty set**.
+3. Enter a name for the set and configure its questions. For each question, you can set:
    - **Question:** The natural-language question to ask, as a user would.
    - **Ground truth SQL (optional):** The expected SQL query for the question. The AI's generated SQL is compared against it.
    - **Expectations:** Criteria that the answer should meet.
    - **Grading instructions:** Additional guidance on how the answer should be graded.
-5. Create the set. The new set appears in the **Sets** section.
+4. Create the set. It appears in the **Sets** section.
 
-{/* REVIEW (Jason): The launch video confirms the Sets section and the New set button, but doesn't show the set creation flow, so steps 3 to 5 come from the confirmed flow in the request and aren't verified on screen. Confirm: (a) the exact label of the final button in step 5; (b) the expected CSV columns/format, which this page doesn't describe yet; (c) the definitions of Expectations and Grading instructions, and whether grading instructions apply per question, per set, or both. The GraphQL API exposes plain-language `assertions` and per-turn `gradingInstructions`, plus set-level `customGradingInstructions`; the UI mapping is assumed, not verified. */}
+{/* REVIEW (Jason): The launch video confirms the Sets section and the New set button, but doesn't show the set creation flow, so steps 2 to 4 come from the confirmed flow in the request and aren't verified on screen. Confirm: (a) the exact label of the final button in step 4; (b) the expected CSV columns/format, which this page doesn't describe yet; (c) the definitions of Expectations and Grading instructions, and whether grading instructions apply per question, per set, or both. The GraphQL API exposes plain-language `assertions` and per-turn `gradingInstructions`, plus set-level `customGradingInstructions`; the UI mapping is assumed, not verified. */}
 
 > **[Screenshot pending: Create Evaluation Set dialog, showing the question editor with Ground truth SQL, expectations, and grading instructions]**
 
@@ -32,51 +31,36 @@ To create an Evaluation Set:
 
 To run an Evaluation Set:
 
-1. In the **Sets** section of the Evaluation tab, open the Evaluation Set you want to run.
+1. In the **Sets** section, open the Evaluation Set you want to run.
 2. Click **Run all**.
 3. Select all questions, or select only the questions you want to run.
 4. Choose an execution mode from the options available to you.
 5. Run the evaluation.
-6. When the run finishes, review the scores and the results of individual questions. See [Review evaluation results](#review-evaluation-results).
+6. When the run finishes, review the scores and individual question results. See [Review evaluation results](#review-evaluation-results).
 
-{/* REVIEW (Jason): The launch video doesn't show a run being started, so this whole flow is unverified on screen. Confirm: (a) how a user opens a set from the Sets section (the set names appear as links in the mock UI); (b) the execution modes available and what each one means. The Run history "Trigger" column in the mock UI shows modes such as Classic and Thinking, but this page doesn't define them; (c) the label of the button that starts the run in step 5. */}
+{/* REVIEW (Jason): The launch video doesn't show a run being started, so this whole flow is unverified on screen. Confirm: (a) how a user opens a set from the Sets section (the set names appear as links in the mock UI); (b) the execution modes available and what each one means. The Run history "Trigger" column in the mock UI shows modes such as Classic and Thinking, but this page doesn't define them; (c) the label of the button that starts the run in step 4. */}
 
 > **[Screenshot pending: Run a set dialog, showing question selection and execution mode]**
 
 ## Review evaluation results
 
-The Evaluation Sets and Run History sections are part of the same Evaluation tab. You don't need to switch between sub-tabs to start a run and see its results.
-
-### Run History
-
-The **Run history** section at the bottom of the Evaluation tab lists completed and in-progress runs. For each run, it shows:
-
-- **Set:** The Evaluation Set that was run.
-- **When:** When the run started.
-- **Trigger:** What started the run, such as the number of questions run and the execution mode.
-- **Score:** How many questions passed out of the total, and the percentage (for example, 31/50 62%).
-- **Repetitions:** One dot for each time a question was run. Red dots are failed repetitions and green dots are passed repetitions.
-- **Consistency** and **Change:** Additional indicators for comparing runs over time.
-- **Status:** Whether the run is in progress (**Running**) or finished (**Completed**).
-
-{/* REVIEW (Jason): The launch video never scrolls to Run history, so this list comes from the mock-UI screenshot only. Define Consistency and Change (the mock UI shows values such as "100%", "No change", and "2 broke", and info icons on Repetitions and Consistency), and confirm Running is still a status value and how to open a run to see its questions. */}
+After running an Evaluation Set, you can track its performance over time, review individual question results, and compare previous runs.
 
 ### Set results
 
-The **Sets** section at the top of the Evaluation tab shows how your sets are performing:
+The **Sets** section gives you an overview of how your evaluations are performing.
 
-- **Score trend:** A graph of each set's score over time. You can change the period with **View last** (for example, 12 months).
-- **Set table:** Next to the graph, each set's **Latest** score, the change since the previous run (**Δ**), and its **Next run** (for example, Not scheduled).
+- **Score trend:** A graph of each set's score over time. Change the period with **View last**.
+- **Set table:** Each set's **Latest** score, the change since the previous run (**Δ**), and its **Next run**.
 
-Open an Evaluation Set to review passing and failing statuses and the results of individual questions. Each question's result includes:
+Open an Evaluation Set to see which questions passed or failed and examine the generated SQL, grading results, and expected answers.
 
 | Component | Description |
 | :-- | :-- |
-| **Question** | The question that was run. |
 | **Status** | Whether the question is passing or failing. |
 | **Judge reasoning** | The automatic grade for the question, shown as **Auto** with a **Pass** or **Fail** result. A question can pass even if the generated SQL isn't identical to the Ground truth SQL, as long as the result meets the criteria. |
 | **Grade by hand** | Buttons to mark the question **Pass** or **Fail** yourself, which overrides the automatic grade. |
-| **Ground truth** | The expected or correct outcome, typically the ideal SQL query (for example, `SELECT SUM(amount) FROM Opportunity`). |
+| **Ground truth** | The expected or correct outcome, typically the ideal SQL query. |
 | **Generated** | The SQL that the AI generated for the question. |
 | **Open conversation** | A link to the full conversation for the question. |
 
@@ -87,22 +71,35 @@ Open an Evaluation Set to review passing and failing statuses and the results of
 </Tip>
 
 <Warning>
-  Providing incorrect Ground truth SQL leads to a syntax or semantic error. The system displays an error message that describes the problem, often including where in the query it occurred, to help you correct it.
+  Incorrect Ground truth SQL causes a syntax or semantic error. The error message describes the problem and often where in the query it occurred, so you can correct it.
 </Warning>
+
+### Run history
+
+Use **Run history** to review previous executions, compare scores, and track changes in performance. Each entry shows:
+
+- **Set:** The Evaluation Set that was run.
+- **When:** When the run started.
+- **Trigger:** What started the run, such as the number of questions run and the execution mode.
+- **Score:** How many questions passed out of the total, and the percentage.
+- **Repetitions:** One dot for each time a question was run. Red dots are failed repetitions and green dots are passed repetitions.
+- **Consistency** and **Change:** Additional indicators for comparing runs over time.
+- **Status:** Whether the run is in progress (**Running**) or finished (**Completed**).
+
+{/* REVIEW (Jason): The launch video never scrolls to Run history, so this list comes from the mock-UI screenshot only. Define Consistency and Change (the mock UI shows values such as "100%", "No change", and "2 broke", and info icons on Repetitions and Consistency), and confirm Running is still a status value and how to open a run to see its questions. */}
 
 > **[Screenshot pending: Evaluation results for a set (passing and failing statuses, score trend, and individual question results) and the Run history section]**
 
 ## Review failing questions
 
-When questions fail, use the **Needs attention** section of the Evaluation tab to investigate them. It brings failing questions from all your Evaluation Sets into one place, so you don't need to open each set one by one.
+When questions fail, use **Needs attention** to investigate them. It brings failing questions from all your Evaluation Sets into one place, so you don't need to open each set one by one.
 
 ### Find failing questions
 
-1. Open the Evaluation tab.
-2. Find **Needs attention**. The heading shows how many questions are failing (for example, **31 questions**). It consolidates the failing questions from your latest runs across all Evaluation Sets, grouped by set.
-3. Review the failures. Each set shows its score, the change since the previous run, and how many of its questions are failing (for example, **Silver 40% No change 3 of 5 failing**). Expand a set to see its failing questions. For each question:
+1. Open the Evaluation tab and find **Needs attention**. It lists failing questions from your latest runs, grouped by set, with the total.
+2. Expand a set to see its failing questions. Each set shows its score, the change since the previous run, and how many of its questions are failing. For each question:
    - **Last run** shows when the question was most recently run.
-   - **Last 3 runs** shows the three most recent runs of that question. Each group of dots is one run, and each dot is one repetition: red for a failed repetition and green for a passed one.
+   - **Last 3 runs** shows the question's three most recent runs. Each group of dots is one run, and each dot is one repetition (red for failed, green for passed).
 
 > **[Screenshot pending: Needs attention section with failing questions grouped by Evaluation Set]**
 
@@ -110,18 +107,15 @@ When questions fail, use the **Needs attention** section of the Evaluation tab t
 
 ### Investigate failing questions
 
-1. Click **Review** at the top of **Needs attention**. The button shows how many questions are failing (for example, **Review 31 failing**), and it opens all of them as a review queue.
-2. In the review queue, the list on the left shows each failing question and its status, and the header shows where you are in the queue (for example, **Question 1 of 31**). Step through the questions in the queue.
-3. For the selected question, compare the expected SQL (**Ground truth**) with the **Generated** SQL. They're displayed side by side, and the differences between them are highlighted.
-4. Check the **Judge reasoning** result (for example, **Auto · Fail**). To override the automatic grade, use **Grade by hand** and select **Pass** or **Fail**.
-5. To see the full exchange for the question, click **Open conversation**.
-6. Investigate the cause of the failure.
+1. Click **Review** at the top of **Needs attention** to open all failing questions as a review queue. To review only some, select them with the checkboxes first.
+2. Step through the questions in the queue. The list on the left shows each failing question and its status.
+3. Compare the expected SQL (**Ground truth**) with the **Generated** SQL. They appear side by side, with the differences highlighted.
+4. Check the **Judge reasoning** result. To override the automatic grade, use **Grade by hand** and select **Pass** or **Fail**.
+5. To see the full conversation for the question, click **Open conversation**.
 
 Use what you find to decide how to improve the domain, for example by updating its context. See [Context tab](/setting-up-wisdom-ai/manage-domains/context-tab).
 
-To review only some of the failing questions, select them first with the checkboxes on the left of **Needs attention**, and then click **Review**.
-
-{/* REVIEW (Jason): The video shows the top-level Review button (with nothing selected) opening all 31 failing questions in the queue, so step 1 is verified. It doesn't show selecting a subset with the checkboxes (the checkboxes are visible), or how the queue behaves after that. The last paragraph above follows the Evaluation Tab page. Also not shown: (a) how to move between questions (clicking an item in the left list, or other controls); (b) what happens to a question after you grade it by hand; (c) what happens to the queue when you leave it. */}
+{/* REVIEW (Jason): The video shows the top-level Review button (with nothing selected) opening all 31 failing questions in the queue, so the first part of step 1 is verified. It doesn't show selecting a subset with the checkboxes (the checkboxes are visible), or how the queue behaves after that. The sentence about selecting a subset in step 1 follows the Evaluation Tab page. Also not shown: (a) how to move between questions (clicking an item in the left list, or other controls); (b) what happens to a question after you grade it by hand; (c) what happens to the queue when you leave it. */}
 
 > **[Screenshot pending: Review queue with the list of failing questions on the left and Ground truth and Generated SQL side by side]**
 
@@ -131,7 +125,7 @@ If Domain Agent (Beta) is enabled, you can use it to investigate failing questio
 
 1. Click **Review with Domain Agent** to investigate a failing question. The agent compares the expected and generated SQL and explains what it found.
 2. Review the suggested fix and choose **Yes, correct and rerun** or **No, leave unchanged**.
-3. If you choose **Yes, correct and rerun**, Domain Agent stages the change in a draft and reruns the affected question. Choosing this option doesn't publish the change.
+3. If you choose **Yes, correct and rerun**, Domain Agent stages the change in a draft and reruns the affected question.
 
 <Note>
   Changes remain in a draft and aren't published until you approve them.
@@ -145,7 +139,7 @@ If Domain Agent (Beta) is enabled, you can use it to investigate failing questio
 
 <CardGroup cols={2}>
   <Card title="Evaluation Tab" icon="clipboard-check" href="/setting-up-wisdom-ai/manage-domains/evaluation-tab">
-    See an overview of the Sets, Needs attention, and Run History sections of the Evaluation tab.
+    See an overview of the Sets, Needs attention, and Run history sections of the Evaluation tab.
   </Card>
 
   <Card title="Domain Health" icon="heart-pulse" href="/setting-up-wisdom-ai/manage-domains/domain-health">

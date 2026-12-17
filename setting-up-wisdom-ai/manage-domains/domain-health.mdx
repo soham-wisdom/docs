@@ -4,28 +4,28 @@ keywords: ["domain health", "domain score"]
 boost: 0.15
 ---
 
-Domain Health gives domain administrators a clear, scored signal of whether a domain is well-configured and ready for reliable use. It evaluates three dimensions (schema, context, and usage), combines them into a single score, and surfaces a prioritized list of specific improvements that you can review and then accept or decline. This guide walks you through how the score is calculated, how to run an analysis, and how to find, filter, and act on suggestions in the Health tab.
+Domain Health assesses schema, context, and usage to help administrators identify issues and prioritize improvements. It combines these signals into a health score and provides actionable suggestions.
 
 ## How it works
 
-A combination of deep data evaluations with actionable workflows across four progressive stages to ensure your data models are production-ready.
+The process combines health assessments with actionable recommendations to help identify and resolve issues within a domain.
 
 <Steps>
   <Step title="Health dimensions" icon="chart-network">
-    Domain Health evaluates three dimensions:
+    The assessment covers three dimensions:
 
     - **Schema quality** assesses whether the domain's table and column definitions are clear and usable. It flags cryptic or ambiguous names and overlapping names that lack descriptions.
-    - **Context quality** re-runs your Reviewed Queries through the system and evaluates whether the generated SQL matches expected output. The Context Quality Agent diagnoses root causes, knowledge conflicts, stale definitions, contradictions  and proposes specific fixes.
+    - **Context quality** re-runs your Reviewed Queries through the system and evaluates whether the generated SQL matches expected output. The Context Quality Agent diagnoses root causes, knowledge conflicts, stale definitions, and contradictions, and proposes specific fixes.
     - **Usage signals** track conversation volume, negative feedback rate, and limited-context rate.
   </Step>
   <Step title="Running an analysis" icon="play">
-    Click **Run Analysis** in the Health tab. The tab also shows when the analysis last ran (for example, **Last run Dec 14, 4:48 AM**). Use this before a planned rollout or after a significant domain change.
+    Click **Run Analysis** in the Health tab. The tab also shows when the analysis last ran. Run an analysis before a planned rollout or after a significant domain change.
   </Step>
   <Step title="Recommendations" icon="lightbulb">
     After each analysis, WisdomAI surfaces suggestions in the Health tab, grouped by type and sorted by priority. See [View and filter suggestions](#view-and-filter-suggestions) and [Review a suggestion](#review-a-suggestion).
   </Step>
   <Step title="End-user readiness signals" icon="user-check">
-    When a domain's health score falls below the production-ready threshold, a persistent banner appears in chat and explorer interfaces. Lower-health domains also display a **Learning** chip next to the domain name in the selector dropdown, visible to all users.
+    When a domain's health score falls below the production-ready threshold, a persistent banner appears in chat and Explorer interfaces. Lower-health domains also display a **Learning** chip next to the domain name in the selector dropdown, visible to all users.
   </Step>
 </Steps>
 
@@ -33,7 +33,7 @@ A combination of deep data evaluations with actionable workflows across four pro
 
 ## View and filter suggestions
 
-Open a domain and select the **Health** tab. The tab lists suggestions in groups, sorted by priority from High to Low. At the top of the tab, a row of priority counts (for example, **High 10**, **Medium 3**, **Low 4**) shows how many suggestions there are at each priority. The tab also has filter and search controls, and shows how many suggestions are displayed (for example, **Showing 17 of 17**).
+Open a domain and select the **Health** tab. Suggestions are listed in groups, sorted by priority from High to Low. Priority counts at the top of the tab show how many suggestions there are at each priority, and filter and search controls help you narrow the list.
 
 Each suggestion has a priority:
 
@@ -43,7 +43,7 @@ Each suggestion has a priority:
 | **Medium** | Knowledge additions for uncovered tables or ambiguous definitions |
 | **Low** | Hygiene improvements such as adding descriptions or renaming columns |
 
-Suggestions are grouped into the following issue types. Each group shows its priority and the number of suggestions it contains, and a short summary on the right, such as **User-facing · 8 requests** or **Proactive · 1 pair**.
+Suggestions are grouped into the following issue types. Each group shows its priority, the number of suggestions it contains, and a short summary on the right.
 
 | Issue group | What it covers |
 | :-- | :-- |
@@ -57,12 +57,11 @@ Suggestions are grouped into the following issue types. Each group shows its pri
 
 To find the suggestions you want to act on:
 
-1. Check the priority counts at the top of the tab to see where the High priority suggestions are.
-2. Select a priority (for example, **High**) to show only the suggestions with that priority.
-3. Use the filter control to narrow the list by issue type.
-4. Select a group to expand it and see its individual suggestions. Each suggestion shows its title, the type of change it proposes (for example, **Add reviewed query** or **Add knowledge**), where it came from, and a **Review** button.
+1. Select a priority in the counts at the top of the tab, such as **High**, to show only suggestions with that priority.
+2. Use the filter control to narrow the list by issue type.
+3. Select a group to expand it and see its individual suggestions. Each suggestion shows its title, the type of change it proposes (for example, **Add reviewed query** or **Add knowledge**), where it came from, and a **Review** button.
 
-{/* REVIEW (Jason): In the video, selecting High hides the Medium and Low groups, which is how step 2 was written. The video doesn't show how to clear a priority filter, how filtering by issue type works (step 3 follows the confirmed summary), what the filter and search icons open, or whether priority and type filters can be combined. The text under "Showing" stayed at 17 of 17 after High was selected, so please confirm that counter. */}
+{/* REVIEW (Jason): In the video, selecting High hides the Medium and Low groups, which is how step 1 was written. The video doesn't show how to clear a priority filter, how filtering by issue type works (step 2 follows the confirmed summary), what the filter and search icons open, or whether priority and type filters can be combined. The text under "Showing" stayed at 17 of 17 after High was selected, so please confirm that counter. */}
 
 > **[Screenshot pending: Redesigned Health tab with priority filters and grouped issues]**
 
@@ -72,16 +71,13 @@ To find the suggestions you want to act on:
 
 To review a suggestion:
 
-1. Open the **Health** tab.
-2. Review the prioritized suggestions.
-3. Expand an issue group.
-4. Click **Review** on an individual suggestion. A drawer opens on the right side of the page.
-5. In the drawer, inspect the reason for the suggestion and any proposed SQL or context changes. For a suggested Reviewed Query, for example, the drawer shows who requested it, why it's suggested, and the suggested SQL.
-6. Review the suggested action, then click **Accept** or **Decline** at the bottom of the drawer.
+1. In the **Health** tab, expand an issue group and click **Review** on a suggestion. A drawer opens on the right side of the page.
+2. Inspect the reason for the suggestion and any proposed SQL or context changes. For a suggested Reviewed Query, for example, the drawer shows who requested it, why it's suggested, and the suggested SQL.
+3. Click **Accept** or **Decline** at the bottom of the drawer.
 
-The top of the drawer shows the suggestion type and priority (for example, **Explorer request · High**), your position in the list (for example, **1 of 10**) with arrows on either side, and a close button.
+The top of the drawer shows the suggestion type and priority, and your position in the list, with arrows on either side.
 
-When you accept a suggestion, the drawer closes and the suggestion is removed from its group. The priority counts update to match.
+Accepting a suggestion applies the change, and it takes effect on the next query. The drawer closes, and the suggestion is removed from its group and from the priority counts. Declining a suggestion dismisses it for 90 days.
 
 > **[Screenshot pending: Review drawer showing a suggested Reviewed Query with its SQL]**
 
@@ -89,15 +85,11 @@ SQL diffs stay collapsed until you open them.
 
 > **[Screenshot pending: SQL diff expanded in the review drawer]**
 
-Accepting a suggestion applies the change, and it takes effect on the next query. Declining a suggestion dismisses it for 90 days.
-
 {/* REVIEW (Jason): Verified in the video (Explorer request > Net revenue by region for last quarter): the Review button on each suggestion, the right-hand drawer with the type and priority, the title, Requested by, Why, and Suggested reviewed query sections, the position indicator with arrows, the close button, and the Decline and Accept buttons at the bottom. After Accept, the drawer closes, the row briefly turns green, then disappears, and High drops from 10 to 9 in the priority row and from 8 to 7 in the group. No confirmation dialog or message is shown. Not verified: (a) what the arrows in the drawer do (they probably move between suggestions, which would fit "1 of 10" matching High 10); (b) the drawer layout for suggestion types other than a reviewed query (for example, Add knowledge, Missing context, or schema suggestions) and whether "Requested by" and "Why" appear for them; (c) what Decline does on screen; (d) that accepted changes apply immediately and that declined suggestions are dismissed for 90 days. The last two statements come from the pre-redesign page and weren't shown. (e) The drawer in the video has no SQL diff. Confirm which suggestion types show a diff and how it's opened. */}
 
 ## Automatic fixes
 
-Domain Health can also apply some fixes automatically. Automatic fixes appear alongside the suggestions that are waiting for your review. You can undo an automatic fix.
-
-You can filter suggestions and fixes by priority and type.
+Some fixes can be applied automatically and appear alongside suggestions awaiting review. You can undo an automatic fix.
 
 > **[Screenshot pending: Automatic fixes shown alongside suggestions waiting for review, with the Undo action]**
 
@@ -128,7 +120,7 @@ Domain Health is available to:
   </Accordion>
 
   <Accordion title="What's the difference between schema quality and context quality?">
-    Schema quality evaluates the structural layer, whether names are clear, joins are defined, and tables are accessible. Context quality evaluates the knowledge layer, whether the domain's curated content produces correct answers on queries it has been taught.
+    Schema quality evaluates the structural layer: whether names are clear, joins are defined, and tables are accessible. Context quality evaluates the knowledge layer: whether the domain's curated content produces correct answers on queries it has been taught.
   </Accordion>
 
   <Accordion title="Does Domain Health work for MCP data sources?">
@@ -150,7 +142,7 @@ Domain Health is available to:
   </Card>
 
   <Card title="Evaluation Tab" icon="flask" href="/setting-up-wisdom-ai/manage-domains/evaluation-tab">
-    See an overview of the Sets, Needs attention, and Run History sections of the Evaluation tab.
+    See an overview of the Sets, Needs attention, and Run history sections of the Evaluation tab.
   </Card>
 
   <Card title="Advanced data modeling" icon="sitemap" href="/setting-up-wisdom-ai/advanced-data-modeling-creating-context">
