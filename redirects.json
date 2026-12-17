@@ -250,5 +250,40 @@
     "source": "/integrations/graphql-api/objects/job-status",
     "destination": "/integrations/graphql-api/objects/job-history",
     "permanent": true
+  },
+  {
+    "source": "/integrations/embedding/embedding",
+    "destination": "/integrations/embeddings/embedding",
+    "permanent": true
+  },
+  {
+    "source": "/integrations/embedding/chat/embed-chat",
+    "destination": "/integrations/embeddings/iframe/embed-chat",
+    "permanent": true
+  },
+  {
+    "source": "/manage-account/access-management/users-management",
+    "destination": "/manage-account/users-management",
+    "permanent": true
+  },
+  {
+    "source": "/manage-account/access-management/row-level-access-control",
+    "destination": "/manage-account/row-level-access-control/row-level-access-control",
+    "permanent": true
+  },
+  {
+    "source": "/advanced-features/agents/agents",
+    "destination": "/setting-up-wisdom-ai/agents/agents",
+    "permanent": true
+  },
+  {
+    "source": "/new-releases/march-2026/03-26",
+    "destination": "/product-updates/march-2026/march-features",
+    "permanent": true
+  },
+  {
+    "source": "/improve-wisdom-ai-responses/use-files-to-improve-responses",
+    "destination": "/improve-wisdom-ai-responses/attach-files-to-chat",
+    "permanent": true
   }
 ]
