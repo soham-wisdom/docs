@@ -223,6 +223,7 @@
             "group": "Domains",
             "pages": [
               "setting-up-wisdom-ai/manage-domains/understand-domains",
+              "setting-up-wisdom-ai/manage-domains/domain-agent",
               "setting-up-wisdom-ai/domain-groups",
               "setting-up-wisdom-ai/domain-groups-how-to",
               "setting-up-wisdom-ai/add-domain-specific-knowledge",
