@@ -1,0 +1,102 @@
+---
+title: "Connected Work Apps"
+---
+
+Connected Work Apps let you link your own apps, such as Gmail, Google Calendar, Linear, Atlassian, and Notion, so WisdomAI can use them when you chat. WisdomAI signs in with your account, sees only what your account can see, and no one else can use your connection. You can also block individual tools, so WisdomAI never gets access to actions you don't want it to take.
+
+## User-scoped and domain-scoped apps
+
+Each connected app has a scope:
+
+| Scope | What it means |
+|---|---|
+| User-scoped | Connected once by an individual user. Available only to that user, across all their domains and chats in WisdomAI. |
+| Domain-scoped | Added and configured by an admin for specific domains. Available to all users in those domains. |
+
+<Frame>
+  ![How connections work panel on the Connections page, describing user connectors, domain connectors, and privacy](/images/connected-work-apps-how-connections-work.png)
+</Frame>
+
+<Note>
+  Admins choose which connected apps (MCP and OAuth connectors) appear for your organization.
+</Note>
+
+## Privacy
+
+WisdomAI uses this app with your own permissions, both when you explicitly ask and in the background to proactively help you meet your specified goals. Your conversations follow your organization's usual sharing and admin visibility.
+
+## Connect an app
+
+This example connects Notion. The steps are the same for other apps.
+
+1. Click your name in the bottom-left sidebar to open the user menu, and select **Connections**.
+
+<Frame>
+  ![User menu open from the bottom-left sidebar with Connections highlighted](/images/connected-work-apps-user-menu.png)
+</Frame>
+
+2. On the **User** tab, scroll to the app you want to connect to and click **Connect** next to it.
+
+<Frame>
+  ![Connections page on the User tab, listing apps such as Atlassian, GitHub, Gmail, and Notion, each with a Connect button](/images/connected-work-apps-user-tab.png)
+</Frame>
+
+3. Review the **Connect** dialog, then click **Continue** and sign in to the app to authorize the connection.
+
+<Frame>
+  ![Connect Notion dialog with notes on tool permissions and privacy, a Cancel button, and a Continue to Notion button](/images/connected-work-apps-connect-dialog.png)
+</Frame>
+
+When the connection completes, the app appears as connected on the **User** tab.
+
+<Frame>
+  ![User tab with Notion at the top of the list marked as connected and a Connected to Notion message](/images/connected-work-apps-connected.png)
+</Frame>
+
+4. (Optional) Click the connected app to open its page, and adjust the tool permissions.
+
+## Manage tool permissions
+
+Click a connected app to open its page. The page shows the app's status and the **Reconnect** and **Disconnect** buttons. Under **Tool permissions**, you choose what WisdomAI can do in the app without asking you first.
+
+Each tool has one of three settings:
+
+| Setting | What it means |
+|---|---|
+| Always allow | WisdomAI can use the tool when required, without prompting you for permission. |
+| Always ask | WisdomAI prompts you for permission before it uses the tool. |
+| Blocked | WisdomAI can never use the tool. |
+
+<Frame>
+  ![Notion page with Connected status, Reconnect and Disconnect buttons, and tool permissions grouped into Reads data and Changes data](/images/connected-work-apps-tool-permissions.png)
+</Frame>
+
+Tools are grouped by whether they only read data or can also change it. Tools that only read data default to Always allow, and tools that can change or modify data default to Always ask. You can change the permission for individual tools in any app you connect to. Use the dropdown on a group to set all of its tools at once. The dropdown shows "Mixed" when the tools in a group have different settings.
+
+To stop WisdomAI from deleting your Notion pages, expand **Changes data** and set `notion-delete-pages` to Blocked.
+
+<Note>
+  Permissions apply to your connection only. Other people are not affected.
+</Note>
+
+## Ask WisdomAI about your connected app
+
+Start a new chat and ask a question about content in the connected app. For example: "Find our local dev setup docs in my Notion and summarize the first steps for a new engineer."
+
+WisdomAI searches the app with your own access and returns an answer with links back to the pages it used. To see how WisdomAI got the answer, expand the steps at the top of the response. They list the searches and tool calls WisdomAI ran in your app.
+
+<Frame>
+  ![Chat answer titled First steps for a new engineer, with links to Dev Onboarding, Python Setup, and Javascript Setup](/images/connected-work-apps-chat-answer.png)
+</Frame>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="MCP server" icon="plug" href="/integrations/mcp-server">
+    Connect external AI clients to WisdomAI through the MCP server.
+  </Card>
+
+  <Card title="Connect to Slack" icon="slack" href="/integrations/connect-to-slack">
+    Learn how to connect WisdomAI to Slack.
+  </Card>
+</CardGroup>
