@@ -250,5 +250,10 @@
     "source": "/integrations/graphql-api/objects/job-status",
     "destination": "/integrations/graphql-api/objects/job-history",
     "permanent": true
+  },
+  {
+    "source": "/integrations/personal-connections",
+    "destination": "/integrations/connected-work-apps",
+    "permanent": true
   }
 ]

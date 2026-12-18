@@ -174,7 +174,7 @@
             "group": "Integrations",
             "pages": [
               "integrations/connect-to-slack",
-              "integrations/personal-connections",
+              "integrations/connected-work-apps",
               "integrations/google-sheets",
               {
                 "group": "WisdomAI MCP Server",
