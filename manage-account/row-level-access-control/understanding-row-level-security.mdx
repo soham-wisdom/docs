@@ -32,6 +32,7 @@ Dynamic filters adapt to the identity of the logged-in user. Policies often rely
 Commonly used functions include:
 
 - `USER_EMAIL()` – returns the email address of the current user.
+- `IS_GROUP_MEMBER('group1', 'group2')` – checks the current user's membership against the group names you pass.
 - `USER_ATTRIBUTE('attribute_name')` – retrieves a custom attribute value for the user, typically synced from a SAML SSO provider during setup.
 
 Example:
