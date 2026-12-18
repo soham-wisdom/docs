@@ -1,0 +1,95 @@
+---
+title: "Microsoft Teams"
+keywords: ["microsoft teams", "teams", "teams app", "azure bot", "chat apps"]
+---
+
+{/*
+  TODO(eng) before publishing: confirm the items below. They are also listed in docs-drafts-open-items.md.
+  - Whether admins can download the app package from WisdomAI settings instead of requesting it from WisdomAI.
+  - The exact control under Settings > Integrations for cloud instances.
+  - The list under "What is available in Teams today", checked against the Teams App Launch backlog.
+  - Whether agent reports in Teams render as Adaptive Cards, and any table size limits compared with email.
+*/}
+
+With the WisdomAI app in Microsoft Teams, your team can ask data questions in a chat with WisdomAI or by mentioning it in a channel, and receive agent reports there. Answers use the same domains, roles and row-level security as the WisdomAI app, so a channel never shows anyone more than they are allowed to see.
+
+## Before you begin
+
+Make sure you have the following:
+
+- You are an admin in WisdomAI.
+- A Microsoft Teams administrator in your organization can upload a custom app. WisdomAI is installed from an app package rather than the Teams app store.
+- People who will use the app sign in to Teams and WisdomAI with the same work email.
+
+## Install the app
+
+The app is installed in Teams first, then connected in WisdomAI:
+
+1. Request the WisdomAI Teams app package from your WisdomAI contact or [support@wisdom.ai](mailto:support@wisdom.ai).
+2. Your Teams administrator uploads the package in the Teams admin center under **Teams apps** \> **Manage apps** \> **Upload new app**.
+3. Set the app policy so the people who should use WisdomAI can see the app.
+4. In WisdomAI, open **Settings** \> **Integrations** and connect **Microsoft Teams**. You do this once per instance.
+
+{/* TODO(screenshot): Microsoft Teams connection in WisdomAI under Settings > Integrations, before and after connecting. Capture it on the current UI once the exact control is confirmed. */}
+{/* TODO(screenshot): The WisdomAI app package uploaded in the Teams admin center (Teams apps > Manage apps), and the app policy that makes it visible to users. */}
+
+## Ask questions in Teams
+
+Once the app is installed and connected, you can ask WisdomAI in two places:
+
+- **In a chat:** open a one-to-one chat with WisdomAI and ask in plain language. Follow up in the same thread.
+- **In a channel:** add the app to the channel, then mention `@WisdomAI` with your question.
+
+Each answer links to the full analysis in WisdomAI.
+
+{/* TODO(screenshot): A question and answer in a one-to-one chat with WisdomAI in Teams, and a channel mention, each showing the link to the full analysis. */}
+
+## Get agent reports in Teams
+
+Agents can deliver their reports to Teams. Choose Teams as the delivery channel when you set up the agent. See [Prompt Mode](/setting-up-wisdom-ai/agents/tutorial-create-agent) and [Visual Mode](/setting-up-wisdom-ai/agents/visual-mode).
+
+{/* TODO(screenshot): An agent report delivered to Teams. Show it only once the Teams rendering (Adaptive Card or other) is confirmed. */}
+
+## What is available in Teams today
+
+Setting a default domain or chat mode, rating an answer, and answering every message in a channel automatically are available in [Slack](/integrations/connect-to-slack) and not yet in Teams.
+
+## Self-hosted deployments
+
+If WisdomAI runs in your own environment, Teams reaches it through Azure Bot Service, Microsoft's routing service for Teams apps. You register one Azure Bot resource in your own Azure tenant, which points the app's ID to the WisdomAI messaging endpoint in your deployment. The Azure Bot resource is a configuration record and runs no WisdomAI code. All WisdomAI processing and storage stay in your deployment.
+
+Involve these teams:
+
+- **Entra ID administrator:** create a single-tenant app registration and a client secret, then enter the App ID and secret in WisdomAI under **Settings** \> **Integrations**.
+- **Azure subscription owner:** create the Azure Bot resource, set its messaging endpoint to your WisdomAI deployment and turn on the Microsoft Teams channel. For the EU and India, the resource can be created as a regional service.
+- **Network and security:** allow inbound HTTPS on port 443 to the messaging endpoint, with a certificate from a trusted public CA. Allow outbound HTTPS on port 443 to `login.microsoftonline.com`, `login.botframework.com`, `*.botframework.com` and `smba.trafficmanager.net`.
+- **Teams administrator:** upload the WisdomAI app package and set the app policy, as in [Install the app](#install-the-app).
+
+Microsoft doesn't publish fixed source IP addresses for Azure Bot Service, so WisdomAI verifies every incoming request with the Microsoft-signed token rather than an IP allowlist. The client secret stays in your Entra tenant and your WisdomAI deployment; WisdomAI does not hold it.
+
+Microsoft's documentation is authoritative for these steps: Create an Azure Bot resource, Bot Connector authentication, Bot Framework security FAQ and Regionalization in Azure Bot Service. Contact [support@wisdom.ai](mailto:support@wisdom.ai) for a full architecture and security overview to share with your IT team.
+
+{/* TODO(docs): Link the four Microsoft documentation pages named above once the exact URLs are confirmed. */}
+
+## Troubleshooting
+
+If something isn't working, check the following:
+
+- **WisdomAI doesn't recognize a user:** check that their Teams email matches the email on their WisdomAI account.
+- **The app doesn't appear for a user:** check the Teams app setup and permission policies for that user.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Slack" icon="slack" href="/integrations/connect-to-slack">
+    Ask WisdomAI questions and get agent reports in Slack.
+  </Card>
+
+  <Card title="WisdomAI MCP Server" icon="plug" href="/integrations/mcp-server">
+    Use WisdomAI from Claude, ChatGPT and other AI assistants.
+  </Card>
+
+  <Card title="Manual User Management" icon="users" href="/manage-account/users-management">
+    Invite people and assign the roles and domains that decide what they can see.
+  </Card>
+</CardGroup>

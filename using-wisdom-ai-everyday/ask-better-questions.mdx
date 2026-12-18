@@ -4,137 +4,104 @@ keywords: ["chat", "use the chat", "chatting", "ask questions"]
 boost: 10
 ---
 
-Getting useful answers from data starts with asking clear questions. WisdomAI lets you talk to your data simply. This guide explains how to build your questions to get the best possible information and make smart, data-based decisions.
+Your admin has set up WisdomAI with your company's data and definitions, so you can ask questions in the words you already use. Clear questions get accurate answers faster. This guide covers how to ask, how to narrow an answer, and how to follow up.
 
-Follow these five key actions to help you obtain precise responses:
+## Ask a question
 
-<CardGroup cols={2}>
-  <Card title="Make Clear, Natural Language Questions" icon="question" href="#make-clear-natural-language-questions">
-    
-  </Card>
-  <Card title="Use Filters for Better Focus" icon="filter" href="#use-filters-for-better-focus">
-    
-  </Card>
-  <Card title="Plan for Follow-up Questions" icon="plus" href="#plan-for-follow-up-questions">
-    
-  </Card>
-  <Card title="Use Business Terms Set by Admins" icon="check" href="#use-business-terms-set-by-admins">
-    
-  </Card>
-  <Card title="Use Autocomplete" icon="wand-magic-sparkles" href="#autocomplete">
-    
-  </Card>
-</CardGroup>
+To ask WisdomAI a question:
 
-## Make clear, natural language questions
+1. Click **New chat** in the sidebar, or press **Ctrl+Shift+O** on Windows or **Cmd+Shift+O** on macOS.
+2. Choose your domain below the question box, and keep **Ask** selected.
+3. Type your question and send it.
+   <div style={{ maxWidth: "600px", margin: "0 auto" }}>
+     <Frame>
+       ![The new chat screen with Ask selected, the 2026 Sales domain chosen below the question box, and the question "Show closed won revenue by region for all time." entered](/images/ask-question-compose.png)
+     </Frame>
+   </div>
+4. While WisdomAI works, you can follow its steps: the data it chose, how it built the query and the final query it ran.
 
-WisdomAI understands everyday language, but being clear helps it understand you better.
+The answer usually arrives as a chart or table, with a short summary.
 
-- **Be Specific:** Instead of "Show sales," ask "Show total sales for the last quarter."
-- **Use Exact Words:** Say "Count of customers who bought in the last 30 days," not "Customers buying stuff."
-- **Ask for Summaries:** If you want totals or averages, say so. For example, "Sum of sales by product" or "Average sales per product."
-- **State Time:** Always include dates or periods like "Last month" or "Between January and March 2024."
-- **Hint at Connections:** Use words like "by," "who bought," or "per" to show relationships. For example, "Sales _by_ region."
-- **Try Different Ways:** If a question doesn't work, try phrasing it differently.
+<Frame>
+  ![A Closed Won Revenue by Region bar chart in the conversation, with the applied filter, Explain this and Show data controls below it](/images/ask-question.png)
+</Frame>
 
-<Tip>
-  Providing context is crucial when interacting with WisdomAI. The more relevant information you give, the better and more accurate your answers will be. For more insights on how to leverage context effectively, be sure to read the related article [Enhancing Data Analysis with Custom Business Knowledge](/improve-wisdom-ai-responses/enhancing-data-analysis-with-custom-business-context).
-</Tip>
+{/* TODO(screenshot): Optional. Add a screenshot of the steps WisdomAI shows while it works (step 4). The screenshots above show the new chat screen and the finished answer only. See docs-drafts-open-items.md. */}
 
-### Chat with WisdomAI
+On the new chat screen, **Ask** answers a question. **Build** creates something your team keeps using: a Live App to explore, or an agent that runs on a schedule. See [Create a Live App](/live-apps/create-live-app) and [Agents Overview](/setting-up-wisdom-ai/agents/agents).
 
-1. Navigate to the **Search** window in the left sidebar. The Chat page will open.
-2. **Send a question** to the chat.
-3. The chat will start preparing the answer. You will be able to see its **Workstream**:
-   - The tool (tabular data or textual) selected,
-   - The step-by-step process,
-   - Any join constraint validation,
-   - The final query.
+As you type, WisdomAI suggests how to complete your question in grey text, using your domain's terms. Press **Tab** to accept a suggestion, or keep typing to ignore it.
 
-Once it's ready, it will send you the **answer**, typically, in chart format.
+## Write a clear question
 
-![Image showing the chat](/images/ask-question.png)
+WisdomAI understands everyday language, but being clear helps it understand you better:
 
-## Autocomplete
+- **Be specific:** ask "Show total sales for last quarter", not "Show sales".
+- **Use exact words:** ask "Count of customers who bought in the last 30 days", not "Customers buying stuff".
+- **Say how to summarize:** ask for a sum, average or count, such as "Average sales per product".
+- **Include a time period:** "last month" or "between January and March 2026".
+- **Name the breakdown:** use "by", "per" or "who bought", as in "Sales _by_ region".
 
-As you type in the chat, WisdomAI completes your question in gray ghost text, using the terms and context of your current domain. Press **Tab** to accept a suggestion, or keep typing to ignore it.
+If a question doesn't return what you expect, rephrase it. Adding context, such as the team, product or market you mean, also helps. See [Enhancing Data Analysis with Custom Business Knowledge](/improve-wisdom-ai-responses/enhancing-data-analysis-with-custom-business-context).
 
-## Use filters for better focus
+## Narrow the answer with filters
 
-Filters help you narrow down your data to exactly what you need.
+Put conditions in your question to get only the data you need:
 
-- **Set Conditions:** Don't just ask for "customers"; ask for "customers in the US" or "customers who spent over \$500."
-- **Use Comparisons:**
-  - **Equal:** `where Region is 'North'`
-  - **More/Less:** `where Sales > 1000`
-  - **Range:** `where Date between '2024-01-01' and '2024-03-31'`
-  - **Contains:** `where Product Name contains 'Pro'`
-- **Combine Filters:** Use "and," "or," and "not" for more detailed questions. For example, "Sales where Product Category is 'Apparel' AND Region is 'West'."
-- **Exclude Things:** Sometimes it is easier to say what you don't want. For example, "All customers except those in California."
+- **Conditions:** customers in the US, or customers who spent over \$500.
+- **Comparisons:** region is North, sales over 1,000, dates between 1 January and 31 March, product name contains "Pro".
+- **Combinations:** sales where category is Apparel and region is West.
+- **Exclusions:** all customers except those in California.
 
-### Add or adjust filters
+After an answer appears, you can see the filters WisdomAI applied, such as stage or date. Add more filters, or clear them all, without asking again.
 
-After WisdomAI provides you with the answer, you will be able to:
+<div style={{ width: "fit-content", maxWidth: "min(420px, 100%)", margin: "0 auto" }}>
+  <Frame>
+    ![The filter editor open under an answer, showing the Sales Stage filter set to Closed Won, with Specific values, Null and Not null options and Clear and Apply buttons](/images/add-filters.png)
+  </Frame>
+</div>
 
-1. See the **applied filters**, according to your question, e.g., Stage Label, Dates, etc.
-2. **Add one or more filters**, such as Lead Source. Here, you also have the option to **clear all filters**.
+## Follow up
 
-![Image showing the Add Filters option](/images/add-filters.png)
+One question rarely gives the whole picture. Each follow-up keeps the context of the conversation.
 
-## Plan for follow-up questions
+- **Start broad, then go deeper:** total sales last quarter, then the top products, then how the top product sold over the year.
+- **Look into surprises:** if sales dropped in one region, ask what changed there, such as returns or campaigns.
+- **Compare:** how Q1 costs compare to Q2, then what caused the difference.
+- **Change the angle:** after sales by region, look at sales by product or by customer.
 
-One question rarely gives the whole picture. Think about what you'll ask next to dig deeper.
+<Frame>
+  ![Suggested follow-up questions under an answer, followed by the follow-up question "How has closed-won revenue by region trended by quarter?" and the Quarterly Closed Won Revenue by Region chart](/images/follow-up-question.png)
+</Frame>
 
-- **Start Broad, Then Detail:** Begin with a general question, then ask for more specifics.
-  - _First:_ "What were our total sales last quarter?"
-  - _Next:_ "Which products sold the most?"
-  - _Then:_ "How did our top product sell over the last year?"
-- **Explore Surprises:** If something looks odd, ask why.
-  - _Problem:_ "Sales in one area dropped last month."
-  - _Ask:_ "What marketing happened there?" or "Were there many returns?"
-- **Compare Things:** Look for differences and similarities.
-  - _Question:_ "How do costs in Q1 compare to Q2?"
-  - _Ask:_ "What caused that difference?"
-- **Look at Different Angles:** If you are looking at sales by area, next look at sales by product or by customer.
+## Use your company's terms
 
-![Follow Up Question Pn](/images/follow-up-question.png)
+Your admin defines what terms like "customer", "revenue" or "active user" mean for your company, so everyone gets the same answer to the same question. Use those terms as they are defined. If your company calls it "Total Recognized Sales (USD)", ask for that. If you're unsure what a term covers, such as how many days of activity make a customer active, ask your admin or data team.
 
-## Use business terms Set by Admins
+## Ask where you work
 
-Your organization has a shared language for its data. Using these official terms is key.
+If your admin has connected them, you can also ask WisdomAI in [Slack](/integrations/connect-to-slack), [Microsoft Teams](/integrations/connect-to-microsoft-teams), Claude or ChatGPT. The same practices apply, and you see the same data as in WisdomAI. For Claude and ChatGPT, see the [WisdomAI MCP Server](/integrations/mcp-server).
 
-- **What are Business Terms?**
-  - They are the **official words** your company uses.
-  - They define what "Customer," "Revenue," or "Active User" **really mean** for your business.
-  - **Admins** usually create and manage them, often in a **business glossary**.
-- **Why Are They Important?**
-  - **Everyone Understands:** Ensures everyone means the same thing by "Sales."
-  - **Correct Answers:** Prevents mistakes and helps you query the right data.
-  - **Save Time:** Less time spent explaining terms.
-  - **Trust Your Data:** When terms are clear, data is more reliable.
-  - **Better Questions:** Helps you use the exact words WisdomAI understands.
-- **How to Use Them:**
-  - **Check Your Company's Glossary:** Always look up terms there first.
-  - **Use Exact Words:** If "Sales" is officially "Total Recognized Sales (USD)," use that.
-  - **Understand What's Behind It:** Even if you don't use database names, knowing how a term like "Active Customer" is defined (e.g., active in the last 90 days) helps you ask better questions.
-  - **Ask if Unsure:** If a term is unclear, ask your data team. This helps everyone.
-  - **Help Others:** Encourage colleagues to use the standard terms, too.
+## Flag answers that look wrong
 
-By following these steps, you will ask stronger questions and get more meaningful insights from your data.
+Rate answers with the thumbs up and thumbs down icons. Your admin reviews this feedback and uses it to improve answers for everyone. See [Provide Feedback to the System](/setting-up-wisdom-ai/feedback-mechanisms/provide-feedback-to-the-system).
 
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Advanced Data Modeling" icon="sitemap" href="/setting-up-wisdom-ai/advanced-data-modeling-creating-context">
-    Define relationships and context in your data to enable more powerful analysis.
+  <Card title="Turn Answers into Dashboards" icon="book-open" href="/using-wisdom-ai-everyday/turn-answers-into-dashboards">
+    Compile key insights and visualizations into a shareable, narrative-driven report.
   </Card>
   <Card title="Validate and Test Answers" icon="check-double" href="/improve-wisdom-ai-responses/validate-and-test-answers">
     Understand the methods for verifying the correctness and reliability of generated answers.
   </Card>
-  <Card title="Provide Feedback to the System" icon="thumbs-up" href="/setting-up-wisdom-ai/feedback-mechanisms/provide-feedback-to-the-system">
-    Learn how to rate answers and provide corrections to improve the system's accuracy.
+  <Card title="Connect WisdomAI to Slack" icon="slack" href="/integrations/connect-to-slack">
+    Ask WisdomAI questions in Slack and get answers in the conversation.
   </Card>
-  <Card title="Turn Answers into Dashboards" icon="book-open" href="/using-wisdom-ai-everyday/turn-answers-into-dashboards">
-    Compile key insights and visualizations into a shareable, narrative-driven report.
+  <Card title="Microsoft Teams" icon="microsoft" href="/integrations/connect-to-microsoft-teams">
+    Ask WisdomAI questions in a Teams chat or channel.
+  </Card>
+  <Card title="WisdomAI MCP Server" icon="plug" href="/integrations/mcp-server">
+    Use WisdomAI from Claude, ChatGPT and other AI assistants.
   </Card>
 </CardGroup>

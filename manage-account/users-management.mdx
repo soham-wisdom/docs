@@ -2,44 +2,71 @@
 title: "Manual User Management"
 ---
 
-When Single Sign-On (SSO) is not enabled for your organization, users are managed manually through the **Users IAM page**. This article guides Administrators on how to invite users and assign permissions based on responsibilities.
+When Single Sign-On (SSO) is not enabled for your organization, admins manage users from the **Users** page: inviting people, assigning roles and domains, and grouping users who need the same access. If your organization uses SSO, set up [role mapping](/manage-account/role-mapping-and-sso-groups) instead of inviting people one at a time.
+
+## How roles and domains work together
+
+Each person in WisdomAI has at least one role and one domain:
+
+- **Role:** what the person can do in WisdomAI. See [Built-in roles](#built-in-roles).
+- **Domain:** which data the person can ask about.
+- **Row-level and column-level security:** which rows and columns within that data the person can see.
+
+These settings apply everywhere the person uses WisdomAI, including [Slack](/integrations/connect-to-slack), [Microsoft Teams](/integrations/connect-to-microsoft-teams), Claude and ChatGPT.
+
+Permissions are additive. A person receives every permission from their own settings, their manual groups and their [SSO groups](/manage-account/role-mapping-and-sso-groups#how-permissions-combine). Manual groups are managed in WisdomAI; SSO group membership is managed by your identity provider.
+
+## Built-in roles
+
+WisdomAI has five built-in roles. To give someone a different set of permissions, create a custom role from **Users** \> **Roles** \> **Create role**.
+
+- **Administrator:** full access to everything in the organization, including users, domains, connections and all dashboards.
+- **Data Administrator:** full access to assigned domains and their underlying connections. Can create new domains from the same connections.
+- **Context Engineer:** can edit context, view, edit and run evaluations, read chat logs, and create dashboards, apps, folders, schedules and agents on assigned domains. Cannot view connections, manage users or source security, or change workspace settings.
+- **Explorer:** can chat, run SQL, and create dashboards and agents on assigned domains.
+- **Observer:** view-only access to the workspace. Cannot create or edit anything.
+
+For the full breakdown of what each role can do, see [Access Management](/manage-account/access-management).
+
+{/* TODO(eng): Access Management (/manage-account/access-management) still lists four core roles and does not describe Context Engineer or custom roles, and the API page integrations/user-management/rbac.mdx says custom roles are not yet supported. Confirm the five built-in roles, the Context Engineer permissions and the Users > Roles > Create role flow, then align those pages. See docs-drafts-open-items.md. */}
+
+## Before you invite your team
+
+Invite people to a domain once the questions they rely on pass your [evaluation sets](/improve-wisdom-ai-responses/use-evaluations-sets-and-runs). When you invite them, share [Ask Better Questions](/using-wisdom-ai-everyday/ask-better-questions) so they know how to get accurate answers from the start.
 
 ## Invite users
 
-As an administrator, you can invite new users to join your WisdomAI environment via email.
+As an administrator, you can invite new users to your WisdomAI environment by email.
 
-1. Navigate to **Users** \> **Invite Users**. The Invite Users modal window will open.
+1. Go to **Users** and click **Invite Users**. The Invite Users modal opens.
 
 <Frame>
   ![Image showing the Users interface](/images/invite-users.png)
 </Frame>
 
 2. Enter the **email address** of the person you want to invite.
-3. Assign the appropriate **role** and the corresponding **Domain**.
-   - You can assign more than one Role and Domain to a user.
-   - To delete any record, click on the bin icon.
+3. Assign a **role** and a **domain**. You can assign more than one role and domain. To remove one, click the bin icon on its row.
 4. Click **Invite**.
 
 <Warning>
-  Assign roles carefully based on user responsibilities. Role-based access control ensures users only access the data and features they need.
+  Assign roles based on each person's responsibilities, so people can reach only the data and features they need.
 </Warning>
 
 <Frame>
   ![Image showing the Invite Users Modal](/images/invite-users-modal.png)
 </Frame>
 
-## Assign roles (individual)
+## Change a user's roles
 
-Roles may be managed on a per-user basis. Whether you need to add or change a user's role, you can do it from the users list.
+Whether you need to add or change a user's role, you can do it from the users list.
 
-1. Navigate to **Users** \> Find the user to assign/change the role, click on the kebab menu (three vertical dots) on its row, and select **Edit**. The Edit User modal window will open.
+1. Go to **Users**, find the user, click the menu (three vertical dots) on their row and select **Edit**. The Edit User modal opens.
 
 <Frame>
   ![Image showing the Edit Option](/images/new-ui-edit-user-1.png)
 </Frame>
 
-2. **Edit** the Role/Domains information or **assign an additional Role**.
-   - You may also view **Remote Attributes** synced from a provider or add **Local Attributes** for the user.
+2. Change the roles and domains, or assign an additional role. You can also view **Remote Attributes** synced from your identity provider and add **Local Attributes** for the user.
 3. Click **Update**.
 
 <Frame>
@@ -48,19 +75,17 @@ Roles may be managed on a per-user basis. Whether you need to add or change a us
 
 ## Manage user groups
 
-You can also create groups with roles to streamline management. Users will inherit any roles from the groups they belong to.
+Groups give everyone in them the same roles and domains, so you set access once for a team.
 
-Permissions are additive. A user receives all permissions from their direct settings, manual groups, and [SSO groups](/manage-account/role-mapping-and-sso-groups#how-permissions-combine). Manual groups are managed in WisdomAI, while SSO group membership is managed by your IdP.
-
-1. Navigate to **Users \> Groups** and click **Add Group**.
-2. In the **Add User Group** modal that opens, provide a name for the group (e.g., `example_group`).
-3. Assign the **Role(s)** and **Domain(s)** that all group members should have.
+1. Go to **Users** \> **Groups** and click **Add Group**.
+2. Enter a name for the group, such as `example_group`.
+3. Assign the roles and domains every member should have.
 4. Click **Create**.
 
    <Frame>
      ![Add User Group modal](/images/manual-add-groups.png)
    </Frame>
-5. Assign users to these groups via the **Edit User** modal. When a user is in a group, their profile will show roles as **Inherited from group**.
+5. Add users to the group from each user's **Edit User** window. A user's profile shows roles from a group as **Inherited from group**.
 
 ## Next steps
 

@@ -10,7 +10,7 @@ Make sure you have the following:
 
 - **Access to WisdomAI**: An active account with access to the **Agents** tab.
 - **A connected domain**: A [domain](/setting-up-wisdom-ai/basic-tutorial-connect-and-test) connected to the data you want the agent to work with.
-- **A delivery channel**: Email or Slack, ready to configure. To deliver to Slack, an administrator must first connect your Slack workspace to WisdomAI. See [Connect to Slack](/integrations/connect-to-slack).
+- **A delivery channel**: Email, Slack or Microsoft Teams, ready to configure. To deliver to Slack or Teams, an administrator must first connect it to WisdomAI. See [Connect to Slack](/integrations/connect-to-slack) and the [Microsoft Teams](/integrations/connect-to-microsoft-teams) guide.
 
 ## What is Visual Mode
 
@@ -66,12 +66,8 @@ Use Ask WisdomAI to create parameters and use them in the agent's workflow.
 
     *Add a required Text parameter named region, with no default. Use it to filter the analysis to the selected region.*
 
-      <Warning>
-        FLAG: Image needs update. `02-ai-builder-result-v2.png` shows a prompt that creates the agent and the parameter in one message. Retake it with the prompt above on an existing agent, then remove this flag.
-      </Warning>
-
       <Frame>
-        <img src="/images/02-ai-builder-result-v2.png" alt="Ask WisdomAI chat confirming the required region parameter was added to the agent" />
+        <img src="/images/02-ai-builder-result-v2.png" alt="The Visual Mode editor for an existing agent in Draft. The Ask WisdomAI panel shows the prompt asking for a required region parameter and WisdomAI confirming it was added and saved as a draft. The canvas shows the Manual trigger, Data and Summary nodes, with a note under the Data node describing the region filter. The Ask WisdomAI tab and the prompt are outlined" />
       </Frame>
 
 3. Review the generated parameter under **Parameters**.
@@ -189,16 +185,18 @@ Be explicit about formatting. The Artifact Builder does not infer structure on i
 
 The delivery node sends your artifact to its destination.
 
-1. Click **\+** after the Artifact Builder node and select **Email** or **Slack**
-2. Enter the destination: an email address or Slack channel name.
+1. Click **\+** after the Artifact Builder node and select **Email**, **Slack** or **Microsoft Teams**.
+2. Enter the destination: an email address, a Slack channel name or the Teams recipients.
 3. Click **Done**.
    <Frame>
      ![Agent Email Node](/images/agent-email-node.png)
    </Frame>
 
 <Note>
-  To deliver to Slack, a workspace administrator must first connect your Slack workspace to WisdomAI. See [Connect to Slack](/integrations/connect-to-slack).
+  To deliver to Slack or Teams, a workspace administrator must first connect it to WisdomAI. See [Connect to Slack](/integrations/connect-to-slack) and [Microsoft Teams](/integrations/connect-to-microsoft-teams).
 </Note>
+
+{/* TODO(eng): Confirm that Microsoft Teams is available as a delivery node on the Visual Mode canvas, and what the destination field accepts (channels, people or both). The Agent Email Node screenshot above shows only the Email node; a Teams node screenshot is needed. See docs-drafts-open-items.md. */}
 
 ## Step 6: Preview and test
 

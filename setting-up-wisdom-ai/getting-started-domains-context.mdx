@@ -1,52 +1,101 @@
 ---
-title: "Getting Started with Domains & Context"
+title: "Build a domain and its context"
 ---
 
-Welcome to Domains & Context. As a Data Administrator, you control how WisdomAI understands your data, from organizing tables into logical Domains to enriching them with the business context that drives accurate, trustworthy answers.
+A domain is the set of tables, files and business context that WisdomAI uses to answer questions about one area of your business, such as Sales or Finance. A domain also sets what data the people assigned to it can query.
 
-This guide will help you navigate the platform and start shaping the AI's understanding in minutes.
+{/*
+  TODO(eng) before publishing:
+  - Drafts and the redesigned Evaluation tab are behind feature flags (FEATURE_DOMAIN_DRAFTS_VIEWER and FEATURE_DOMAIN_EVALS_REDESIGN). Confirm both are on for all customers.
+  - Add a docs page on domain drafts and versions and link it from "Test changes in a draft" below and from the Changelog tab page.
+  - The Domain Agent option in Lab is left out on purpose until it is generally available.
+  See docs-drafts-open-items.md.
+*/}
 
-## Power your data model
+## Create the domain
 
-Whether you're connecting a new data source or refining an existing one, WisdomAI gives you the tools to organize data, add business meaning, and validate accuracy:
+Start by creating the domain and choosing its data:
 
-<CardGroup cols={3}>
-  <Card icon="database" title="Organize Domains">
-    Group related tables and data sources into Domains that scope what the AI can access and reason about.
-  </Card>
-  <Card icon="sitemap" title="Model Business Context">
-    Define entities, relationships, and metrics so the AI understands your data the way your business does.
-  </Card>
-  <Card icon="thumbs-up" title="Refine with Feedback">
-    Use Reviewed Queries and Knowledge to correct and reinforce the AI's understanding over time.
-  </Card>
-</CardGroup>
+1. Go to **Domains** and click **Add domain**.
+2. Enter a **Domain Name**.
+3. Choose the domain's data: select a data source you have already connected, choose **Connect new Data store or MCP server**, or choose **Add Files**.
+4. Click **Create Domain**, then select the tables the domain needs. Leave out tables that don't belong to this area of the business.
+5. Open the domain's **Advanced** tab. Under **General**, add a description of what the business does and what this domain covers, and set the fiscal year and timezone.
 
-## Get started in 3 steps
+Learn more in [Understand Domains](/setting-up-wisdom-ai/manage-domains/understand-domains).
 
-Follow this path to go from your first Domain to a well-modeled, trustworthy data layer.
+## Write evals
 
-<Steps>
-  <Step icon="database" title="Create and configure a Domain">
-    Navigate to **Domains** and create a Domain to group the tables and files relevant to a business area, such as Sales or Finance. Domains define what data the AI can access and where to look for answers.
+Evals are the questions the domain must answer correctly, each with its expected answer. Write them before adding context, so each eval run shows what your context changes.
 
-    Learn more in [Understand Domains](/setting-up-wisdom-ai/manage-domains/understand-domains).
-  </Step>
-  <Step icon="sitemap" title="Add context to your data">
-    Document tables and columns, define entities and relationships, and create metrics so the AI can translate raw schema into business-friendly language.
+1. Open the domain's **Evaluation** tab and click **New set**.
+2. Choose **Empty set** to add questions one at a time, or **Upload CSV** to import a list.
+3. Add the questions people ask about this area today. Add the expected SQL for a question where you have it.
 
-    Learn more in [Advanced Data Modeling: Creating Context](/setting-up-wisdom-ai/advanced-data-modeling-creating-context).
-  </Step>
-  <Step icon="check-double" title="Validate and refine">
-    Ask questions in chat to test your setup, then turn correct answers into Reviewed Queries or add Knowledge entries to close any gaps in understanding.
+Learn more in [Use Evaluation Sets and Runs](/improve-wisdom-ai-responses/use-evaluations-sets-and-runs).
 
-    Learn more in [Reviewed Queries](/setting-up-wisdom-ai/feedback-mechanisms/reviewed-queries).
-  </Step>
-</Steps>
+## Add data and business context
 
-## Essential guides for Domains & Context
+Context is what lets WisdomAI answer in your business terms instead of raw table and column names. Open the domain's **Context** tab:
 
-Master domain setup and context modeling by exploring these detailed resources.
+- **Context Builder:** upload data dictionaries, dbt models, BI reports (LookML, Power BI, Tableau), SQL files and documents, or connect repositories, MCP servers and query logs. WisdomAI suggests context from them for you to review.
+- **Knowledge:** business rules in plain language, such as "the fiscal year starts in February" or "active customers had an order in the last 90 days".
+- **Metrics:** calculations your team uses, such as net revenue or win rate, defined once.
+- **Synonyms:** terms that mean the same thing, such as "region" and "territory".
+- **Entities:** business objects such as Customer or Product, so answers show names instead of IDs.
+- **Reviewed Queries:** questions paired with SQL you have checked.
+
+Describe tables and columns on the **Data Sources** tab: what each table holds, what one row represents, and what ambiguous columns mean.
+
+Learn more in [Advanced Data Modeling: Creating Context](/setting-up-wisdom-ai/advanced-data-modeling-creating-context).
+
+## Run evals and improve the context
+
+Once you have added context, run your evals to see how it changed the answers:
+
+1. On the **Evaluation** tab, open your set and click **Run all**.
+2. Review the questions under **Needs attention**. For each one, compare the generated SQL with the expected SQL to find what WisdomAI misunderstood.
+3. Fix the cause in the context: correct a description, metric, synonym or knowledge entry, or save the correct SQL as a reviewed query.
+4. Run the set again. Repeat until the questions pass.
+
+Schedule the set to run regularly so changes to your data or context that break an answer show up early.
+
+Learn more in [Reviewed Queries](/setting-up-wisdom-ai/feedback-mechanisms/reviewed-queries).
+
+### Test changes in a draft
+
+A draft lets you stage context changes and check them before they reach users.
+
+1. On the **Changelog** tab, open **Drafts**, create a draft or pick an open one, and preview it. A **Previewing** banner confirms you are viewing the draft, and your edits are saved to it, not published.
+2. Make your context changes.
+3. Run your evals. While a draft is open, runs use the draft by default.
+4. When you are ready, click **Publish**. Publishing creates a new version under **Changelog** \> **Versions**.
+
+Here is an example draft with one staged change:
+
+<Frame>
+  ![The Changelog tab with Drafts open and a draft being previewed. A Previewing banner at the top has Review draft and Back to published buttons, and the draft shows one added knowledge entry and a Publish button](/images/domain-drafts.png)
+</Frame>
+
+To leave the draft and return to the published domain, click **Back to published** in the banner.
+
+To roll back, go to **Versions** and click the revert icon on the version you want. Its tooltip reads **Revert to vN**. This creates a draft that you publish the same way. To drop a draft, click **Discard draft**; the published domain is unaffected.
+
+Versions lists the changes to the domain, with the revert icon on each version you can return to:
+
+<Frame>
+  ![The domain's Changelog tab with Versions open, showing the change history by time, version, user and change type, and a Revert to v400 tooltip next to the revert icon](/images/domain-versions.png)
+</Frame>
+
+{/* TODO(eng): Confirm the draft controls the screenshots don't show. (1) The control that starts a preview. The old "Preview domain" button isn't in the current UI. (2) What Review draft does, then describe it next to Back to published. (3) Whether a confirmation follows Publish. The old steps had Publish draft. (4) The draft-level label for dropping a draft. The screenshot shows Discard on a staged change, not Discard draft. (5) Whether Revert to vN creates a draft, as the text says. */}
+
+## Invite your team
+
+When the evals pass, give people access to the domain. Assign each person a role and the domain in **Users**. See [Manual User Management](/manage-account/users-management).
+
+Use your team's feedback to find questions the domain does not answer well yet, and add them to your evaluation set.
+
+## Next steps
 
 <CardGroup cols={2}>
   <Card icon="database" href="/setting-up-wisdom-ai/manage-domains/understand-domains" title="Understand Domains">

@@ -2,106 +2,167 @@
 title: "Slack"
 ---
 
-Integrate WisdomAI with your Slack workspace to query your business data directly from your channels and direct messages. This allows you to get insights without switching contexts.
+Ask WisdomAI questions in Slack and get trusted answers from your data in the conversation, without switching apps. Answers use the same domains, roles and row-level security as the WisdomAI app.
+
+Watch a two-minute overview: [Wisdom in Slack](https://wisdom.wistia.com/s/uglspes260ddznv).
 
 ## Before you begin
 
 Make sure you have the following:
 
-- An active WisdomAI account.
-- Administrative permissions to install apps in your Slack workspace.
+- A WisdomAI admin account. An admin connects Slack once for the whole organization.
+- Permission to install apps in your Slack workspace.
 
-## Connect to your Slack workspace
+## Connect your Slack workspace
 
 Follow these steps to connect your WisdomAI account to Slack:
 
-1. In the left-hand navigation of WisdomAI, click the **Settings** icon, then select **Slack Integration**. You can also navigate directly to `https://<your-account>.askwisdom.ai/settings/slack`, replacing `<your-account>` with your account name.
+1. In WisdomAI, open **Settings** and select **Integrations**.
+2. In the **Slack** row, click **Connect** to start the install.
    <Frame>
-     ![Image](/images/image-14.png)
+     ![The Integrations page in WisdomAI settings, with Slack inactive and a Connect button, above Email delivery](/images/slack-integrations-connect.png)
    </Frame>
-2. The **Slack Integration** page introduces what the WisdomAI Slack app can do. Click **Connect to Slack** to start the install.
+3. Review the permissions WisdomAI requests on the Slack page you are redirected to, then click **Allow** to install the app in your workspace.
+   <div style={{ maxWidth: "640px", margin: "0 auto" }}>
+     <Frame>
+       ![The Slack authorization page for the WisdomAI app, with the workspace selector, the permissions WisdomAI requests, and the Cancel and Allow buttons](/images/image-18.png)
+     </Frame>
+   </div>
+4. Back on the **Integrations** page, Slack shows as **Active**, with a **Disconnect** button.
    <Frame>
-     ![Image](/images/image-17.png)
+     ![The Integrations page in WisdomAI settings, with Slack marked Active and a Disconnect button, above Email delivery](/images/slack-integrations-active.png)
    </Frame>
-3. Authorize the application on the Slack page you are redirected to. After reviewing the permissions WisdomAI is requesting, click **Allow** to grant access and install the app in your workspace.
+
+Your team can now find WisdomAI in their Slack apps and start asking.
+
+## Ask questions in Slack
+
+After connecting the app, you can ask WisdomAI directly from your Slack workspace:
+
+1. In Slack, find **WisdomAI** under **Apps**, add it and open a new chat with it.
+2. Your first message sets you up: pick a domain and a chat mode (**Thinking**, **Lite** or **Expert**). Change them any time with **Configure** or by running `/wisdom settings`.
+   <div style={{ maxWidth: "520px", margin: "0 auto" }}>
+     <Frame>
+       ![The Your Settings dialog in Slack, with the Product Analytics domain selected and the Chat Mode list open, showing Thinking, Lite and Expert](/images/slack-setup-domain-mode.png)
+     </Frame>
+   </div>
+3. Ask your question in plain language. If WisdomAI needs more detail, it asks you first, and you answer with one click.
    <Frame>
-     ![Image](/images/image-18.png)
+     ![A WisdomAI clarification in Slack asking which active-user trend to show, with three options to choose from](/images/slack-clarification.png)
    </Frame>
-4. After authorization, you are returned to the **Slack Integration** page. The page now shows that the WisdomAI app is connected to your Slack workspace, with a green **Connected** indicator.
-   <Frame>
-     ![Image](/images/image-15.png)
-   </Frame>
-5. Look for the **@WisdomAI** app in your Slack workspace and start using it. When you open a direct message with the app, you'll see a welcome message and some suggested questions. You can now ask questions in natural language to get insights from your data directly within Slack.
-   <Frame>
-     ![WisdomAI app welcome message in Slack](/images/connect-to-slack05.png)
-   </Frame>
+4. Follow each step while WisdomAI works. The steps fold away when the answer is ready.
+
+{/* TODO(eng): The page only names the three chat modes shown in the video. It doesn't say what each mode does, which is the default or whether every account has all three. The video's domain list also shows Auto ("WisdomAI chooses the best domain for each question"), individual domains and domain groups. Confirm before describing any of these. */}
+
+To use WisdomAI in a channel, add the app to the channel and mention `@WisdomAI` with your question.
+
+## Work with the answer
+
+Answers are interactive, so you can keep exploring without leaving Slack:
+
+- **Charts:** answers include the numbers in a chart. Switch the chart type, such as lines to bars, with one click.
+  <Frame>
+    ![A line chart answer in Slack with the chart type menu open, listing line chart, table, bar chart, stacked bar chart, column chart and area chart](/images/slack-chart-type-switch.png)
+  </Frame>
+- **Tables:** tables are native to Slack. Sort, filter and page through them, and copy any number from its card.
+  <Frame>
+    ![A table answer in Slack, filtered to the APAC region and sorted by quarter growth, with page controls and a number card below](/images/slack-native-table.png)
+  </Frame>
+- **Data and SQL:** use **Show data**, **Show SQL** or **Export CSV** under an answer, or **View in WisdomAI** to continue the analysis in the app.
+- **Follow-ups:** reply in the thread to keep going. WisdomAI remembers what you just asked.
+- **Feedback:** rate any answer to tell WisdomAI where it went wrong. Your admin uses this feedback to improve answers.
+
+{/* TODO(eng): Not shown in the video, so unverified: the Show data and Show SQL controls (the video shows only Export CSV and View in WisdomAI under an answer), and the statement that admins use answer ratings to improve answers (the video only says feedback helps WisdomAI improve). Confirm both, or remove them. */}
+
+## Set up a First Responder channel
+
+Turn on First Responder in a channel's settings, and WisdomAI answers every new message in that channel without being mentioned. Questions land in one place, the team learns from each other's answers, and your data team can focus on the questions that need them.
+
+To turn it on for a channel:
+
+1. Add WisdomAI to the channel.
+2. In the channel, run `/wisdom settings` to open **Channel Settings**.
+3. Under **First Responder**, select **Reply to every new message in this channel, not only mentions**.
+4. Click **Save**.
+
+<div style={{ maxWidth: "580px", margin: "0 auto" }}>
+  <Frame>
+    ![The Channel Settings dialog in Slack with a domain and chat mode selected and the First Responder option turned on, labeled Reply to every new message in this channel, not only mentions](/images/slack-first-responder.png)
+  </Frame>
+</div>
+
+Channel Settings apply to everyone in the channel, and new threads there use the channel's domain and chat mode.
+
+{/* TODO(eng): These steps follow the flow shown in the video. Not documented because it isn't shown: who is allowed to change channel settings, any other place to turn First Responder on, and what happens if the app isn't in the channel. */}
+
+## Get agent reports in Slack
+
+Agents can deliver reports to a Slack channel on a schedule, with the full PDF attached. Reply in the report's thread, and WisdomAI digs into the report with you. To set this up, see [Agents Overview](/setting-up-wisdom-ai/agents/agents).
+
+<div style={{ maxWidth: "580px", margin: "0 auto" }}>
+  <Frame>
+    ![A Weekly Revenue Report posted by an agent in a Slack channel, with a summary and the PDF attached](/images/slack-agent-report.png)
+  </Frame>
+</div>
+
+A reply in the report's thread looks like this:
+
+<Frame>
+  ![A thread on an agent report in Slack, where a team member asks WisdomAI why EMEA dipped last week and WisdomAI answers](/images/slack-report-thread.png)
+</Frame>
 
 ## Disconnect the Slack app
 
 To disconnect the WisdomAI app from your Slack workspace:
 
-1. Open **Settings** \> **Slack Integration**.
-2. Click the **Connected** chip in the upper right of the connection card.
-3. Select **Disconnect Slack workspace** from the menu.
-4. In the confirmation dialog, click **Disconnect**.
+1. Open **Settings** \> **Integrations**.
+2. In the **Slack** row, click **Disconnect**.
 
 <Frame>
-  ![Image](/images/image-16.png)
+  ![The Slack row on the Integrations page, marked Active, with the Disconnect button on the right](/images/slack-integrations-active.png)
 </Frame>
 
+{/* TODO(eng): The previous steps described a confirmation dialog after Disconnect. It hasn't been verified on the new Integrations page, so none is documented. Add it only once confirmed. */}
+
 <Note>
-  Disconnecting does not uninstall the app from your Slack workspace. The app stops responding to questions and scheduled Slack notifications stop working until you reconnect.
+  Disconnecting does not uninstall the app from your Slack workspace. The app stops answering questions, and scheduled Slack deliveries stop, until you reconnect.
 </Note>
 
 ## Permissions
 
-When you connect WisdomAI to Slack, you will be asked to grant a set of permissions. These allow the WisdomAI app to receive your questions and post answers back into your workspace.
-
-Here is a detailed breakdown of what each permission allows WisdomAI to do:
+When you connect WisdomAI to Slack, you grant a set of permissions so the app can receive questions and post answers back into your workspace. Here is what each permission allows:
 
 | Permission | Description |
 | :-- | :-- |
-| `app_mentions:read` | Allows the app to see messages that directly mention `@WisdomAI` in conversations where the app is in. |
-| `assistant:write` | Allows WisdomAI to act as an AI Assistant, enabling it to provide intelligent responses and analysis within Slack. |
-| `channels:history` | View messages and content in public channels that WisdomAI has been added to. |
-| `chat:write` | Allows WisdomAI to send messages and answers to your questions in channels and conversations. |
-| `chat:write.public` | Allows WisdomAI to send messages to public channels that it isn't a member of. |
-| `files:write` | Allows WisdomAI to upload, edit, and delete files. |
-| `im:history` | View messages and content in direct messages with the WisdomAI app. |
-| `reactions:write` | Allows WisdomAI to add emoji reactions to messages, for example, to acknowledge a command. |
-| `users:read` | Allows WisdomAI to view basic information about users in your workspace, such as their names and user IDs. |
+| `app_mentions:read` | See messages that mention `@WisdomAI` in conversations the app is in. |
+| `assistant:write` | Act as an AI assistant in Slack. |
+| `channels:history` | View messages in public channels WisdomAI has been added to. |
+| `chat:write` | Send messages and answers in channels and conversations. |
+| `chat:write.public` | Send messages to public channels it isn't a member of. |
+| `files:write` | Upload, edit and delete files, such as agent report PDFs. |
+| `im:history` | View messages in direct messages with the WisdomAI app. |
+| `reactions:write` | Add emoji reactions, for example to acknowledge a question. |
+| `users:read` | View basic information about people in the workspace, such as names and user IDs. |
 | `users:read.email` | View email addresses of people in the workspace. |
 
-## Query your data in Slack
-
-After connecting the app, you can interact with WisdomAI directly from your Slack workspace.
-
-1. **Ask a Question**: You can start a direct message with the WisdomAI app or mention it in a channel to ask a question in natural language. The app will confirm that it is processing your request.
-2. **Receive an Answer**: WisdomAI delivers an interactive response directly in Slack. A typical answer includes:
-   - A chart visualizing the data, such as a bar chart of AWS usage by service.
-   - A set of suggested follow-up questions to guide your analysis.
-   - Buttons to **Show data**, **Show SQL**, change the chart type, or **Export CSV**.
-     <img
-       src="/images/2025-08-25_16-30-52.png"
-       alt="Snippet showing questions and answers in Slack"
-       title="Snippet showing questions and answers in Slack"
-       className="mx-auto"
-       style={{ width:"90%" }}
-     />
-3. **Interact with Results**: You can modify the visualization and explore the data without leaving Slack. For example, you can change the chart to an Area chart or expand the data table to see the specific values for each service.  See the example below: <img src="/images/slack-example.png" alt="Slack Example Pn" /> You can also select **View in WisdomAI** to continue your analysis in the main web application.
+{/* TODO(eng): Confirm whether the permission list has changed with the new Slack experience. */}
 
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Embed Chat" icon="message" href="/integrations/embeddings/iframe/embed-chat">
-    Discover how to embed conversational AI chat interfaces
+  <Card title="Set up an agent" icon="robot" href="/setting-up-wisdom-ai/agents/agents">
+    Deliver scheduled reports to a Slack channel.
   </Card>
 
-  <Card title="Embed a Dashboard" icon="chart-bar" href="/integrations/embeddings/iframe/embed-a-dashboard">
-    Learn how to embed interactive dashboards and visualizations
+  <Card title="Ask Better Questions" icon="circle-question" href="/using-wisdom-ai-everyday/ask-better-questions">
+    Get accurate answers faster with clear questions.
   </Card>
 
-  <Card title="Impersonate User API" icon="user" href="/integrations/graphql-api/queries/auth/impersonate-user">
-    Detailed documentation for the authentication API
+  <Card title="WisdomAI MCP Server" icon="plug" href="/integrations/mcp-server">
+    Use WisdomAI from Claude, ChatGPT and other AI assistants.
+  </Card>
+
+  <Card title="Microsoft Teams" icon="microsoft" href="/integrations/connect-to-microsoft-teams">
+    Ask WisdomAI questions and get agent reports in Microsoft Teams.
   </Card>
 </CardGroup>

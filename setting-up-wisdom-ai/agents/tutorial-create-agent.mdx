@@ -16,9 +16,9 @@ Make sure you have the following:
 
 - **Access to WisdomAI**: An active account with access to the **Agents** tab.
 - **A connected domain**: A [domain](/setting-up-wisdom-ai/basic-tutorial-connect-and-test) connected to the data you want the agent to work with.
-- **A delivery channel**: Email or Slack, ready to configure. To deliver to Slack, an administrator must first connect your Slack workspace to WisdomAI.
+- **A delivery channel**: Email, Slack or Microsoft Teams, ready to configure. To deliver to Slack or Teams, an administrator must first connect it to WisdomAI.
   <Note>
-    See the [Slack](/integrations/connect-to-slack) guide for setup steps.
+    See the [Slack](/integrations/connect-to-slack) and [Microsoft Teams](/integrations/connect-to-microsoft-teams) guides for setup steps.
   </Note>
 
 ## Create an Agent
@@ -56,6 +56,9 @@ To create a new agent, follow these steps:
 8. Configure **Notifications** to define how you will receive the analysis results.
    - **Email**: Select this option and enter one or more email addresses. The notification will contain charts and tables from the analysis.
    - **Slack**: Select this option and specify the Slack channel names.
+   - **Microsoft Teams**: Select this option and choose the Teams recipients.
+
+   {/* TODO(eng): Confirm the exact label of the Teams option in the Notifications step, and whether it takes channels, people or both. See docs-drafts-open-items.md. */}
 9. Click **Create Agent** to save and activate it.
 
 ![Create Agent button to save and activate the agent](/images/agent-new-ui-09.png)
@@ -113,5 +116,9 @@ Every edit publishes a new version of the agent. Versions give you a history of 
 
   <Card title="Connect to Slack" icon="slack" href="/integrations/connect-to-slack">
     Set up the Slack integration to receive notifications from your agents and dashboards.
+  </Card>
+
+  <Card title="Connect Microsoft Teams" icon="microsoft" href="/integrations/connect-to-microsoft-teams">
+    Install the WisdomAI app in Teams to receive agent reports there.
   </Card>
 </CardGroup>

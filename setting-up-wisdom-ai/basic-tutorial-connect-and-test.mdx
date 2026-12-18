@@ -1,35 +1,26 @@
 ---
-title: "Quickstart: Connect and Test"
+title: "Quickstart: Set up WisdomAI"
 ---
 
-This tutorial is intended for Admin users who are responsible for configuring data sources and setting up WisdomAI.
+This guide is for admins who connect data sources and set up WisdomAI. By the end, you will have:
 
-## Learning objectives
-
-By the end of this tutorial, you will be able to:
-
-- Connect to your Database.
-- Start querying your data to test WisdomAI.
-- Provide feedback so the system can refine its context based on your input.
-
-Once you have completed this tutorial, you will have WisdomAI connected to your data and ready to improve through real-time interaction and feedback.
+- Connected a data source.
+- Created a domain with the data one area of your business needs.
+- Checked answers with evals and added the context that makes them accurate.
+- Invited your team.
 
 ## Before you begin
 
-To follow this tutorial, you should:
+To follow this guide, make sure you have:
 
-- Have Admin access to your WisdomAI account.
-- Know the credentials to access your data source.
+- Admin access to WisdomAI.
+- Credentials for the data source you plan to connect.
 
-## 1. Connect to data sources
+## Step 1: Connect a data source
 
-To get started, you first need to connect your existing data source to WisdomAI so the system can access and prepare your data for use and create reports:
+A connection lets WisdomAI scan your metadata and, for warehouses, query data when people ask questions. To connect your data source:
 
-1. Go to the left sidebar and select **Connections**.
-2. Click **Add connection**.
-   <Note>
-     This action lets you link your existing data sources to WisdomAI. Doing so enables the system to scan metadata. For data warehouse connections, it also enables WisdomAI to fetch data when users ask natural-language questions.
-   </Note>
+1. Go to **Connections** in the left sidebar and click **Add connection**.
 
 <Frame>
   <img
@@ -48,21 +39,10 @@ To get started, you first need to connect your existing data source to WisdomAI 
   />
 </Frame>
 
-3. Select your data source type from the list (for example, Snowflake, BigQuery, PostgreSQL, or MCP Server).
-   <Info>
-     Access [Supported Data Sources](/getting-started/connect-data-sources/supported-data-sources) to see the complete list of supported data sources by WisdomAI.
-   </Info>
-4. Add a **Connection name** and fill in the connection details for your selected data source, such as account information, authentication method, and any relevant filters.
-   <Note>
-     The fields and authentication options shown depend on the data source you selected in step 3. See [Supported Data Sources](/getting-started/connect-data-sources/supported-data-sources) for source-specific setup guides.
-   </Note>
-   <Info>
-     Supported sources offer optional **Access** checks for warehouse history and metadata. Under **Advanced**, you can also configure query timeout and, for BigQuery and Snowflake, separate scan limits for background and interactive work. See [Access settings](/getting-started/connect-data-sources/supported-data-sources#access-settings) and [Advanced settings](/getting-started/connect-data-sources/supported-data-sources#advanced-settings) for source availability and setup.
-   </Info>
-5. Click **Save and Sync metadata** (warehouses, Tableau, and MCP servers) or **Save** (file, repository, and calendar sources).
-   <Info>
-     WisdomAI checks the connection when you save it. If a check fails, the form lists what to fix. See [What happens when you save](/getting-started/connect-data-sources/supported-data-sources#what-happens-when-you-save).
-   </Info>
+2. Select your source. WisdomAI connects to data warehouses and databases (such as Snowflake, BigQuery, Databricks, Redshift and PostgreSQL), file stores and repositories (such as Amazon S3, SharePoint and GitHub), BI tools (Tableau) and MCP servers. See [Supported Data Sources](/getting-started/connect-data-sources/supported-data-sources) for the full list and source-specific setup.
+3. Enter a **Connection name** and the connection details. The fields depend on the source: for example, Snowflake asks for the account or host, warehouse, user, role and an authentication method (programmatic access token, private key or password).
+4. Optional: under **Access**, allow WisdomAI to read query history and system catalog metadata, which helps it diagnose query health and plan more efficient queries. Under **Advanced**, set a query timeout and, for BigQuery and Snowflake, scan limits for background and interactive work. See [Access settings](/getting-started/connect-data-sources/supported-data-sources#access-settings) and [Advanced settings](/getting-started/connect-data-sources/supported-data-sources#advanced-settings).
+5. Click **Save and Sync metadata** for warehouses, Tableau and MCP servers, or **Save** for file, repository and calendar sources. WisdomAI checks the connection when you save it and lists anything to fix. See [What happens when you save](/getting-started/connect-data-sources/supported-data-sources#what-happens-when-you-save).
 
 <Frame>
   <img
@@ -82,20 +62,16 @@ To get started, you first need to connect your existing data source to WisdomAI 
 </Frame>
 
 <Warning>
-  **Note on Syncing**: After successfully adding a connection, the initial sync may take a few minutes to complete. Then, data will be available for analysis.
+  The first sync can take a few minutes. Data is available for questions once it finishes.
 </Warning>
 
-## 2. Select the data
+## Step 2: Create a domain
 
-After you add your data source, select the data you want to use in your project. For this, you will need to create a Domain.
+A domain groups the tables and files for one area of your business, such as Sales or Finance, and sets what data its users can query. Once your data source is connected, create the domain:
 
-1. Go to **Domains** in the left sidebar.
-   <Note>
-     A Domain represents a logical business area or function, such as Sales, Marketing, or Finance. Creating well-defined domains makes data more accessible and relevant to business users.
-   </Note>
-2. Click on the **Add Domain** button. A new window will open.
-3. Enter the **Domain name** and **select the data source** from the dropdown menu.
-4. Click **Create Domain** to continue.
+1. Go to **Domains** and click **Add domain**.
+2. Enter a **Domain Name** and select the data source you connected. You can also choose **Connect new Data store or MCP server** or **Add Files** here.
+3. Click **Create Domain**.
 
 <Frame>
   <img
@@ -114,13 +90,7 @@ After you add your data source, select the data you want to use in your project.
   />
 </Frame>
 
-5. The next window will vary depending on what you selected in step 3:
-   - If you selected an existing **Data source**, choose the **tables** you would like to use, then click **Add Table**.
-   - If you selected **Add Files**, upload your CSV, TSV, PDF, Word, PowerPoint, or other files, then click **Upload**.
-   - If you selected **Connect new Data store or MCP server**, configure the connection as prompted, then follow the applicable step to finish adding it (this varies by source type).
-6. Click **Add Table** or the corresponding option (e.g., **Upload**), depending on your selection.
-
-Once your data is added, you are ready to start querying it to retrieve information and generate reports about your business.
+4. Select the tables the domain needs and click **Add Table**. If you chose **Add Files**, upload your CSV, TSV, PDF, Word, PowerPoint or other files and click **Upload**.
 
 <Frame>
   <img
@@ -140,7 +110,7 @@ Once your data is added, you are ready to start querying it to retrieve informat
 </Frame>
 
 <Tip>
-  If you want to connect a new source, select this option in step 3. In the same window, you can choose to connect a new Data store or MCP server, or add files (CSV or TSV).
+  To connect a new source from here, choose **Connect new Data store or MCP server**. You can also choose **Add Files** to add CSV or TSV files.
 
   <Frame>
     <img
@@ -160,13 +130,14 @@ Once your data is added, you are ready to start querying it to retrieve informat
   </Frame>
 </Tip>
 
-## 3. Upload CSV files (Optional)
+5. On the domain's **Advanced** tab, add a description of what the business does and what the domain covers.
 
-In addition to database connections, Admins can add data directly to a Domain using CSV or TSV files. When an Admin adds a file this way, the data becomes a permanent part of the Domain and is available to all users with access to that Domain.
+### Upload CSV files (optional)
 
-1. Navigate to **Domains** in the left sidebar and select your Domain.
-2. Go to the **Data Sources** tab.
-3. Click **Add Table** and select **Create from CSV**.
+You can also add data to a domain from CSV or TSV files. The data becomes part of the domain and is available to everyone with access to it.
+
+1. Open the domain and go to the **Data Sources** tab.
+2. Click **Add Table** and select **Create from CSV**.
 
 <img
   alt="Domain screen showing the Upload a CSV file option"
@@ -183,7 +154,7 @@ In addition to database connections, Admins can add data directly to a Domain us
   className="hidden dark:block"
 />
 
-4. Upload your file and configure the column types.
+3. Upload the file, set the column types and click **Create table**.
 
 <img
   alt="Configure tables modal"
@@ -200,14 +171,6 @@ In addition to database connections, Admins can add data directly to a Domain us
   className="hidden dark:block"
 />
 
-<Note>
-  **Replace an Existing Table**
-
-  You can also replace an existing CSV table instead of uploading a new one. This allows you to update the underlying data while preserving all existing column descriptions, settings, and domain configurations. To learn how to do it, see our [Work with CSV Files](/using-wisdom-ai-everyday/work-with-csv-files) guide.
-</Note>
-
-5. Click **Create table**.
-
 <img
   alt="Create Table From Csv Domain02"
   lightAlt="Create Table From Csv Domain02"
@@ -223,31 +186,47 @@ In addition to database connections, Admins can add data directly to a Domain us
   className="hidden dark:block"
 />
 
+To update the data later while keeping descriptions and settings, replace the table. See [Work with CSV Files](/using-wisdom-ai-everyday/work-with-csv-files).
+
 <Tip>
   **Use CSVs as an Explorer**
 
   WisdomAI also allows non-admin users to create private domains or attach CSVs directly to a chat for quick analysis. For a full breakdown of these features and detailed configuration steps, see our [Work with CSV Files](/using-wisdom-ai-everyday/work-with-csv-files) guide.
 </Tip>
 
-## 4. Start testing
+## Step 3: Write evals
 
-Once your data is set up and selected, you can start querying your data to see WisdomAI in action and test its data analysis capabilities. Here are some example questions you may ask:
+Evals are the questions the domain must answer correctly, each with its expected answer. Write them before adding context, so each run shows what your context changes.
+
+To write your first evals:
+
+1. On the domain's **Evaluation** tab, click **New set**.
+2. Choose **Empty set** or **Upload CSV**, and add the questions people ask about this area today, with expected SQL where you have it.
+3. Click **Run all** to see how WisdomAI answers before you add context.
+
+See [Use Evaluation Sets and Runs](/improve-wisdom-ai-responses/use-evaluations-sets-and-runs).
+
+## Step 4: Add context and rerun your evals
+
+Context is what lets WisdomAI answer in your business terms. Add it, then rerun your evals to see the difference:
+
+1. On the domain's **Context** tab, add what WisdomAI needs to answer in your business terms: knowledge, metrics, synonyms and entities. Use **Context Builder** to upload data dictionaries, dbt models or BI reports and review the context WisdomAI suggests.
+2. On the **Data Sources** tab, describe tables and columns whose names are unclear.
+3. Run your evals again. For each question under **Needs attention**, fix the cause in the context, or save the correct SQL as a reviewed query, then rerun.
+
+See [Build a domain and its context](/setting-up-wisdom-ai/getting-started-domains-context).
+
+## Step 5: Ask questions and give feedback
+
+Ask your own questions in chat to see WisdomAI with your data, for example:
 
 - _"What was our revenue by region last quarter?"_
 - _"Show me customer retention by month."_
 - _"Which products had the highest growth rate compared to last year?"_
 
-While experimenting with your WisdomAI data analyst, you can **train** it by providing **feedback**. There are three main ways to do so:
+Rate answers with the thumbs up and thumbs down icons. A thumbs down opens a window where you can correct the query. You can also edit the SQL or add knowledge from the chat. WisdomAI uses this feedback to improve future answers. See [Provide Feedback to the System](/setting-up-wisdom-ai/feedback-mechanisms/provide-feedback-to-the-system).
 
-- Using the **thumbs up/down** icons. If your feedback was thumbs down, a new window opens so you can adjust the query accordingly. The more thumbs up/down you provide, the more you will train the tool to get high-quality, correct answers.
-- By **changing the SQL Code**.
-- By **Fine-tuning** the **Knowledge**.
-
-<Info>
-  Think about the following scenario: you tell the system that the Report it created is incorrect, so you provide the accurate data in the chat. If this additional context has not been added to the database tables, you can add it directly in the chat.
-</Info>
-
-In all these cases, the system will use the provided data to further refine the context of your database, enabling it to provide better answers in future searches, as shown in the example images below.
+The example images below show feedback in action.
 
 <img
   alt="Thumb Down Feedback"
@@ -283,18 +262,36 @@ In all these cases, the system will use the provided data to further refine the 
   Currently, feedback icons (thumbs-up and thumbs-down) appear only for responses containing charts or structured data. Feedback for text-only responses is not yet supported, but will be available in a future update.
 </Note>
 
+## Step 6: Invite your team
+
+Once your evals pass, give people access to the domain:
+
+1. Go to **Users** and click **Invite Users**.
+2. Enter each person's email, and assign a role and the domain. Together they decide what data each person can see.
+3. Click **Invite**.
+
+If your organization uses SSO, set up [role mapping](/manage-account/role-mapping-and-sso-groups) instead of inviting people one at a time. Share [Ask Better Questions](/using-wisdom-ai-everyday/ask-better-questions) with the people you invite. See [Manual User Management](/manage-account/users-management).
+
 ## Next steps
 
-<CardGroup cols={3}>
-  <Card title="Supported Data Sources" icon="database" href="/getting-started/connect-data-sources/supported-data-sources">
-    Explore the full list of databases and platforms you can connect to the system.
+<CardGroup cols={2}>
+  <Card title="Slack" icon="slack" href="/integrations/connect-to-slack">
+    Bring WisdomAI into Slack so your team can ask questions where they work.
   </Card>
 
-  <Card title="Advanced Data Modeling" icon="sitemap" href="/setting-up-wisdom-ai/advanced-data-modeling-creating-context">
-    Define relationships and context in your data to enable more powerful analysis.
+  <Card title="Microsoft Teams" icon="microsoft" href="/integrations/connect-to-microsoft-teams">
+    Install the WisdomAI app in Teams for questions and agent reports.
   </Card>
 
-  <Card title="Provide Feedback to the System" icon="thumbs-up" href="/setting-up-wisdom-ai/feedback-mechanisms/provide-feedback-to-the-system">
-    Learn how to rate answers and provide corrections to improve the system's accuracy.
+  <Card title="WisdomAI MCP Server" icon="plug" href="/integrations/mcp-server">
+    Connect Claude, ChatGPT or any other AI tool to WisdomAI.
+  </Card>
+
+  <Card title="Create a Live App" icon="chart-bar" href="/live-apps/create-live-app">
+    Build an app for the metrics your team checks regularly.
+  </Card>
+
+  <Card title="Set up an agent" icon="robot" href="/setting-up-wisdom-ai/agents/agents">
+    Send reports by email, Slack or Teams on a schedule.
   </Card>
 </CardGroup>

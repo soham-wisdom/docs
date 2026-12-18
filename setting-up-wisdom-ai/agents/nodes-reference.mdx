@@ -147,6 +147,8 @@ The artifact node types are:
       PPTX and XLSX are coming soon.
     </Note>
 
+    {/* TODO(eng): Confirm whether the Artifact Builder has a Microsoft Teams-specific output format. If it does, add "Microsoft Teams" to the supported output formats above. See docs-drafts-open-items.md. */}
+
     <Note>
       Connect Data and Analysis nodes directly to the Artifact Builder when the output requires tables or charts. Routing everything through a Summary node first strips the structured data that the Artifact Builder needs.
     </Note>
@@ -166,6 +168,12 @@ The delivery node types are:
 
   <Accordion title="Slack">
     Posts the artifact to a Slack channel. Requires a Slack workspace connected to WisdomAI by a workspace administrator. See [Connect to Slack](/integrations/connect-to-slack).
+  </Accordion>
+
+  <Accordion title="Microsoft Teams">
+    Sends the artifact to Teams recipients. Requires the WisdomAI Teams app to be installed and connected by an administrator. See [Microsoft Teams](/integrations/connect-to-microsoft-teams).
+
+    {/* TODO(eng): Confirm whether Teams delivery renders as an Adaptive Card, and any limits on table size compared with email. See docs-drafts-open-items.md. */}
   </Accordion>
 
   <Accordion title="Webhook">

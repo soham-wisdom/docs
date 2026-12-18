@@ -4,7 +4,7 @@ keywords: ["agent", "agents"]
 boost: 15
 ---
 
-Agents are automated workflows that perform intelligent analysis autonomously. Think of an agent as a digital worker you configure once and leave running. It takes on a goal you define, pulls the data it needs from your domain context, runs the analysis, and delivers the result, without waiting for you to ask.
+Agents are automated workflows that perform analysis on their own. Think of an agent as a digital worker you configure once and leave running. It takes on a goal you define, pulls the data it needs from your domain context, runs the analysis and delivers the result, without waiting for you to ask.
 
 <Frame>
   ![Agent configuration screen in WisdomAI showing Visual Mode canvas](/images/agents-full-screen-v2.png)
@@ -15,15 +15,15 @@ An agent can:
 - **Monitor your data** continuously and alert you the moment a metric crosses a threshold.
 - **Run recurring analyses** on a fixed cadence, from daily summaries to weekly reports.
 - **Explain what changed** by breaking down the drivers behind a shift, not just flagging that one occurred.
-- **Deliver scheduled reports** via email or Slack.
+- **Deliver scheduled reports** by email, Slack or Microsoft Teams. See [Microsoft Teams](/integrations/connect-to-microsoft-teams).
 
 <Note>
   WisdomAI offers two ways to build an agent:
 
-  - **Prompt Mode**, where you describe what you want, and the agent figures out the steps on every run
-  - **Visual Mode**, where Ask WisdomAI generates a visual plan from your description that you review, freeze, and reuse on every run.
+  - **Prompt Mode**, where you describe what you want, and the agent works out the steps on every run
+  - **Visual Mode**, where Ask WisdomAI generates a visual plan from your description that you review, freeze and reuse on every run.
 
-  Both are introduced in detail in the [Get started](#get-started) section at the end of this article.
+  Both are covered in [Get started](#get-started) below.
 </Note>
 
 ## Why use an agent
@@ -69,17 +69,15 @@ The first three examples below show how agents can build on one another within a
   </Step>
 </Steps>
 
-The steps above show how agents handle one scenario in depth. Agents also fit a wide range of recurring patterns, both reactive and proactive. Here are some typical examples.
+Agents also fit a wide range of recurring patterns. Typical examples, with the mode that suits each:
 
-| Use Case | Example | Best mode |
-| --- | --- | --- |
-| **Pipeline check** | Flag deals stuck in the same stage for 7\+ days, post to Slack each morning. | Prompt |
-| **Anomaly monitoring** | If DAU drops 15% vs the 7-day average, post to a channel with context on what drove it. | Prompt |
-| **Team summary** | Summarise this week's support tickets — volume, top categories, resolution trends — and email it Friday. | Prompt |
-| **Scheduled report** | Pull last week's product usage by customer tier and email a summary of the biggest movers to the customer success team every Monday. | Both |
-| **Multi-source exec report** | Pull revenue, pipeline, and support data from three sources, include an incidents section only if P0/P1s occurred, format as a branded PDF, deliver Monday at 7am. | Visual |
-| **Tiered alerting** | Monitor app performance, billing, and support, route to different channels depending on which combination of signals fires. | Visual |
-| **Personalised reports at scale** | Generate weekly performance reports for 50 regional managers, each filtered to their region. | Visual |
+- **Pipeline check** (Prompt Mode): flag deals stuck in the same stage for 7 or more days and post to Slack each morning.
+- **Anomaly monitoring** (Prompt Mode): if daily active users drop 15% against the 7-day average, post to a channel with context on what drove it.
+- **Team summary** (Prompt Mode): summarize this week's support tickets, with volume, top categories and resolution trends, and email it on Friday.
+- **Scheduled report** (either mode): pull last week's product usage by customer tier and email a summary of the biggest movers to the customer success team every Monday.
+- **Multi-source executive report** (Visual Mode): pull revenue, pipeline and support data from three sources, include an incidents section only if P0 or P1 incidents occurred, format it as a branded PDF and deliver it Monday at 7am.
+- **Tiered alerting** (Visual Mode): monitor app performance, billing and support, and route to different channels depending on which signals fire.
+- **Personalized reports at scale** (Visual Mode): generate weekly performance reports for 50 regional managers, each filtered to their region.
 
 ## Get started
 
@@ -97,41 +95,37 @@ On every run, the agent refers back to this locked plan. Because the plan is exp
 
 You can also call on Ask WisdomAI again at any point to modify an existing workflow, for example, to add a step, change a condition, or swap a data source.
 
-### Create agent from chat
+### Create an agent from chat
 
-You can create an agent from chat in two ways: from the chat home screen, or by asking in a regular conversation. Both need permission to create agents.
+You can create an agent from the chat home screen or by asking in a conversation. Both need permission to create agents.
 
-### Create an agent from the chat home screen
+#### From the chat home screen
 
 This path opens the Visual agent editor and passes your description to the **Ask WisdomAI** panel, which builds the workflow on the canvas.
 
 1. On the new chat screen, select a domain. **Build** and **Agents** are disabled while the domain is set to Auto.
 2. Click **Build** and select **Agents**.
-3. Describe the agent: the data to fetch, when it should run, and where to send the results. Add parameters later in the editor.
+3. Describe the agent: the data to fetch, when it should run and where to send the results. Add parameters later in the editor.
 4. Send your request. The editor opens with your description in the **Ask WisdomAI** panel.
+
+<Frame>
+  ![The new chat screen with the 2026 Sales domain selected, Build and Agents chosen, an agent description in the chat box, and suggested agents to build below. The numbers mark the domain (1), Build (2), the description (3) and the send button (4)](/images/create-agent-from-chat-home.png)
+</Frame>
 
 <Tip>
   Not sure where to start? Pick one of the **Suggested agents to build** below the chat box.
 </Tip>
 
-<Warning>
-  FLAG: Image needs update. `create-agent-from-chat-home.png` shows a prompt that asks for a parameter, and chat doesn't add parameters while it creates an agent. Retake it with a prompt without a parameter, then remove this flag.
-</Warning>
-
-<Frame>
-  <img src="/images/create-agent-from-chat-home.png" alt="Chat home screen with Build and Agents selected, an agent description in the chat box, and a suggested agent below" />
-</Frame>
-
 To continue in the editor, see [Visual Mode](/setting-up-wisdom-ai/agents/visual-mode#step-2-generate-your-workflow-with-ask-wisdomai-recommended).
 
-### Create an agent from a conversation
+#### From a conversation
 
 This path creates the agent in the conversation, without opening the editor.
 
 1. Ask a question that implies a recurring need ("every Monday," "alert me when…"). Chat may offer to set up an agent for it, for example, "Set up an Agent to email me this every Monday morning." You can also ask directly: "Send me this every Monday at 8am."
 2. If you leave out the schedule or the delivery, chat chooses a schedule and asks where to send the results.
 3. Chat shows the new agent as a card (1). Click the card to open the agent beside the chat.
-4. Chat asks whether to run the agent now to test it. Select **Run it** to watch the run in the conversation. The report appears as a card (2), and no email is sent during the test.
+4. Chat asks whether to run the agent now to test it. Select **Run it** to watch the run in the conversation. The report appears as a card (2), and nothing is delivered during the test.
 
 <Frame>
   <img src="/images/reccuring-agent-v2.png" alt="Chat showing a new agent card and a report card from a test run, with the agent's workflow open on the canvas" />
@@ -152,5 +146,13 @@ For everything chat can do with agents, see [Manage agents from chat](/setting-u
 
   <Card title="Build an Agent in Visual Mode" icon="diagram-project" href="/setting-up-wisdom-ai/agents/visual-mode">
     Step-by-step guide to building your first Visual Mode agent.
+  </Card>
+
+  <Card title="Slack" icon="slack" href="/integrations/connect-to-slack">
+    Set up the Slack integration to receive agent reports in a channel.
+  </Card>
+
+  <Card title="Microsoft Teams" icon="microsoft" href="/integrations/connect-to-microsoft-teams">
+    Install the WisdomAI app in Teams to receive agent reports there.
   </Card>
 </CardGroup>
