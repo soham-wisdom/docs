@@ -4,28 +4,27 @@ keywords: ["domain health", "domain score"]
 boost: 0.15
 ---
 
-Domain Health assesses schema, context, and usage to help administrators identify issues and prioritize improvements. It combines these signals into a health score and provides actionable suggestions.
+Domain Health reviews the usage, schema, and context of your domain to suggest the most relevant improvements, so your domain can answer questions more accurately. It shows fixes by priority (High, Medium, Low), and by type, such as Reviewed Query or Context gap.
+
+If your account uses [Self-Improving Context](https://docs.wisdom.ai/setting-up-wisdom-ai/manage-domains/self-improving-context), the changes WisdomAI already tested and applied sit right next to the suggestions waiting for your review. You'll see what changed and can undo any of the fixes you disagree with.
 
 ## How it works
 
-The process combines health assessments with actionable recommendations to help identify and resolve issues within a domain.
+The process assesses your schema quality, context quality, and usage signals to suggest specific fixes that will improve your domain's accuracy, sorted by priority and type.
 
 <Steps>
   <Step title="Health dimensions" icon="chart-network">
     The assessment covers three dimensions:
 
     - **Schema quality** assesses whether the domain's table and column definitions are clear and usable. It flags cryptic or ambiguous names and overlapping names that lack descriptions.
-    - **Context quality** re-runs your Reviewed Queries through the system and evaluates whether the generated SQL matches expected output. The Context Quality Agent diagnoses root causes, knowledge conflicts, stale definitions, and contradictions, and proposes specific fixes.
+    - **Context quality** re-runs your Reviewed Queries through the system and evaluates whether the generated SQL matches expected output. It diagnoses root causes, knowledge conflicts, stale definitions, and contradictions, and proposes specific fixes.
     - **Usage signals** track conversation volume, negative feedback rate, and limited-context rate.
   </Step>
   <Step title="Running an analysis" icon="play">
-    Click **Run Analysis** in the Health tab. The tab also shows when the analysis last ran. Run an analysis before a planned rollout or after a significant domain change.
+    Click **Run Analysis** in the Health tab. The tab also shows when the analysis last ran. Run an analysis before a planned rollout or after a significant domain change. You can also schedule Domain Health analysis to run on a cadence by clicking **Run Analysis** → **Scheduled run settings** → **Scheduled runs** → Toggle on, and choosing the schedule.
   </Step>
   <Step title="Recommendations" icon="lightbulb">
     After each analysis, WisdomAI surfaces suggestions in the Health tab, grouped by issue and sorted by priority. See [View and filter suggestions](#view-and-filter-suggestions) and [Review a suggestion](#review-a-suggestion).
-  </Step>
-  <Step title="End-user readiness signals" icon="user-check">
-    When a domain's health score falls below the production-ready threshold, a persistent banner appears in chat and Explorer interfaces. Lower-health domains also display a **Learning** chip next to the domain name in the selector dropdown, visible to all users.
   </Step>
 </Steps>
 
@@ -124,15 +123,15 @@ The top of the drawer shows the suggestion type and priority, and your position 
 
 When you accept a suggestion, the drawer closes, the suggestion disappears from the pending list, and the priority counts are updated. The **Status** filter also includes an **Accepted** option.
 
-SQL diffs stay collapsed until you open them. When expanded, the diff shows the **Current** SQL next to the **Suggested** SQL, with removed parts in red and added parts in green. Select **Hide** to collapse it again.
+SQL diffs stay collapsed until you open them. When expanded, the diff shows the Suggested SQL, with removed parts in red and added parts in green. The Current SQL can be shown with the toggle. Select **X** to collapse it again.
 
-<div style={{ width: "100%", maxWidth: "680px", margin: "0 auto" }}>
+<div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
   <Frame>
     <img
       src="/images/domain-health-05-sql-diff.png"
-      alt="The review drawer for an Update reviewed query suggestion, with the reason and an expanded SQL diff comparing the current and suggested SQL"
-      lightAlt="The review drawer for an Update reviewed query suggestion, with the reason and an expanded SQL diff comparing the current and suggested SQL"
-      darkAlt="The review drawer for an Update reviewed query suggestion, with the reason and an expanded SQL diff comparing the current and suggested SQL"
+      alt="The review drawer for an Update reviewed query suggestion, with the reason, the Current and Suggested toggle, and the suggested SQL with removed lines in red and added lines in green"
+      lightAlt="The review drawer for an Update reviewed query suggestion, with the reason, the Current and Suggested toggle, and the suggested SQL with removed lines in red and added lines in green"
+      darkAlt="The review drawer for an Update reviewed query suggestion, with the reason, the Current and Suggested toggle, and the suggested SQL with removed lines in red and added lines in green"
     />
   </Frame>
 </div>
@@ -141,7 +140,7 @@ SQL diffs stay collapsed until you open them. When expanded, the diff shows the 
 
 ## Automatic fixes
 
-Some fixes are applied automatically by the continuous context management agent. When fixes have been applied, they are listed in the **Auto-fixed** section (labeled Beta), above the groups of suggestions awaiting review. Each fix shows its title, its date, the type of change (for example, **Update knowledge** or **Update reviewed query**), and a short summary of the change.
+Some fixes are applied automatically. When fixes have been applied, they are listed in the **Auto-fixed** section (labeled Beta), above the groups of suggestions awaiting review. Each fix shows its title, its date, the type of change (for example, **Update knowledge** or **Update reviewed query**), and a short summary of the change.
 
 <div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
   <Frame>
@@ -167,7 +166,7 @@ You can undo an automatic fix. Select **Undo** next to a fix you don't want, and
   </Frame>
 </div>
 
-For how automatic fixes are tested and applied, when **Undo** isn't available, and how to turn them on or off, see [Self-Improving Context](/setting-up-wisdom-ai/manage-domains/self-improving-context).
+For how automatic fixes are tested and applied, when **Undo** isn't available, and how to turn them on or off, see [Self-Improving Context](https://docs.wisdom.ai/setting-up-wisdom-ai/manage-domains/self-improving-context).
 
 {/* REVIEW (Jason): Automatic fixes and Undo don't appear in the launch video. Confirmed from the new screenshots: the Auto-fixed group (Beta) appears above the groups of suggestions, with the text "The continuous context management agent made these improvements to your context. Undo any you don't want.", an "Applied 4 fixes" count, an Undo all button, and an Undo button and an unlabeled icon button on each fix. The fix types shown are Update knowledge and Update reviewed query. The Undo confirmation for an Update knowledge fix says "The change is reverted and the fix is declined, so Health won't propose it again." The page says this only for that fix type. Cross-check with the Self-Improving Context page on main (not on this branch): it describes the same Auto-fixed card, Undo, Undo all, and the same dialog text. It also says the card appears after a fix is applied, that the icon next to Undo opens the change in the review drawer, that Undo is unavailable when someone edited the item afterward or when you have view-only access, and that the feature can be turned off per workspace and per domain. This page now links to it and doesn't repeat those details. Terminology differs: that page says "card", and this page says "section" to avoid confusion with the issue groups. Please pick one. That page also calls the feature Self-Improving Context, while the UI text says "continuous context management agent" (and the Health dimensions above mention a Context Quality Agent). Please confirm these are the same feature and which name to use here. Not confirmed: (a) whether the dialog says the same for Update reviewed query fixes and for Undo all (that page says Undo "declines the recommendation" for any change, but its dialog screenshot is for an Update knowledge fix, so this page states it only for that fix type); (b) whether an undone fix appears under the Declined status, and how its 90-day rule (see the Review a suggestion comment) applies; (c) whether the priority, type, Fix, and Status filters apply to auto-fixed items, and how the "Showing 7 of 13" counter treats them. The Fix filter (All, With fixes ready, Needs your input, Waiting on next run) is confirmed in the UI, but how it relates to automatic fixes and Undo isn't, so nothing here assumes it does. */}
 
@@ -175,8 +174,7 @@ For how automatic fixes are tested and applied, when **Undo** isn't available, a
 
 Domain Health is available to:
 
-- **Domain Admins**: Run analyses, review suggestions, and monitor scores over time.
-- **Data Analysts**: See the readiness banner and Learning chip when a domain is below threshold.
+- **Domain Admins**: Run Domain Health analysis, review suggestions, and implement fixes to improve domain accuracy
 
 {/* REVIEW (Jason): The two roles above are carried over from the pre-redesign page. Not confirmed for the redesigned Health tab: which roles or permissions can run an analysis, review suggestions, and accept or decline them, and which roles see the readiness banner and Learning chip. Nothing was changed pending confirmation. */}
 
