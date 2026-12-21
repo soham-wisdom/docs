@@ -1,0 +1,89 @@
+---
+title: Live App Summaries
+boost: 3
+keywords: ['live app', 'live apps', 'summary', 'summaries', 'analysis']
+---
+
+Add intelligent analysis beside your app's data. Summaries explain findings, highlight changes, compare contributors, suggest possible causes, and recommend what to investigate next.
+
+A summary reads the charts and tables you select, applies their active filters, and follows the viewer's data access. References let viewers inspect the data behind a finding.
+
+## Add a summary
+
+To add a summary, follow these steps:
+
+<Note>
+  You need editor access to the app and summaries enabled in your workspace.
+</Note>
+
+1. Open the app's builder chat and ask for the analysis you want.
+2. Review the summary's placement and the visuals it uses.
+3. Open the summary's settings button to adjust its instructions, visuals, and regeneration behavior.
+4. Save your changes, review the draft, and publish the app.
+
+Example prompt:
+
+*Add an analysis section above the charts. Explain the biggest changes in the current view, quantify the main contributors, suggest what to investigate next, and cite the source visuals. Use the active filters. Clearly distinguish possible causes from findings supported by the data.*
+
+![Live App with a summary beside its data, showing numbered references and an Update button](/images/summary-on-app-live-apps.jpg)
+
+## Control what it analyzes
+
+A summary's quality depends on its instructions and the visuals it reads. Use the summary's settings to adjust both.
+
+1. Open the summary's settings button. The **Summaries** panel opens.
+2. Under **Summary**, choose the summary to edit. An app can have more than one.
+3. Adjust the settings in the table below.
+4. Select **Save**.
+
+![Summaries settings showing the Instructions field and the list of source visuals](/images/summary-settings-live-apps.png)
+
+| Setting | What it controls |
+| --- | --- |
+| **Instructions** | The brief the summary follows. Write it for the reader you have in mind, and say what to lead with, which measures to compare or keep separate, what format to use (cards, a table, a callout), and what to leave out. You can also tell it to cite the source visual for every figure, or to state only figures the visuals contain. |
+| **Visuals** | The charts and tables the summary reads, at the filters they show. Every number in the summary comes from these visuals. Select individual visuals to keep the analysis focused, or select **Every visual in the app, including ones added later** so new charts and tables are included automatically. |
+| **Regenerate** | When the analysis runs. See [Choose when it runs](#choose-when-it-runs). |
+
+<Tip>
+  Specific instructions produce more consistent summaries than general ones. For example, "lead with the biggest difference in the current view and cite the visual it comes from" gives a more reliable result than "summarize this app".
+</Tip>
+
+<Note>
+  Changing the instructions or source visuals changes the analysis. Review and publish the updated app after you save.
+</Note>
+
+## Choose when it runs
+
+Regenerate sets when a summary produces its analysis. Open the summary's settings and choose an option from the **Regenerate** dropdown, then select **Save**. The setting applies to everyone who opens the app.
+
+![Regenerate setting with the choice between on-demand generation and updates when filters change](/images/summary-regenerate-live-apps.png)
+
+| Regenerate setting | Behavior | Best for |
+| --- | --- | --- |
+| When a viewer presses Generate | The viewer requests the analysis with **Generate** or **Update**. | Apps where you want control over how often a summary runs. |
+| Whenever the filters change | The analysis updates automatically as the app opens, its data refreshes, and filter changes settle. | Apps where the summary should always match the filters the viewer has applied. |
+
+With automatic updates, a summary can run again after a data refresh even when the data has not changed. With on-demand generation, a summary runs only when a viewer asks for it. WisdomAI can reuse prepared analysis to reduce repeated work.
+
+## Read and check a summary
+
+Apply the filters you need. If the summary uses on-demand mode, select **Generate** or **Update**. Follow a reference to inspect its source visual and check the supporting data.
+
+![Summary updated for a single selected player, with its own figures and sources](/images/summary-filtered-live-apps.jpg)
+
+A summary follows the reader's data permissions. Two viewers can receive different findings when they can access different data.
+
+<Warning>
+  AI analysis can be incomplete or mistaken. Check the cited evidence before you act on a finding.
+</Warning>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Create a Live App" icon="pencil" href="/live-apps/create-live-app">
+    Write a prompt and refine the result.
+  </Card>
+  <Card title="See the Data Behind a Live App" icon="database" href="/live-apps/data-and-trust">
+    Inspect widgets, read the SQL, and manage freshness.
+  </Card>
+</CardGroup>

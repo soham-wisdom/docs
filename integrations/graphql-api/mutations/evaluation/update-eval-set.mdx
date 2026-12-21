@@ -1,0 +1,65 @@
+---
+title: "Update Eval Set"
+---
+
+The `updateEvalSet` mutation updates an evaluation set. It requires the `evaluation:write` permission, and the `evaluation:lock` permission if the set is locked.
+
+## Signature
+
+```graphql
+updateEvalSet(input: UpdateEvalSetInput!): EvalSet!
+```
+
+`UpdateEvalSetInput` fields:
+
+| Field | Type | Description |
+| :-- | :-- | :-- |
+| `id` | `ID!` | The evaluation set to update. |
+| `domainId` | `ID!` | The domain the evaluation set belongs to. |
+| `items` | `[[PromptSQLPairInput!]!]!` | The sessions. This list replaces the whole existing list, so pass every session you want to keep. |
+| `name` | `String` | The new name. |
+| `customGradingInstructions` | `String` | The new grading instructions. |
+
+Returns the updated [EvalSet](/integrations/graphql-api/objects/evaluation-data-types#evalset).
+
+## Example
+
+```graphql
+mutation UpdateEvalSet($input: UpdateEvalSetInput!) {
+  updateEvalSet(input: $input) {
+    id
+    name
+    version
+  }
+}
+```
+
+```json Variables
+{
+  "input": {
+    "id": "eval_set_123",
+    "domainId": "domain_987654321",
+    "name": "Revenue questions v2",
+    "items": [
+      [
+        {
+          "prompt": "What is the total revenue for closed won opportunities?",
+          "sql": ["SELECT SUM(amount) FROM Opportunity WHERE stage = 'Closed Won'"]
+        }
+      ]
+    ]
+  }
+}
+```
+
+```json Response
+{
+  "data": {
+    "updateEvalSet": {
+      "id": "eval_set_123",
+      "name": "Revenue questions v2",
+      "version": 2
+    }
+  }
+}
+```

@@ -285,5 +285,10 @@
     "source": "/improve-wisdom-ai-responses/use-files-to-improve-responses",
     "destination": "/improve-wisdom-ai-responses/attach-files-to-chat",
     "permanent": true
+  },
+  {
+    "source": "/integrations/personal-connections",
+    "destination": "/integrations/connected-work-apps",
+    "permanent": true
   }
 ]

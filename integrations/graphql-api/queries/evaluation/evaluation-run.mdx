@@ -1,0 +1,75 @@
+---
+title: "Evaluation Run"
+---
+
+The `evaluationRun` query returns one evaluation run, with the score and result for each turn. It requires the `evaluation:read` permission.
+
+## Signature
+
+```graphql
+evaluationRun(id: ID!): EvaluationRun!
+```
+
+| Argument | Type | Description |
+| :-- | :-- | :-- |
+| `id` | `ID!` | The ID of the run. To get the run IDs of one `runEvaluation` call, use [evaluationRunGroup](/integrations/graphql-api/queries/evaluation/evaluation-run-group). |
+
+Returns an [EvaluationRun](/integrations/graphql-api/objects/evaluation-data-types#evaluationrun) object.
+
+## Example
+
+```graphql
+query EvaluationRun($id: ID!) {
+  evaluationRun(id: $id) {
+    id
+    overallCombinedScore
+    promptPairs {
+      prompt
+    }
+    evaluations {
+      softEvalScore
+      softEvalFeedback
+      manualScore
+      assertionResults {
+        assertionId
+        verdict
+        reasoning
+      }
+    }
+  }
+}
+```
+
+```json Variables
+{ "id": "run_456" }
+```
+
+```json Response
+{
+  "data": {
+    "evaluationRun": {
+      "id": "run_456",
+      "overallCombinedScore": 0.92,
+      "promptPairs": [
+        [{ "prompt": "What is the total revenue for closed won opportunities?" }]
+      ],
+      "evaluations": [
+        [
+          {
+            "softEvalScore": 1.0,
+            "softEvalFeedback": "The generated SQL returns the same total as the ground truth.",
+            "manualScore": null,
+            "assertionResults": [
+              {
+                "assertionId": "assertion_001",
+                "verdict": "PASS",
+                "reasoning": "The answer returns a single revenue total."
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  }
+}
+```

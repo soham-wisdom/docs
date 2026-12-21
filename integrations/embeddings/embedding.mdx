@@ -92,7 +92,7 @@ Every embedded session follows this five-step flow:
     See [User Attributes](/integrations/user-management/user-attributes) for details on how attributes work and how to set them.
   </Step>
   <Step title="Impersonate the user to get a JWT" titleSize="h3">
-    Call `impersonateUser` from your server to generate a 1-hour JWT for the user. This query is a public API member that uses your permanent Descope Access Key as an argument (`accessToken`) rather than a standard Authorization header. This step must always be performed server-side.
+    Call `impersonateUser` from your server to generate a short-lived JWT for the user. This query is a public API member that uses your permanent Descope Access Key as an argument (`accessToken`) rather than a standard Authorization header. This step must always be performed server-side.
 
     <Warning>
       Never expose your permanent access token in client-side code. It provides long-term impersonation capabilities and must be protected on your backend. If compromised, an attacker could impersonate any user in your organization. Store it only in secure server-side environment variables or a secret management system.
@@ -113,12 +113,12 @@ Every embedded session follows this five-step flow:
       https://{ACCOUNT}.wisdom.ai/graphql
     ```
 
-    The API responds with a JWT that authenticates as the impersonated user. This token expires in **1 hour**. WisdomAI will notify your page via a `postMessage` event when the token is about to expire. See [Session Management](/integrations/embeddings/session-management) for the full refresh flow.
+    The API responds with a JWT that authenticates as the impersonated user. This token expires within **1 hour**; its `exp` claim gives the exact time. WisdomAI will notify your page via a `postMessage` event when the token is about to expire. See [Session Management](/integrations/embeddings/session-management) for the full refresh flow.
 
     See [Impersonate User](/integrations/graphql-api/queries/auth/impersonate-user) for the full API reference, including information on passing transient attributes.
   </Step>
   <Step title="Impersonate the user to get a JWT" titleSize="h3">
-    Call `impersonateUser` from your server to generate a 1-hour JWT for the user. This query is a public API member that uses your permanent Descope Access Key as an argument (`accessToken`) rather than a standard Authorization header. This step must always be performed server-side.
+    Call `impersonateUser` from your server to generate a short-lived JWT for the user. This query is a public API member that uses your permanent Descope Access Key as an argument (`accessToken`) rather than a standard Authorization header. This step must always be performed server-side.
 
     Example Request:
 
@@ -135,7 +135,7 @@ Every embedded session follows this five-step flow:
       https://{ACCOUNT}.wisdom.ai/graphql
     ```
 
-    The API responds with a JWT that authenticates as the impersonated user. This token expires in **1 hour**. WisdomAI will notify your page via a `postMessage` event when the token is about to expire. See [Session Management](/integrations/embeddings/session-management) for the full refresh flow.
+    The API responds with a JWT that authenticates as the impersonated user. This token expires within **1 hour**; its `exp` claim gives the exact time. WisdomAI will notify your page via a `postMessage` event when the token is about to expire. See [Session Management](/integrations/embeddings/session-management) for the full refresh flow.
 
     See [Impersonate User](/integrations/graphql-api/queries/auth/impersonate-user) for the full API reference, including information on passing transient attributes.
   </Step>

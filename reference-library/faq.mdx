@@ -49,7 +49,7 @@ Answers to common questions from WisdomAI users, grouped by topic.
 
 <AccordionGroup>
   <Accordion title="Is there a size limit for the JWT I pass in the embed URL?">
-    There's no WisdomAI-imposed cap on the token itself. Two things matter more in practice: embedded session JWTs already expire after 1 hour by design, and a token with many custom claims can hit URL-length limits enforced by browsers or intermediate proxies, typically in the low thousands of characters. Keep claims minimal and rely on the built-in `postMessage` refresh flow instead of a long-lived, claim-heavy token. See [Session Management](/integrations/embeddings/session-management).
+    There's no WisdomAI-imposed cap on the token itself. Two things matter more in practice: embedded session JWTs already expire within 1 hour by design, and a token with many custom claims can hit URL-length limits enforced by browsers or intermediate proxies, typically in the low thousands of characters. Keep claims minimal and rely on the built-in `postMessage` refresh flow instead of a long-lived, claim-heavy token. See [Session Management](/integrations/embeddings/session-management).
   </Accordion>
 </AccordionGroup>
 
@@ -77,7 +77,7 @@ Answers to common questions from WisdomAI users, grouped by topic.
   </Accordion>
 
   <Accordion title="Can I embed a WisdomAI Live App in my own application?">
-    Yes. Embed it with an iframe and a JWT for the embedded user. The user's role controls what they can change: assign the **Viewer** role to hide edit controls. Embedded session JWTs expire after 1 hour. See [Embed a Live App](/integrations/embeddings/iframe/embed-a-live-app) and [Share a Live App and Manage Access](/live-apps/share-and-access).
+    Yes. Embed it with an iframe and a JWT for the embedded user. The user's role controls what they can change: assign the **Viewer** role to hide edit controls. Embedded session JWTs expire within 1 hour. See [Embed a Live App](/integrations/embeddings/iframe/embed-a-live-app) and [Share a Live App and Manage Access](/live-apps/share-and-access).
   </Accordion>
 
   <Accordion title="Can I create a WisdomAI Live App through the MCP server?">

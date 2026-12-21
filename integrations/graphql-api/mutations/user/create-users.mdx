@@ -2,7 +2,7 @@
 title: "Create Users"
 ---
 
-The `createUsers` mutation provisions one or more users in a workspace. Call this before impersonating a user in the embedded flow — a user must exist before they can be impersonated.
+The `createUsers` mutation provisions one or more users in a workspace. Call this before impersonating a user in the embedded flow, because a user must exist before you can impersonate them.
 
 ## Signature
 
@@ -18,20 +18,24 @@ createUsers(input: CreateUsersInput!): CreateUsersResponse!
 
 ### CreateUsersInput fields
 
-<ParamField path="emails" type="[String!]!" required>
-  One or more email addresses to provision. User matching is email-based — each email must be unique within the workspace.
+<ParamField path="emails" type="[String!]">
+  One or more email addresses to provision. Pass either `emails` or `users`, not both. User matching is email-based, so each email must be unique within the workspace.
 
   <Note>
     If your embedded users may share email addresses across tenants (e.g., the same person is a customer of multiple clients), append a unique identifier to the email prefix: `alice+tenant123@yourcompany.com`. This prevents cross-tenant session collisions.
   </Note>
 </ParamField>
 
+<ParamField path="users" type="[CreateUserInput!]">
+  The users to create, each with an optional `name`. Pass either `users` or `emails`, not both. See [CreateUserInput fields](#createuserinput-fields).
+</ParamField>
+
 <ParamField path="workspaceID" type="ID">
   The workspace to create the users in. Required for multi-workspace deployments.
 </ParamField>
 
-<ParamField path="roleAssignments" type="[RoleAssignmentInput!]">
-  Role assignments for the new users. Each entry specifies a `roleId` and `scopes` (`RoleAssignmentInput`).
+<ParamField path="roleAssignments" type="[RoleAssignmentInput!]!" required>
+  Role assignments for the new users. Each entry specifies a `roleId` and `scopes` (`RoleAssignmentInput`). An empty list is accepted.
 
   For embedded dashboards, assign the Viewer role to hide edit controls:
   ```json
@@ -40,7 +44,7 @@ createUsers(input: CreateUsersInput!): CreateUsersResponse!
 </ParamField>
 
 <ParamField path="sendWelcomeEmail" type="Boolean">
-  Whether to send a welcome email to the new users. Default: `false`. Set to `false` for programmatically provisioned embedded users.
+  Whether to send a welcome email to the new users. Default: `true`. Embedded integrations should pass `false` explicitly.
 </ParamField>
 
 <ParamField path="userAttributes" type="[UserAttributeInput!]">
@@ -51,9 +55,17 @@ createUsers(input: CreateUsersInput!): CreateUsersResponse!
   Optional group IDs to assign the users to on creation.
 </ParamField>
 
-<Note>
-  `CreateUsersInput` does not include a display name field. Users provisioned via this mutation appear as their email address in the WisdomAI admin screen. If a display name is needed, pass it as a `userAttributes` entry (for example, `{ "key": "display_name", "value": "Alice Smith" }`).
-</Note>
+### CreateUserInput fields
+
+Use `CreateUserInput` objects in the `users` field to set a name for each new user.
+
+<ParamField path="email" type="String!" required>
+  The user's email address.
+</ParamField>
+
+<ParamField path="name" type="String">
+  The user's full name. It appears in the **Name** column of the admin Users screen. If the user's identity provider (SSO) has a name for them, WisdomAI uses that name instead.
+</ParamField>
 
 ## Response
 
@@ -116,6 +128,27 @@ curl -s -X POST \
   https://{ACCOUNT}.askwisdom.ai/graphql
 ```
 
+```bash With names
+curl -s -X POST \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <access_token>" \
+  -d '{
+    "query": "mutation CreateUsers($input: CreateUsersInput!) { createUsers(input: $input) { status { code message } } }",
+    "variables": {
+      "input": {
+        "users": [
+          { "email": "alice@yourcompany.com", "name": "Alice Smith" },
+          { "email": "bob@yourcompany.com", "name": "Bob Jones" }
+        ],
+        "workspaceID": "workspace_123",
+        "roleAssignments": [{ "roleId": "00000000-0000-0000-0000-000000000003", "scopes": ["{{DOMAIN_ID}}"] }],
+        "sendWelcomeEmail": false
+      }
+    }
+  }' \
+  https://{ACCOUNT}.askwisdom.ai/graphql
+```
+
 ```bash With user attributes
 curl -s -X POST \
   -H "Content-Type: application/json" \
@@ -158,7 +191,7 @@ curl -s -X POST \
 </ResponseExample>
 
 <Warning>
-  If a user with the same email already exists, the call succeeds but re-applies the role assignments you pass in, overwriting any manually assigned roles. To avoid resetting roles on existing users, check [`listUsers`](/integrations/graphql-api/queries/user/list-users) first and skip `createUsers` for users already provisioned.
+  If a user with the same email already exists, the call succeeds but re-applies the role assignments you pass in, overwriting any manually assigned roles. It does not change the user's name. To change the name of an existing user, use [`updateUserName`](/integrations/graphql-api/mutations/user/update-user-name). To avoid resetting roles on existing users, check [`listUsers`](/integrations/graphql-api/queries/user/list-users) first and skip `createUsers` for users already provisioned.
 </Warning>
 
 ## Related articles
@@ -166,6 +199,9 @@ curl -s -X POST \
 <CardGroup cols={2}>
   <Card title="Set user attributes" icon="tag" href="/integrations/graphql-api/mutations/user/set-user-attributes">
     Update attributes on existing users
+  </Card>
+  <Card title="Update user name" icon="pen" href="/integrations/graphql-api/mutations/user/update-user-name">
+    Change the name of an existing user
   </Card>
   <Card title="Impersonate user" icon="user-secret" href="/integrations/graphql-api/queries/auth/impersonate-user">
     Generate a session JWT for the created user

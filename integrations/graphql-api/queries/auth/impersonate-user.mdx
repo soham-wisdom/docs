@@ -34,7 +34,7 @@ impersonateUser(accessToken: String!, userEmail: String!, attributes: [UserAttri
 
 ## Response
 
-Returns a raw `String!` — the short-lived JWT to use as the `token` query parameter in iframe embed URLs. The token expires after **1 hour**.
+Returns a raw `String!` — the short-lived JWT to use as the `token` query parameter in iframe embed URLs. The token expires within **1 hour**; its `exp` claim gives the exact time. Repeated calls for the same user and attributes can return the same token.
 
 <Warning>
   Never expose your permanent access key in client-side code. Always call this query from your server. See [Embed a Chat and Dashboards](/integrations/embeddings/embedding) for the secure server-side flow.
@@ -102,7 +102,7 @@ curl -X POST \
 
 | Property | Value |
 | --- | --- |
-| Lifetime | 1 hour |
+| Lifetime | Up to 1 hour (read the `exp` claim) |
 | Refresh | Via `postMessage` (see below) |
 | Priority | `?token=` URL param always takes precedence over any cached token |
 
