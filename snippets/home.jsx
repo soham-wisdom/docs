@@ -62,12 +62,12 @@ export const McpBanner = () => {
   );
 };
 
-export const OwlsBanner = () => {
+export const SplitBanner = () => {
   return (
-    <div className="w-full mb-4">
+    <div className="w-full mb-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
       <a
         href="/early-access/owls"
-        className="group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-[#5b52ff]/30 bg-[#5b52ff]/5 px-6 py-5 no-underline shadow-sm transition hover:border-[#5b52ff] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5b52ff] dark:border-[#5b52ff]/50 dark:bg-[#5b52ff]/10"
+        className="group flex flex-col sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-start xl:flex-row xl:items-center gap-4 rounded-2xl border border-[#5b52ff]/30 bg-[#5b52ff]/5 px-6 py-5 no-underline shadow-sm transition hover:border-[#5b52ff] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5b52ff] dark:border-[#5b52ff]/50 dark:bg-[#5b52ff]/10"
       >
         <div className="flex items-center gap-4">
           <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-[#5b52ff]">
@@ -79,16 +79,32 @@ export const OwlsBanner = () => {
             </svg>
           </div>
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-base font-bold text-zinc-900 dark:text-zinc-100">Meet Owls, AI analysts that work on a goal for you</span>
-            </div>
-            <p className="m-0 text-sm text-zinc-600 dark:text-zinc-400">
-              Owls are in early access. Learn what they do and how to become a design partner.
-            </p>
+            <span className="block mb-1 text-base font-bold text-zinc-900 dark:text-zinc-100">Meet Owls</span>
+            <p className="m-0 text-sm text-zinc-600 dark:text-zinc-400">AI analysts that work on a goal for you. In early access.</p>
           </div>
         </div>
-        <span className="flex-shrink-0 self-start rounded-lg bg-[#5b52ff] px-5 py-2.5 font-bold text-white whitespace-nowrap transition-opacity group-hover:opacity-90 sm:self-auto">
+        <span className="flex-shrink-0 self-start sm:self-auto lg:self-start xl:self-auto rounded-lg bg-[#5b52ff] px-5 py-2.5 font-bold text-white whitespace-nowrap transition-opacity group-hover:opacity-90">
           Explore Owls
+        </span>
+      </a>
+      <a
+        href="/chat/overview"
+        className="group flex flex-col sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-start xl:flex-row xl:items-center gap-4 rounded-2xl border border-[#5b52ff]/30 bg-[#5b52ff]/5 px-6 py-5 no-underline shadow-sm transition hover:border-[#5b52ff] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5b52ff] dark:border-[#5b52ff]/50 dark:bg-[#5b52ff]/10"
+      >
+        <div className="flex items-center gap-4">
+          <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-[#5b52ff]">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2h-7l-5 4v-4a2 2 0 01-2-2V6z" stroke="white" strokeWidth="1.5" strokeLinejoin="round"/>
+              <path d="M8 9h8M8 12h5" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span className="block mb-1 text-base font-bold text-zinc-900 dark:text-zinc-100">Chat with your data</span>
+            <p className="m-0 text-sm text-zinc-600 dark:text-zinc-400">Ask in plain language and follow how the answer is built.</p>
+          </div>
+        </div>
+        <span className="flex-shrink-0 self-start sm:self-auto lg:self-start xl:self-auto rounded-lg bg-[#5b52ff] px-5 py-2.5 font-bold text-white whitespace-nowrap transition-opacity group-hover:opacity-90">
+          Explore Chat
         </span>
       </a>
     </div>
