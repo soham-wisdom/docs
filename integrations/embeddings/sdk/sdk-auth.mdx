@@ -1,5 +1,6 @@
 ---
 title: "Authentication"
+description: "SDK authentication: exchanging the access token for a short-lived JWT on your backend, WisdomProvider setup, and per-user data isolation."
 ---
 
 The SDK uses a two-package auth model: `@wisdomai/node` runs on your backend and mints short-lived tokens; `WisdomProvider` runs in the browser and consumes them. Your long-lived access token never reaches the browser.

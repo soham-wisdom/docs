@@ -93,3 +93,8 @@ div[role="tabpanel"] {
   color: #818cf8 !important;
   border-bottom-color: #818cf8 !important;
 }
+
+/* Hide page descriptions under the title (kept in frontmatter for llms.txt and .md pages) */
+#header > .prose {
+  display: none;
+}
