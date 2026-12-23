@@ -120,4 +120,110 @@ description: "Fall 2026 changelog: AI Functions, Wisdom Smart Cache (beta), Obje
       </Accordion>
     </AccordionGroup>
   </Accordion>
+  ### 🩺 Redesigned Domain Health
+
+  Domain Health has a new design. It reviews your domain's usage, schema, and context, then groups suggested fixes by issue and sorts them by priority, so you know what to work on first. For full details, see [Domain Health](/setting-up-wisdom-ai/manage-domains/domain-health).
+
+  **⚙️ How it works:**
+
+  - **Run an analysis:** Open a domain's **Health** tab and click **Run Analysis**, or schedule it to run on a cadence
+  - **Work by priority:** Suggestions are marked High, Medium, or Low and grouped into issues such as **Missing context**, **Duplicate context**, and **Out of date with the schema**
+  - **Filter the list:** Narrow suggestions with the **Origin**, **Fix**, **Type**, and **Status** filters
+  - **Review each suggestion:** Select **Review** to open a drawer with the details, including any proposed SQL or context changes, then **Accept** or **Decline**
+  - **See automatic fixes:** With Self-Improving Context, applied changes appear in the **Auto-fixed** section, where you can undo them
+
+  <Accordion title="FAQs">
+    <AccordionGroup>
+      <Accordion title="Can I run Domain Health on a schedule?">
+        Yes. In the **Health** tab, click **Run Analysis**, open **Scheduled run settings**, turn on **Scheduled runs**, and choose a schedule.
+      </Accordion>
+
+      <Accordion title="Where do I see the fixes that Domain Health applied automatically?">
+        Open the domain's **Health** tab. Applied fixes are listed above the suggestions that are waiting for your review.
+      </Accordion>
+    </AccordionGroup>
+  </Accordion>
+
+  ### 🧪 Redesigned Evaluation Sets and Runs
+
+  Evaluations have a new design that shows how accurately your domain answers questions and where it fails. The **Evaluation** tab brings together your sets, the questions that need attention, and your run history. For full details, see [Use Evaluation Sets and Runs](/improve-wisdom-ai-responses/use-evaluations-sets-and-runs).
+
+  **⚙️ How it works:**
+
+  - **Create a set:** In the **Sets** section, click **New set** and upload a CSV or start with an empty set. Add ground truth SQL, expectations, and grading instructions where you need them
+  - **Track scores:** Follow each set's score trend, latest score, change since the previous run, and next run
+  - **Find failing questions:** **Needs attention** collects failing questions from your latest runs across all sets
+  - **Review as a queue:** Compare **Ground truth** and **Generated** SQL side by side, read the **Judge reasoning**, and override the automatic grade with **Grade by hand**
+  - **Fix with Domain Agent:** Where Domain Agent is enabled, select **Review with Domain Agent** to get a suggested fix, apply it to a draft, and rerun the question
+
+  <Accordion title="FAQs">
+    <AccordionGroup>
+      <Accordion title="Can a question pass if the generated SQL differs from my ground truth SQL?">
+        Yes. A question can pass when the SQL isn't identical, as long as the result meets the criteria you defined.
+      </Accordion>
+
+      <Accordion title="Can I manage Evaluation Sets programmatically?">
+        Yes, with the [GraphQL API](/integrations/graphql-api/evaluation-sets). The WisdomAI SDK doesn't support Evaluation Sets.
+      </Accordion>
+    </AccordionGroup>
+  </Accordion>
+
+  ### 🔄 Self-Improving Context
+
+  Self-Improving Context keeps your domains up to date as your data changes. After each Domain Health run, WisdomAI tests the recommended improvements and applies the ones that pass. It lists every change with the reason it was made. For full details, see [Self-Improving Context](/setting-up-wisdom-ai/manage-domains/self-improving-context).
+
+  **⚙️ How it works:**
+
+  - **Test before applying:** WisdomAI runs repaired SQL against your warehouse, checks table and column names against your current schema, and applies only changes that pass its safety checks
+  - **Update existing context:** Repaired reviewed query SQL, knowledge text, column descriptions, formulas, and existing skills can update automatically
+  - **Keep admins in control:** New skills and all removals need an admin
+  - **Review and undo:** The **Auto-fixed** card and the domain's **Changelog** record each change. Undo one change or all of them, unless someone has edited the item since
+  - **Choose where it runs:** Turn it on or off for the workspace or for individual domains
+
+  <Accordion title="FAQs">
+    <AccordionGroup>
+      <Accordion title="Will Self-Improving Context overwrite edits my team made?">
+        No. If someone edits an item after a fix, **Undo** is turned off for that fix, so the later edit is never reverted.
+      </Accordion>
+
+      <Accordion title="Does Self-Improving Context use warehouse compute?">
+        Yes. Some tests run queries against your warehouse to confirm that repaired SQL works.
+      </Accordion>
+
+      <Accordion title="Does Self-Improving Context measure answer accuracy?">
+        No. Tests confirm that fixes run and match your schema, but they don't check fixes against your domain's evaluation questions.
+      </Accordion>
+    </AccordionGroup>
+  </Accordion>
+
+  <Note>
+    Self-Improving Context is in beta. Contact your WisdomAI account team to turn it on for your organization.
+  </Note>
+
+  ### 🤖 Domain Agent
+
+  The Domain Agent builds and manages your domain context for you. Describe what you want in the agent's chat, and it makes the changes in a draft. Nothing goes live until an admin reviews and publishes the draft. For full details, see [Domain Agent](/setting-up-wisdom-ai/manage-domains/domain-agent).
+
+  **⚙️ How it works:**
+
+  - **Open the agent:** Select **Build with Domain Agent** on the **Domains** page, or **Ask Domain Agent** inside a domain
+  - **Build and edit:** Create a domain from a data connection, or make bulk changes to an existing one
+  - **Fix problems:** Ask it to address domain issues, failed evaluations, wrong answers, or failed syncs
+  - **Review and publish:** Compare **Published** and **In your draft** values, discard what you don't want, then click **Publish**
+
+  <Accordion title="FAQs">
+    <AccordionGroup>
+      <Accordion title="Who can use the Domain Agent?">
+        Users with the **Administrator** or **Data Administrator** role and access to the domain. Context Managers and custom roles don't have access yet.
+      </Accordion>
+
+      <Accordion title="Can the Domain Agent build Live Apps?">
+        No. To create one, see [Create a Live App](/live-apps/create-live-app).
+      </Accordion>
+    </AccordionGroup>
+  </Accordion>
+
+  <Note>
+    The Domain Agent is in beta and was previously called Domain Copilot.
+  </Note>
 </Update>
