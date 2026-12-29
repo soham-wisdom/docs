@@ -30,7 +30,7 @@ Answers to common questions from WisdomAI users, grouped by topic.
   </Accordion>
 
   <Accordion title="Can WisdomAI write data back to a source like S3?">
-    Regular data-source connections, including Amazon S3, are read-only. To write data out, use an Export node inside an Agent: it sends a dataframe the agent produced to a connected S3 or Azure Blob Storage destination as a CSV file, provided that connection has write access. See [Nodes Reference: Export nodes](/setting-up-wisdom-ai/agents/nodes-reference#export-nodes) and [Connect Unstructured Repositories or Datasets](/improve-wisdom-ai-responses/connect-unstructed-repositories-datasets).
+    Regular data connections are read-only. To export a CSV, add an [Export node](/setting-up-wisdom-ai/workflows/nodes-reference#export-nodes) to a workflow. Choose an S3 or Azure Blob Storage destination with write access. See [Connect Unstructured Repositories or Datasets](/improve-wisdom-ai-responses/connect-unstructed-repositories-datasets).
   </Accordion>
 
   <Accordion title="Do I need a data warehouse to use WisdomAI?">
@@ -146,7 +146,7 @@ Answers to common questions from WisdomAI users, grouped by topic.
   </Accordion>
 
   <Accordion title="What are the limitations of using WisdomAI with MCP?">
-    WisdomAI has two distinct MCP capabilities, each with its own limits: (1) the hosted WisdomAI MCP Server, which lets clients like Claude, ChatGPT, Cursor, and VS Code query your domains. It doesn't yet support creating live apps, building agents, or uploading files (use the app for those); and (2) connecting an external MCP server as a data source inside WisdomAI. This scans metadata and fetches data, but isn't a general two-way integration. See [WisdomAI MCP Server: Not available via MCP](/integrations/mcp-server#not-available-via-mcp).
+    The hosted WisdomAI MCP Server lets clients query your domains. Use WisdomAI to create Live Apps, build workflows, or upload files. You can also connect an external MCP server as a data source for metadata and queries. See [MCP limits](/integrations/mcp-server#not-available-via-mcp).
   </Accordion>
 </AccordionGroup>
 

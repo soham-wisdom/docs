@@ -108,7 +108,7 @@ The tables below show the full permission breakdown across all roles and resourc
     </Note>
   </Accordion>
 
-  <Accordion title="Agent">
+  <Accordion title="Workflows">
     | Permission | AD | DA | EX | BE | VI | OB |
     | --- | :-: | :-: | :-: | :-: | :-: | :-: |
     | `agent:create` | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
@@ -116,7 +116,7 @@ The tables below show the full permission breakdown across all roles and resourc
     | `agent:write` | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
 
     <Note>
-      Users can always view and edit agents they created themselves or that have been shared with them.
+      For shared workflows, Viewer access allows viewing and Editor access allows editing. The API still uses the `agent:` permission prefix.
     </Note>
   </Accordion>
 
@@ -175,9 +175,9 @@ The tables below show the full permission breakdown across all roles and resourc
   | `schedule:create` | Create schedules |
   | `schedule:read` | View schedules |
   | `schedule:write` | Edit schedules |
-  | `agent:create` | Create agents |
-  | `agent:read` | View agents |
-  | `agent:write` | Edit agents |
+  | `agent:create` | Create workflows |
+  | `agent:read` | View workflows |
+  | `agent:write` | Edit workflows |
   | `connection:create` | Create connections |
   | `connection:read` | View connections |
   | `connection:write` | Edit connection configuration |

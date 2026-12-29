@@ -888,7 +888,7 @@ Use **Max bytes scanned** to reject queries whose estimated scan size is too lar
 | Limit | Applies to | Default when no saved limit applies |
 | :-- | :-- | :-- |
 | **Jobs** | Value crawling, and background work such as cache builds, scheduled conversation runs, and domain maintenance | 500 GB |
-| **Interactive** (chat, dashboards, MCP, Slack) | Chat and dashboard queries, MCP, Slack, Teams, API, and agent requests, the Live App builder, SQL Playground, and evaluations. | 5 TB |
+| **Interactive** (chat, dashboards, MCP, Slack) | Chat and dashboard queries, MCP, Slack, Teams, API, and workflow requests, the Live App builder, SQL Playground, and evaluations. | 5 TB |
 
 The limit applies to each warehouse query, not to the total across a conversation, job, dashboard, day, or month. The **Jobs** label does not mean every entry on the [Jobs](/settings/jobs) page uses that limit.
 
@@ -961,7 +961,7 @@ On BigQuery, Snowflake, ClickHouse, and Databricks, WisdomAI reuses an earlier r
 - The same query runs again for the same person within 24 hours.
 - The warehouse reports that none of the query's tables changed.
 
-This covers dashboard refreshes, chat, agents, and the Playground.
+This covers dashboard refreshes, chat, workflows, and the Playground.
 
 Result reuse doesn't apply to:
 

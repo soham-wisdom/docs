@@ -104,7 +104,7 @@
   },
   {
     "source": "/setting-up-wisdom-ai/agents/agent-builder",
-    "destination": "/setting-up-wisdom-ai/agents/visual-mode"
+    "destination": "/setting-up-wisdom-ai/workflows/visual-mode"
   },
   {
     "source": "/new-releases",
@@ -144,7 +144,7 @@
   },
   {
     "source": "/new-releases/spring-2026/parameterized-agents",
-    "destination": "/product-updates/spring-2026/parameterized-agents"
+    "destination": "/setting-up-wisdom-ai/workflows/parameterized-workflows"
   },
   {
     "source": "/new-releases/spring-2026/domain-health",
@@ -208,27 +208,27 @@
   },
   {
     "source": "/advanced-features/agents/visual-mode",
-    "destination": "/setting-up-wisdom-ai/agents/visual-mode",
+    "destination": "/setting-up-wisdom-ai/workflows/visual-mode",
     "permanent": true
   },
   {
     "source": "/advanced-features/agents/tutorial-create-agent",
-    "destination": "/setting-up-wisdom-ai/agents/tutorial-create-agent",
+    "destination": "/setting-up-wisdom-ai/workflows/prompt-mode",
     "permanent": true
   },
   {
     "source": "/advanced-features/agents/nodes-reference",
-    "destination": "/setting-up-wisdom-ai/agents/nodes-reference",
+    "destination": "/setting-up-wisdom-ai/workflows/nodes-reference",
     "permanent": true
   },
   {
     "source": "/advanced-features/agents/manage-agents",
-    "destination": "/setting-up-wisdom-ai/agents/manage-agents",
+    "destination": "/setting-up-wisdom-ai/workflows/manage-workflows",
     "permanent": true
   },
   {
     "source": "/advanced-features/agents/agent-best-practices",
-    "destination": "/setting-up-wisdom-ai/agents/agent-best-practices",
+    "destination": "/setting-up-wisdom-ai/workflows/best-practices",
     "permanent": true
   },
   {
@@ -254,6 +254,56 @@
   {
     "source": "/integrations/personal-connections",
     "destination": "/integrations/connected-work-apps",
+    "permanent": true
+  },
+  {
+    "source": "/setting-up-wisdom-ai/agents/agents",
+    "destination": "/setting-up-wisdom-ai/workflows/overview",
+    "permanent": true
+  },
+  {
+    "source": "/setting-up-wisdom-ai/agents/tutorial-create-agent",
+    "destination": "/setting-up-wisdom-ai/workflows/prompt-mode",
+    "permanent": true
+  },
+  {
+    "source": "/setting-up-wisdom-ai/agents/visual-mode",
+    "destination": "/setting-up-wisdom-ai/workflows/visual-mode",
+    "permanent": true
+  },
+  {
+    "source": "/setting-up-wisdom-ai/agents/nodes-reference",
+    "destination": "/setting-up-wisdom-ai/workflows/nodes-reference",
+    "permanent": true
+  },
+  {
+    "source": "/setting-up-wisdom-ai/agents/agent-best-practices",
+    "destination": "/setting-up-wisdom-ai/workflows/best-practices",
+    "permanent": true
+  },
+  {
+    "source": "/setting-up-wisdom-ai/agents/manage-agents",
+    "destination": "/setting-up-wisdom-ai/workflows/manage-workflows",
+    "permanent": true
+  },
+  {
+    "source": "/setting-up-wisdom-ai/agents/reviewed-runs-in-agents",
+    "destination": "/setting-up-wisdom-ai/workflows/reviewed-runs",
+    "permanent": true
+  },
+  {
+    "source": "/product-updates/spring-2026/parameterized-agents",
+    "destination": "/setting-up-wisdom-ai/workflows/parameterized-workflows",
+    "permanent": true
+  },
+  {
+    "source": "/integrations/graphql-api/mutations/agent/trigger-agent",
+    "destination": "/integrations/graphql-api/mutations/workflow/trigger-workflow",
+    "permanent": true
+  },
+  {
+    "source": "/setting-up-wisdom-ai/spring-2026/parameterized-agents",
+    "destination": "/setting-up-wisdom-ai/workflows/parameterized-workflows",
     "permanent": true
   }
 ]

@@ -1,0 +1,89 @@
+---
+title: "Workflows overview"
+description: "Use Agentic Workflows to monitor metrics, investigate changes, and send reports. Open Workflows in WisdomAI to get started."
+keywords: ["Agentic Workflows", "Workflows", "workflow", "scheduled reports", "alerts"]
+boost: 15
+---
+
+Agentic Workflows run an analysis on a schedule, in response to an event, or on demand. In WisdomAI, open Workflows to create one, change it, or see what happened on a run.
+
+For example, a sales manager wants to know when the pipeline slows down. A workflow can check the pipeline every Monday, find deals that have stayed in the same stage for a week, and send the owners a list in Slack.
+
+<span id="why-use-an-agent" />
+
+<span id="when-to-use-an-agent" />
+
+<span id="common-use-cases" />
+
+## When to use a workflow
+
+| What you need | What the workflow does |
+| --- | --- |
+| A sales alert | Check yesterday’s sales. If the total fell below \$100,000, email the sales manager a list of lost deals with the owner, region, and value. |
+| An explanation for a change | Compare sales with the same day last week. If sales changed by more than 10%, break down the difference by region, deal size, and rep. |
+| An investigation | If sales dropped by more than 15%, compare lost deals with support tickets, product changes, and recent sales activity. Flag likely causes for review. |
+| A weekly report | Every Friday, post ticket volume, top categories, and resolution trends to the support channel. |
+| A report for each region | Use a [region parameter](/setting-up-wisdom-ai/workflows/parameterized-workflows) to run the same analysis with different values. |
+| Meeting prep | Use a [calendar trigger](/setting-up-wisdom-ai/workflows/nodes-reference#trigger-nodes) to send an account summary before a renewal meeting. |
+
+## Get started
+
+Open **Workflows** in the sidebar. Select **New Workflow** to open **Build**. Choose a specific domain if it’s set to **Auto**, then select **Workflows**. Describe the task or pick a suggestion.
+
+To go straight to the editor, open the dropdown next to **New Workflow** and choose **Prompt Mode** or **Visual Mode**.
+
+### [Prompt Mode](/setting-up-wisdom-ai/workflows/prompt-mode)
+
+Describe the result you want. WisdomAI decides which steps to take on each run. Start here for a weekly summary or an alert on a single metric.
+
+### [Visual Mode](/setting-up-wisdom-ai/workflows/visual-mode)
+
+Use **Ask WisdomAI** to generate a plan, or add the steps yourself. You can choose the data sources, set conditions, and decide where each result goes. Preview the steps on the canvas and publish the workflow to reuse that plan.
+
+<Frame>
+  ![A scheduled workflow connects data, summary, report formatting, and email delivery on the canvas](/images/agents-full-screen-v2.png)
+</Frame>
+
+<span id="create-agent-from-chat" />
+
+## Create a workflow from chat
+
+You need permission to create workflows. Start from the chat home screen to build on the canvas, or ask for a recurring report in a conversation.
+
+<span id="create-an-agent-from-the-chat-home-screen" />
+
+### Create a workflow from the chat home screen
+
+1. Select a domain on the chat home screen. If the domain is set to **Auto**, select a specific domain first.
+2. Select **Build**, then **Workflows**.
+3. Describe the analysis, when to run it, and where to send the result. You can also choose an example under **Suggested workflows to build**.
+4. Send the request. The editor opens with your description in **Ask WisdomAI**. Review the steps and add any parameters you need.
+
+To continue in the editor, see [Visual Mode](/setting-up-wisdom-ai/workflows/visual-mode#generate-a-workflow-with-ask-wisdomai).
+
+<span id="create-an-agent-from-a-conversation" />
+
+### Create a workflow from a conversation
+
+1. Ask a question such as “Which deals have been in the same stage for at least seven days?”
+2. Ask “Send me this list in Slack every Monday at 8 am.” Chat can also suggest a workflow when your question mentions a recurring task.
+3. If you leave out the schedule, chat picks one based on the task. If you leave out the destination, chat asks where to send the result.
+4. Select the workflow card to open it beside the conversation. Select **Run it** to test the workflow. The report appears in chat. A test run skips delivery unless you request it.
+
+<Note>
+  Each domain controls suggestions under **Advanced settings**. Set **Suggested follow-up questions** to **Auto**, **Always**, or **Never**. On **Auto**, chat decides when to suggest a workflow. This suggestion appears at most once per conversation and is unavailable in embedded chat.
+</Note>
+
+To change the schedule, pause delivery, or inspect past runs, see [Manage workflows from chat](/setting-up-wisdom-ai/workflows/manage-workflows#manage-workflows-from-chat).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Create a workflow" icon="wand-magic-sparkles" href="/setting-up-wisdom-ai/workflows/prompt-mode">
+    Learn the basics of setting up a new workflow for your data.
+  </Card>
+
+  <Card title="Build a workflow in Visual Mode" icon="diagram-project" href="/setting-up-wisdom-ai/workflows/visual-mode">
+    Build your first workflow on the canvas.
+  </Card>
+</CardGroup>

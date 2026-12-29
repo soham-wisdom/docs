@@ -1,0 +1,183 @@
+---
+title: "Nodes Reference"
+description: "Choose trigger, data, reasoning, control, artifact, delivery, and export nodes for a workflow in Visual Mode."
+keywords: ["workflow", "workflows", "nodes"]
+boost: 0.05
+---
+
+Each node in a [visual workflow](/setting-up-wisdom-ai/workflows/visual-mode) performs one task. Connections set the order of the steps and carry data between them. Nodes in sequence run one after another. Parallel branches can run at the same time.
+
+<Note>
+  Connect each step directly to the nodes whose output it needs.
+</Note>
+
+## Trigger nodes
+
+A trigger starts the workflow. You can add multiple schedules and one manual trigger. Each schedule supports up to 25 sets of parameter values.
+
+<AccordionGroup>
+  <Accordion title="Manual trigger">
+    Starts the workflow when you run it manually from the canvas. Use this trigger during building and testing. The workflow only executes when you initiate a run.
+
+    Optionally, enter a condition that must be true for the workflow to proceed. If the condition is not met, the workflow stops after the trigger node, and no downstream nodes execute. Leave empty to always proceed.
+  </Accordion>
+
+  <Accordion title="Schedule">
+    Starts the workflow on a recurring schedule you define. Use it for daily summaries, weekly reports, or regular checks.
+
+    If you add trigger criteria, the workflow evaluates the condition on each scheduled run and only proceeds if it is met.
+  </Accordion>
+
+  <Accordion title="Calendar">
+    Runs the workflow before matching calendar events. This trigger uses a Google Calendar or Outlook Calendar connection. An admin adds the connection, and each person connects their own calendar under **Settings** > **Connected Apps**. For the admin setup, see [Connect calendars](/getting-started/connect-data-sources/connect-calendars).
+
+    **Workflow setup**
+
+    1. Open the trigger node and choose **Switch trigger type**, then **Calendar**.
+    2. Select the calendar connection.
+    3. Enter event-title keywords in **Words to include**.
+    4. Set **Run before event**. For two hours before, choose **Custom**, enter "2", and select **Hours**.
+    5. Add the meeting-prep instructions and configure delivery.
+
+    All entered words must appear in the event title. Matching ignores case and word order. For example, "customer renewal" matches "Renewal review for customer Acme".
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  External trigger is coming soon.
+</Note>
+
+## Data nodes
+
+Data nodes bring information into the workflow. They are typically the first nodes connected after the trigger.
+
+<AccordionGroup>
+  <Accordion title="Data">
+    Fetches a structured dataframe from your connected data sources by executing SQL or Python against them. The dataframe is passed to downstream nodes with its schema intact. Column names, types, and relationships are preserved throughout the workflow.
+
+    Use this node to query data such as sales records, support tickets, usage metrics, and financial data.
+  </Accordion>
+
+  <Accordion title="Web Search">
+    Searches the web and brings results into the workflow as context. Use this node when your workflow needs information from outside your connected data sources, such as recent news, competitor activity, market events, or any external signal that your internal data does not capture.
+
+    For example, check whether a spike in orders coincided with a public announcement.
+  </Accordion>
+
+  <Accordion title="MCP Node">
+    Calls an MCP (Model Context Protocol) tool to perform actions or retrieve data across connected surfaces. Use this node when your workflow needs to interact with an external system, such as creating a task, querying a third-party API, or triggering an action in a connected tool.
+
+    Use an MCP node when a workflow needs to act in an external system.
+
+    For setup, see [Connect an MCP server](/integrations/mcp-server).
+  </Accordion>
+</AccordionGroup>
+
+## Reasoning nodes
+
+Reasoning nodes analyze the data and text supplied by earlier steps. To query a database, add a data node first.
+
+<AccordionGroup>
+  <Accordion title="Analysis">
+    Operates on a dataframe to derive new information by filtering, aggregating, ordering, scoring, enriching, or classifying rows. The output is a new or modified dataframe that can flow into further Reasoning nodes, an Artifact Builder, or a Control node.
+
+    Use this node for tasks such as computing totals, flagging rows that meet a threshold, ranking results, or adding calculated fields.
+  </Accordion>
+
+  <Accordion title="Summary">
+    Summarizes a dataframe or text from earlier nodes in plain language.
+
+    Connect the summary and the original dataframe to the Artifact Builder to include both a written explanation and a table.
+  </Accordion>
+</AccordionGroup>
+
+## Control nodes
+
+Control nodes direct the flow of execution through the workflow. They evaluate conditions and determine which downstream nodes to run and which to skip.
+
+<AccordionGroup>
+  <Accordion title="If/Else">
+    Checks a condition. If it is true, the workflow follows the IF branch. Otherwise it follows the ELSE branch. The workflow skips nodes on the other branch.
+
+    For example, send an alert when sales drop below a threshold. Otherwise skip delivery.
+
+    The If/Else node passes its input unchanged to the active branch.
+
+    If a downstream node needs data from before the If/Else node, route that data _through_ the If/Else node. Do not wire around it. Bypassing the node causes both branches to activate regardless of which condition is met.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  The Loop, Switch, and Human-in-the-Loop control node types are coming soon.
+</Note>
+
+## Artifact nodes
+
+Artifact nodes format the workflow's output into a finished deliverable, ready for delivery.
+
+<AccordionGroup>
+  <Accordion title="Artifact Builder">
+    Ingests dataframes and context produced during the workflow run and formats them into a structured report. The Artifact Builder does not infer formatting. Define the structure in the instructions.
+
+    Tell the Artifact Builder how to organize and format the report.
+
+    - Explain how to group the data and which tables or lists to include.
+    - Specify the headings, column names, number formats, and conditional sections.
+
+    Every workflow that delivers a report, summary, or structured notification to an end recipient requires an Artifact Builder node.
+
+    <Note>
+      Supported formats include email, Slack, PDF, and DOCX.
+
+      PPTX and XLSX are coming soon.
+    </Note>
+
+    <Note>
+      Connect Data and Analysis nodes directly to the Artifact Builder when the output requires tables or charts. Routing everything through a Summary node first strips the structured data that the Artifact Builder needs.
+    </Note>
+  </Accordion>
+</AccordionGroup>
+
+## Delivery nodes
+
+Delivery nodes send the artifact produced by the Artifact Builder to its destination. Every workflow requires at least one delivery node to be published.
+
+<AccordionGroup>
+  <Accordion title="Email">
+    Sends the artifact to one or more email addresses. Supports full table rows at natural column widths, with no pagination or column truncation.
+  </Accordion>
+
+  <Accordion title="Slack">
+    Posts the artifact to a Slack channel. Requires a Slack workspace connected to WisdomAI by a workspace administrator. See [Connect to Slack](/integrations/connect-to-slack).
+  </Accordion>
+
+  <Accordion title="Webhook">
+    Sends the artifact to a webhook URL. Coming soon.
+  </Accordion>
+</AccordionGroup>
+
+## Export nodes
+
+Export nodes send a dataframe directly to external storage.
+
+<AccordionGroup>
+  <Accordion title="Export">
+    Exports one upstream dataframe to a connected S3 or Azure Blob Storage destination as a CSV file.
+
+    1. Go to **Domains → Add source**, then select **S3** or **Azure Blob Storage**. The connection must have write access.
+    2. In the Export node, select the **Destination** connection you added.
+    3. Set a **file-path template** to define where the exported file is written and how it's named.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Build a workflow in Visual Mode" icon="diagram-project" href="/setting-up-wisdom-ai/workflows/visual-mode">
+    Build your first workflow on the canvas.
+  </Card>
+
+  <Card title="Workflow best practices" icon="star" href="/setting-up-wisdom-ai/workflows/best-practices">
+    Learn how to write effective node instructions, triggers, and output formatting.
+  </Card>
+</CardGroup>

@@ -1,0 +1,90 @@
+---
+title: "Trigger a workflow"
+description: "Arguments and example for the triggerSchedule GraphQL mutation, which runs an existing workflow immediately."
+---
+
+Use `triggerSchedule` to run an existing workflow immediately.
+
+See [Workflows](/setting-up-wisdom-ai/workflows/overview) to set up a workflow.
+
+## Signature
+
+```graphql
+triggerSchedule(
+  id: String!
+  agentInput: String @deprecated(reason: "use parameterValueSets")
+  parameterValues: [AgentParameterValueInput!] @deprecated(reason: "use parameterValueSets")
+  parameterValueSets: [AgentParameterValueSetInput!]
+): TriggerScheduleResponse!
+```
+
+<Note>
+  You need view access to the workflow. Enable the workflow before you trigger it.
+</Note>
+
+## Arguments
+
+<ParamField path="id" type="String!" required>
+  The schedule ID for the workflow you want to run.
+</ParamField>
+
+<ParamField path="parameterValueSets" type="[AgentParameterValueSetInput!]">
+  Supply the input values for a parameterized workflow. The API keeps its existing type names.
+</ParamField>
+
+## Response
+
+The response includes a status code and a message. The run ID can be null. A successful trigger means the service accepted the request. Check **Workflow Runs** for the result.
+
+## Usage example
+
+This example requests the status code and run ID.
+
+```graphql
+mutation TriggerWorkflow($scheduleId: String!) {
+  triggerSchedule(id: $scheduleId) {
+    code
+    runId
+  }
+}
+```
+
+<RequestExample>
+
+```bash Request
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer your_api_key" \
+  -d '{
+    "query": "mutation TriggerWorkflow($scheduleId: String!) { triggerSchedule(id: $scheduleId) { code runId } }",
+    "variables": {
+      "scheduleId": "schedule_987654321"
+    }
+  }' \
+  https://{ACCOUNT}.askwisdom.ai/graphql
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json Response
+{
+  "data": {
+    "triggerSchedule": {
+      "code": "OK",
+      "runId": "example-run-id"
+    }
+  }
+}
+```
+
+</ResponseExample>
+
+## Related operation
+
+<CardGroup cols={2}>
+  <Card title="Send User Message" icon="message" href="/integrations/graphql-api/mutations/chat/send-user-message">
+    Send a message to the conversation
+  </Card>
+</CardGroup>

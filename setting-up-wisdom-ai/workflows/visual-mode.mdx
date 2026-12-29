@@ -1,0 +1,190 @@
+---
+title: "Visual Mode"
+description: "Build a workflow on the canvas, choose a trigger, connect nodes, preview the result, and publish it."
+---
+
+Visual Mode lets you define the steps of a workflow on a canvas. Each run follows the plan you publish. If you want WisdomAI to choose the steps on each run, use [Prompt Mode](/setting-up-wisdom-ai/workflows/prompt-mode).
+
+<span id="what-is-visual-mode" />
+
+## Before you begin
+
+You need access to **Workflows** and a [domain](/setting-up-wisdom-ai/basic-tutorial-connect-and-test) connected to your data. For Slack delivery, an admin must [connect Slack](/integrations/connect-to-slack) first.
+
+<span id="step-1-open-the-agent-builder" />
+
+## Open the workflow editor
+
+1. Open **Workflows** in the sidebar.
+2. Open the dropdown next to **New Workflow** and select **Visual Mode**.
+3. Select a domain. Use the pencil icon to enter a **Workflow Name**, then select **Save**.
+
+<span id="step-2-generate-your-workflow-with-ask-wisdomai-recommended" />
+
+## Generate a workflow with Ask WisdomAI
+
+Describe what you want in the **Ask WisdomAI** panel beside the canvas. For example, try this request.
+
+> Every Monday at 9 am, find open deals that have stayed in the same stage for at least seven days. Group them by owner, include the value and the last activity date, and email me the list.
+
+Review the generated steps on the canvas. You can ask for a change at any time or [add nodes yourself](#build-manually).
+
+### Use the Ask WisdomAI panel
+
+- On the canvas, the panel has two tabs, **Ask WisdomAI** and **Nodes**.
+- Chat edits the open workflow. Open another workflow to change it.
+- If you have unsaved edits, WisdomAI saves them as a draft before it sends your message. A banner tells you and offers **Save as draft**.
+- Changes chat makes to a workflow in Visual Mode are saved as a draft until you click **Publish**.
+- The panel header has a copy link button, **Chat history** (your previous chats for this workflow), and **New chat**.
+
+### Create parameters with Ask WisdomAI
+
+You can reuse the same workflow for different regions.
+
+1. Open an existing workflow in Visual Mode and select **Ask WisdomAI**.
+2. Ask “Add a required Text parameter named region, with no default. Use it to filter the analysis to the selected region.”
+3. Open **Parameters**. Confirm that `region` is a required text field and has no default.
+4. Check that the data step uses the parameter in its instructions.
+
+Parameter values and scheduling are covered in the [Parameterized Workflows guide](/setting-up-wisdom-ai/workflows/parameterized-workflows).
+
+### Reference items in instructions
+
+Use `@` in an instruction to reference a particular artifact, including an app, data, a person, or a parameter.
+
+1. Open the node's instructions.
+2. Type `@` and select the item you want the workflow to use.
+
+<span id="step-3-build-manually" />
+
+## Build manually
+
+You can start with a blank canvas or adjust a generated plan. The trigger determines when the workflow runs.
+
+1. Click the trigger node on the canvas. The **Select trigger** panel opens on the right.
+2. Choose a trigger type.
+
+| Trigger | When to use |
+| --- | --- |
+| **Manual trigger** | Use this when you need this analysis to run on demand. |
+| **Schedule** | Use this when you want a recurring analysis on schedule. |
+| **Calendar** | Use this when you want the workflow to run before matching calendar events. See [Calendar trigger](/setting-up-wisdom-ai/workflows/nodes-reference#trigger-nodes). |
+
+3. If you select the Schedule trigger and want it to act only when a condition is met, enter it in the **Trigger Criteria** field. Leave it empty to run unconditionally every time the trigger fires.
+   <Tip>
+     Start with a single condition. Once you confirm it fires correctly, add more. Debugging a multi-condition trigger from scratch is significantly harder than layering conditions one at a time.
+   </Tip>
+   Choose one of **Hourly**, **Daily**, **Weekly**, **Monthly**, or **Custom**. Match the frequency to how often your data changes and how quickly you need to act on it.
+4. Click **Done**.
+
+### Add and connect nodes
+
+Each node performs one task. Connections between nodes set the order of the steps and pass data from one step to the next.
+
+<Note>
+  For a full description of node types and how they behave, see the [Nodes Reference](/setting-up-wisdom-ai/workflows/nodes-reference).
+</Note>
+
+1. Click the **\+** button on the trigger node to open the **Add node** menu.
+2. Select the node type you want to add.
+3. Click on it to write an instruction in the node's settings panel describing what it should do with its input.
+4. Click **Done**.
+5. To add another node, click the circular button on any node's output and extend the arrow to add the next node in the flow. Repeat until your workflow is complete.
+
+<Tip>
+  You can test as you build. Click **Preview** at any point to run the steps you have built so far and see what each node produces. This makes it easier to catch problems early, before adding more nodes on top.
+</Tip>
+
+<Warning>
+  To remove a node, hover over it, select **Delete node**, and confirm with **Delete**. You cannot undo this action.
+</Warning>
+
+<span id="step-4-configure-the-artifact-builder" />
+
+## Configure the Artifact Builder
+
+The Artifact Builder formats your workflow's output into a finished report for delivery.
+
+1. Add the **Artifact Builder** node to the canvas, then click it to open its settings.
+2. Explain how to group the data into sections, lists, and tables. Then specify the headings, number formats, and layout.
+
+> Group the deals by owner. Include columns for deal name, stage, days in stage, and value. Round values to whole dollars. If there are no matching deals, say “No stalled deals this week.”
+
+3. Click **Done**.
+
+<Note>
+  To send a report, connect the Artifact Builder to a delivery node before publishing.
+</Note>
+
+<span id="step-5-configure-delivery" />
+
+## Configure delivery
+
+The delivery node sends your artifact to its destination.
+
+1. Click **\+** after the Artifact Builder node and select **Email** or **Slack**.
+2. Enter the recipient’s email address or the Slack channel name.
+3. Click **Done**.
+
+<Note>
+  To deliver to Slack, a workspace administrator must first connect your Slack workspace to WisdomAI. See [Connect to Slack](/integrations/connect-to-slack).
+</Note>
+
+<Frame>
+  ![Email node connected to the Artifact Builder with the Email Addresses field open](/images/agent-email-node.png)
+</Frame>
+
+<span id="step-6-preview-and-test" />
+
+## Preview and test
+
+Preview the workflow before you publish it.
+
+1. Click **Preview** in the top right corner.
+2. You don't have to wait for the run to finish. As the workflow executes, watch the canvas for progress. A green check confirms a node succeeded, a red X indicates a failure. Click the node to see the error.
+3. At any point during or after the run, click on a node to review the data generated, the analysis performed, and the underlying SQL or Python code used.
+4. Click **End Preview** to return to the edit mode and adjust node instructions, trigger criteria, or formatting as needed, then preview again.
+
+### Common fixes
+
+| Problem | Fix |
+| --- | --- |
+| Output is too broad | Add filtering criteria and exclusions to the instruction |
+| Data is missing | Name the specific fields or columns you need |
+| Formatting is inconsistent | Add explicit section headings, column names, and number formats to the instruction |
+| Trigger fires too often | Tighten the threshold value |
+| Trigger never fires | Loosen the threshold value |
+
+<span id="step-7-publish-your-agent" />
+
+## Publish your workflow
+
+Check the delivery details, then select **Publish** to activate the workflow.
+
+<Frame>
+  ![Publish button above a workflow with two branches](/images/publish-agent.png)
+</Frame>
+
+The published workflow runs when its trigger fires. Open **Workflows** to review runs, edit the steps, or change the schedule.
+
+<Note>
+  Publishing saves the workflow's current configuration as a new version. See [Manage workflow versions](#manage-workflow-versions) to view, compare, or revert to a previous version.
+</Note>
+
+<span id="step-8-manage-agent-versions" />
+
+## Manage workflow versions
+
+Each time you publish, WisdomAI creates a new version of the workflow. Versions give you a history of every change, so you can see what a past publish looked like or restore it if a newer change causes problems.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Manage workflows" icon="sliders" href="/setting-up-wisdom-ai/workflows/manage-workflows">
+    Learn how to edit, share, and view the run history of your workflows.
+  </Card>
+
+  <Card title="Nodes Reference" icon="grid" href="/setting-up-wisdom-ai/workflows/nodes-reference">
+    Explore the full list of node types, inputs, and outputs.
+  </Card>
+</CardGroup>

@@ -1,0 +1,85 @@
+---
+title: "Parameterized Workflows"
+description: "Run a workflow with different inputs, set default values, and configure subscriptions."
+boost: 0.3
+---
+
+Use a parameter when the same analysis needs different inputs. For example, create one weekly sales report with a `region` parameter. Run it once for North and once for South.
+
+## How it works
+
+1. Open the workflow in the editor. Under **Parameters**, add the name, type, description, and optional default. Supported types include text, number, boolean, email, and Slack.
+2. Reference the parameter in the instructions or a node. In Visual Mode, type `@` and select the parameter. See [Create parameters with Ask WisdomAI](/setting-up-wisdom-ai/workflows/visual-mode#create-parameters-with-ask-wisdomai).
+3. Start a manual run and fill in the values when prompted. Check the output with two different values.
+4. For a schedule, supply one set of values for each run. For example, use two sets for North and South. WisdomAI runs each set independently.
+
+<Note>
+  For each scheduled run, check **Run as**. A blank value uses the workflow owner’s access. Data admins can choose another user. Confirm who will receive the report before you schedule it.
+</Note>
+
+<span id="target-users" />
+
+<span id="subscriptions-and-templates" />
+
+## Template subscriptions
+
+Admins can publish a workflow as a template and enroll subscribers. Each subscription can use different values. A failure in one run does not stop other runs.
+
+### Subscription visibility
+
+| Tab | What it shows |
+| --- | --- |
+| **My Workflows** | Workflows you created or subscribed to. Look for the **Subscribed** label. |
+| **Workflow Runs** | Run history, logs, individual steps, and reviews for the runs you can access. |
+
+## FAQs
+
+<AccordionGroup>
+  <Accordion title="Which parameter types can I use in WisdomAI workflows?">
+    Text, number, boolean, email, and Slack.
+  </Accordion>
+
+  <Accordion title="Can I schedule a WisdomAI workflow with different inputs?">
+    Yes. Add a set of values for each scheduled run.
+  </Accordion>
+
+  <Accordion title="Does my recipient list control data access in WisdomAI?">
+    A recipient address controls delivery. The user selected under **Run as** determines which data the workflow can read. Check the run settings before sending results to subscribers.
+  </Accordion>
+
+  <Accordion title="Can other WisdomAI subscribers see my run outputs?">
+    No. Each subscriber can only see their own runs. Run logs and outputs are not shared across subscribers.
+  </Accordion>
+
+  <Accordion title="Can I update a WisdomAI template that has subscribers?">
+    Yes. Template updates propagate to all subscribers on the next run. Existing subscriber parameter bindings remain valid unless the input schema changes in a breaking way.
+  </Accordion>
+
+  <Accordion title="How is a WisdomAI subscriber different from a viewer?">
+    Viewer access lets someone see the workflow. A subscription controls which results they receive. Enrolling a subscriber can also grant viewer access.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="Workflows" icon="diagram-project" href="/setting-up-wisdom-ai/workflows/overview">
+    Get an overview of what workflows are and the two ways you can build them.
+  </Card>
+
+  <Card title="Build a workflow in Visual Mode" icon="diagram-project" href="/setting-up-wisdom-ai/workflows/visual-mode">
+    Build your first workflow on the canvas.
+  </Card>
+
+  <Card title="Create a workflow" icon="wand-magic-sparkles" href="/setting-up-wisdom-ai/workflows/prompt-mode">
+    Learn the basics of setting up a new workflow in Prompt Mode.
+  </Card>
+
+  <Card title="Understand domains" icon="layer-group" href="/setting-up-wisdom-ai/manage-domains/understand-domains">
+    Learn how domains organize the data logic and permissions your workflows run against.
+  </Card>
+
+  <Card title="Domain Health" icon="heart-pulse" href="/setting-up-wisdom-ai/manage-domains/domain-health">
+    Measure and improve your domain's readiness before opening it to subscribers.
+  </Card>
+</CardGroup>

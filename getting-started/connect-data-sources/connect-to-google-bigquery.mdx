@@ -19,6 +19,7 @@ These steps create the connection in WisdomAI and authenticate the service accou
 1. In WisdomAI, go to **Connections** and click **Add connection**.
 2. Select **BigQuery** as the data source type.
 
+{/* Refresh the sidebar screenshot after the Workflows rollout.
 <Frame>
   <img
     src="/images/big-query-add-connect.png"
@@ -28,6 +29,7 @@ These steps create the connection in WisdomAI and authenticate the service accou
     title="Add Connection BigQuery"
   />
 </Frame>
+*/}
 
 3. Enter a **Connection name**, for example `BigQuery Prod`.
 4. Under **Account Information**, paste the contents of your service account JSON into **Service Account Info JSON**.
@@ -103,7 +105,7 @@ The OAuth client lets WisdomAI request access tokens on behalf of your users.
 8. Google Cloud displays a confirmation dialog with the new credentials. Copy the **Client ID** and **Client Secret**, and optionally click **Download JSON** to save them locally for reference.
 
 <Frame>
-  ![Google Cloud OAuth client created dialog showing the Client ID and Client secret, with the dialog highlighted (8) and a Download JSON link](/images/Oauth-step8.png)
+  ![OAuth client created dialog showing Client ID, Client secret, and a Download JSON link (8)](/images/Oauth-step8.png)
 </Frame>
 
 ### Authenticate in WisdomAI

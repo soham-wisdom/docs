@@ -1,0 +1,174 @@
+---
+title: "Manage workflows"
+description: "Run, edit, pause, share and delete workflows from chat or the Workflows page, and review runs, reports, permissions and workflow states."
+keywords: ["workflow", "workflows", "manage workflows"]
+boost: 6
+---
+
+Ask in [chat](#manage-workflows-from-chat) to find, run, change, or pause a workflow. Open [Workflows](#manage-workflows-from-the-ui) in the sidebar to share it, review its run history, or move it to debug mode.
+
+<span id="manage-agents-from-chat" />
+
+## Manage workflows from chat
+
+You can create, find, inspect, update, rename, pause or resume, run, and delete workflows from chat. You can also convert a workflow between Prompt and Visual. You can bring previous runs into the conversation and ask about their analysis, results, or failures.
+
+| Task | What to ask |
+| --- | --- |
+| Create | “Send me this summary every Monday at 8 am, Asia/Kolkata.” |
+| Find | “Show me the regional deposit workflow and explain what it does.” |
+| Update | “Change the regional deposit workflow to run every Friday at 9 am.” |
+| Pause | “Pause the regional deposit workflow.” |
+| Run | “Run the regional deposit workflow for North.” |
+| Inspect | “Show me the latest run of the regional deposit workflow and its report.” |
+| Investigate | “Why did yesterday’s run fail?” or “Compare the latest two runs.” |
+| Delete | “Delete the regional deposit workflow.” |
+
+Chat can use the workflow's configuration, previous runs, step conversations, and reports that you have access to. You can ask follow-up questions without restating the analysis.
+
+<span id="create-an-agent" />
+
+### Create a workflow
+
+A workflow needs instructions, a schedule, and a destination for the results.
+
+- If you omit the schedule, chat chooses one based on the task. Alerts run at least daily, period summaries run at the end of the period, and other tasks default to weekdays at 9 am. Chat uses your account time zone unless you specify another.
+- Delivery can be email, a Slack channel, or Teams recipients if Teams is connected. Your own email is the suggested default.
+- Chat chooses Prompt or Visual for you unless you say which you want.
+- Chat doesn't add parameters while it creates a workflow. It fills in fixed values instead. Once the workflow exists, ask chat to add the parameter (workflows in Visual Mode), or add it in the editor. See [Create parameters with Ask WisdomAI](/setting-up-wisdom-ai/workflows/visual-mode#create-parameters-with-ask-wisdomai).
+- Chat publishes the workflow and starts its schedule when setup is complete. Ask for a draft if you want to review it first.
+- Some workflows in Visual Mode need setup that chat can't finish, such as an export step, an event-based trigger, or an incomplete schedule or delivery. Chat saves those as a draft for you to complete in the editor.
+
+<span id="test-an-agent" />
+
+### Test a workflow
+
+After creating or editing a published workflow, choose **Run it** to watch a test in chat or **Not now** to skip it. A test run skips delivery unless you ask to send the report.
+
+<span id="update-an-agent" />
+
+### Update a workflow
+
+- Describe only what should change. Everything else stays as it is, including the schedule and delivery.
+- Edits you make from the main chat to a published workflow go live immediately and create a new version.
+- You can ask chat to build the change on an earlier version of the workflow.
+- Converting between Prompt and Visual asks for confirmation first. Converting Visual to Prompt drops the step layout and folds the steps into one instruction.
+- Finish Prompt Mode drafts in the editor before you edit them in chat.
+- If someone else changes the workflow while chat is working, chat saves nothing and asks you to try again.
+
+<span id="pause-and-resume-an-agent" />
+
+### Pause and resume a workflow
+
+Ask chat to pause, resume, activate, or deactivate a workflow. Chat confirms with you first, because every status change notifies subscribers by email and Slack. If you give a reason, subscribers see it in that notification.
+
+Chat can set a workflow to **Active** or **Inactive** only. You move a workflow to **Debug** from the **Workflows** page. A new draft has no status until you publish it.
+
+<span id="delete-an-agent" />
+
+### Delete a workflow
+
+Deleting a workflow stops its schedules, notifies the people it delivers to, and can't be undone. Chat deletes as soon as you explicitly name the workflow, so check the name first.
+
+<span id="find-agents" />
+
+### Find workflows
+
+Chat searches the same workflows you see on the **Workflows** page, across every domain unless you name one. You can narrow the search by text in the workflow's name, description, instructions, trigger, or steps. You can also narrow it by owner, by **Active** or **Inactive** status, by Prompt or Visual type, or by domain.
+
+<span id="agent-cards-and-mentions" />
+
+### Workflow cards
+
+When chat creates or changes a workflow, it shows the workflow as a card with its name, description, delivery, and recent runs. Click the card to open the workflow beside the chat, or click the arrow to open its page.
+
+### Workflow mentions
+
+Type `@` in the chat box to point chat at a specific workflow.
+
+### Permissions in chat
+
+Chat follows the same access rules as the **Workflows** page. Creating a workflow needs permission to create workflows. Editing, pausing, resuming, and deleting a workflow need Editor access to that workflow. Viewers can find and inspect workflows. See [Roles and permissions](#roles-and-permissions).
+
+<span id="manage-agents-from-the-ui" />
+
+## Manage workflows from the UI
+
+Open **Workflows**. Use **All Workflows**, **My Workflows**, or **Shared with me** to find the workflow. Open its three-dot menu.
+
+| Action | What happens |
+| --- | --- |
+| **Trigger workflow** | Run it now. If the trigger criteria are met, the workflow completes the analysis and sends the result. Select **View Workflow** in the notification to open it. |
+| **Enable workflow** or **Disable workflow** | Resume or pause scheduled runs. See [Workflow states](#workflow-states). |
+| **Edit workflow** | Change the name, trigger, instructions, or schedule. In Visual Mode, the canvas opens. |
+| **Share** | Use **Manage access** to grant Viewer or Editor access. Use **Manage general access** to share with the organization. |
+| **Duplicate workflow** | Create a copy that you can edit independently. |
+| **Move to debug** | Run on schedule without sending notifications to subscribers. |
+| **Delete** | Remove the workflow permanently. You cannot undo this action. |
+
+## View previous runs
+
+1. Open a workflow and select **View all runs**. You can also use **Run logs** in the list. If you have access, **Workflow Runs** shows runs across workflows.
+2. Select a run. Check when it started, whether the trigger criteria were met, whether the analysis finished, and whether delivery succeeded.
+3. In Visual Mode, replay the run on the canvas to inspect each node. When a step has a conversation, open it to check the query and results.
+
+See [Reviewed runs](/setting-up-wisdom-ai/workflows/reviewed-runs) to use a successful run as a reference.
+
+## Roles and permissions
+
+The workflow’s sharing settings determine what each person can do.
+
+| Feature | Editor | Viewer |
+| :-- | :-: | :-: |
+| View the workflow and run history | ✅ | ✅ |
+| Edit settings | ✅ | ❌ |
+| Trigger or test a run | ✅ | ❌ |
+| Delete the workflow | ✅ | ❌ |
+
+<span id="agent-states" />
+
+## Workflow states
+
+Published workflows have one of three states. You can see the state beside the name on the **Workflows** page.
+
+| State | Scheduled runs | Subscriber notifications |
+| --- | --- | --- |
+| **Active** | Run on schedule | Sent as configured |
+| **Inactive** | Paused | Paused |
+| **Debug** | Run on schedule | Paused |
+
+<span id="changing-an-agents-state" />
+
+### Changing a workflow's state
+
+Use the three-dot menu to select **Enable workflow**, **Disable workflow**, or **Move to debug**.
+
+- A workflow can only be moved to **Debug** from the **Inactive** state. Otherwise, **Move to debug** is greyed out.
+- **Trigger workflow** is also disabled while the workflow is **Inactive**.
+
+## Reports
+
+Each workflow has a **Reports** list. You can export a report as a PDF, or use the API for DOCX.
+
+1. On the **Workflows** page, find the **Reports** column. An icon appears when a workflow has generated a report.
+2. Click the icon to open that workflow's Reports list.
+3. Each row shows the report name and the date and time it ran, along with its **Delivery** method and **Channel or Recipient**.
+4. Open the three-dot menu. Select **Share Link** to copy the report link or **Export to PDF** to download a copy.
+
+## Follow-up questions on reports
+
+Reply to a workflow report in Slack, email, or Teams to ask a follow-up question. WisdomAI responds in the same channel with the full context of the report's analysis.
+
+For example, ask "What drove the decline in the North region?" or "Break this down by branch." You can continue the analysis without repeating the original question or pasting the report into a new chat.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Connect to Slack" icon="slack" href="/integrations/connect-to-slack">
+    Set up the Slack integration to receive notifications from your workflows and dashboards.
+  </Card>
+
+  <Card title="Use Expert Mode" icon="magnifying-glass-chart" href="/chat/overview#choose-a-mode">
+    Perform in-depth investigations for complex questions and receive a detailed report.
+  </Card>
+</CardGroup>

@@ -1,0 +1,47 @@
+---
+title: "Reviewed runs in Workflows"
+description: "Review a workflow run and use successful results as examples for future runs."
+---
+
+If a workflow produces a report with the right numbers and layout, you can mark that run as correct. WisdomAI can use recent positive reviews as examples on later runs.
+
+<span id="target-users" />
+
+## Review a run
+
+1. Open **Workflows** and select the workflow.
+2. Select **View all runs** and open a completed run.
+3. Check the inputs, the query, and the final report. For a weekly sales report, verify the date range, the total, and how the results are grouped.
+4. If you have review access, select the thumbs-up button for a correct result. For an incorrect result, select thumbs down and describe the problem.
+
+<span id="how-it-works" />
+
+<span id="key-capabilities" />
+
+<span id="faqs" />
+
+## How reviews work
+
+A reviewed run gives WisdomAI examples of the SQL, tool calls, and formatting that worked for this task. Check a new run after you change the workflow or its data sources.
+
+<AccordionGroup>
+  <Accordion title="How do I remove a review in WisdomAI?">
+    Open the run and select the active review button again to clear it.
+  </Accordion>
+
+  <Accordion title="How many of my reviewed runs does WisdomAI use?">
+    WisdomAI can use up to three recent matching reviewed runs as references.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Create a workflow" icon="wand-magic-sparkles" href="/setting-up-wisdom-ai/workflows/prompt-mode">
+    Learn the basics of setting up a new workflow for your data.
+  </Card>
+
+  <Card title="Manage workflows" icon="list-check" href="/setting-up-wisdom-ai/workflows/manage-workflows">
+    Check previous runs and troubleshoot delivery.
+  </Card>
+</CardGroup>

@@ -11,9 +11,7 @@ Press the keyboard shortcut from anywhere in WisdomAI:
 
 Press the same shortcut again, click outside the dialog, or press <kbd>Esc</kbd> to close it.
 
-<Frame>
-  ![Image](/images/image-21.png)
-</Frame>
+Select **Create Workflow** to open **Build**. To open an existing workflow, search for its name.
 
 <Tip>
   The shortcut works on every authenticated page. If nothing happens, make sure WisdomAI is the focused tab and that you don't have a system-level shortcut bound to <kbd>⌘</kbd>\+<kbd>K</kbd>.
@@ -31,7 +29,7 @@ After you select a category, a **breadcrumb bar** appears above the search input
 
 ## Search anything
 
-Start typing in the search input to filter across every entry in the palette — chats, dashboards, domains, connections, agents, subscriptions, settings pages, and built-in actions.
+Search across chats, dashboards, domains, connections, workflows, subscriptions, settings, and actions.
 
 WisdomAI uses fuzzy matching, so typos and partial words still surface relevant results. Each entry is also indexed by its keywords; typing `sso` finds **Single Sign-On (SSO)**, `embed` finds **Embedded Mode**, and so on.
 
@@ -46,7 +44,7 @@ Results are ordered by relevance:
 When a result lives inside a category — for example, a specific dashboard — the palette shows a small _in \<Category\>_ hint below its name so you know where it came from.
 
 <Frame>
-  ![Image](/images/image-22.png)
+  ![Command palette searching "linear" with matching dashboards, domains, and connections](/images/image-22.png)
 </Frame>
 
 ## Navigate with the keyboard
@@ -71,7 +69,7 @@ The categories the palette can show are:
 | Category | What you'll find |
 | :-- | :-- |
 | **Chats** | Your recent conversations. Selecting one opens the chat. |
-| **Agents** | The **Add Agent** and **View All Logs** actions, plus your existing agents. |
+| **Workflows** | The **Create Workflow** and **View All Logs** actions, plus your existing workflows. |
 | **Dashboards** | The **Add Dashboard** action, plus dashboards you can view. |
 | **Domains** | The **Add Domain** action, plus domains you have access to. |
 | **Connections** | The **Add Connection** action, plus your data source connections. |
@@ -86,7 +84,7 @@ The categories the palette can show are:
 </Note>
 
 <Frame>
-  ![Image](/images/image-23.png)
+  ![Command palette Settings submenu listing SSO, Chart Colors, Slack Integration, and other options](/images/image-23.png)
 </Frame>
 
 ## Run actions
@@ -94,8 +92,8 @@ The categories the palette can show are:
 Some entries are **actions** rather than destinations — they are tagged with an **Action** badge in the list. Selecting an action triggers it immediately. Examples include:
 
 - **New Chat**: start a fresh conversation.
-- **Add Dashboard**, **Add Domain**, **Add Connection**, **Add Agent**, **Add Organization**: open the relevant create flow.
-- **View All Logs** (under **Agents**): jump to the agent run log.
+- **Add Dashboard**, **Add Domain**, **Add Connection**, **Create Workflow**, **Add Organization**: open the relevant create flow.
+- **View All Logs** (under **Workflows**): jump to the workflow run log.
 - **Invite Users** (under **Users**): open the invite flow.
 - **Sign out** (under **Profile**): sign out of WisdomAI.
 - **Customer Portal** (under **Profile**): open the support portal in a new tab.
@@ -142,7 +140,7 @@ Two sections at the bottom of the home view give you fast access to account-leve
   </Accordion>
 
   <Accordion title="Use the palette to launch creation flows">
-    Instead of clicking **\+** buttons across multiple pages, type the entity you want to create — `add dashboard`, `add agent`, `add connection` — and run the matching action straight from the palette.
+    Type `create workflow`, `add dashboard`, or `add connection` and select the matching action.
   </Accordion>
 </AccordionGroup>
 

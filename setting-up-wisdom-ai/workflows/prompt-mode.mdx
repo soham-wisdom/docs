@@ -1,0 +1,75 @@
+---
+title: "Prompt Mode"
+description: "Create a workflow from a prompt, set a schedule, preview a sales alert, and send the result by email or Slack."
+keywords: ["workflow", "workflows", "create workflow", "prompt mode"]
+---
+
+In Prompt Mode, you describe what you want to know. WisdomAI plans the analysis each time the workflow runs. This example sends a list of lost deals on days when sales fall below \$100,000.
+
+## Before you begin
+
+You need access to **Workflows** and a [domain](/setting-up-wisdom-ai/basic-tutorial-connect-and-test) connected to the data you want to use. For Slack delivery, an admin must [connect Slack](/integrations/connect-to-slack) first.
+
+<span id="create-an-agent" />
+
+## Create a workflow
+
+1. Open **Workflows** in the sidebar. Open the dropdown next to **New Workflow** and select **Prompt Mode**.
+2. Choose the domain and name the workflow *Daily sales alert*.
+3. Choose the form before entering your text. Switching forms can clear the fields. In the simplified form, include the condition and the analysis together in **Instructions**.
+
+    > Check yesterday’s total sales. If sales were below \$100,000, list the deals we lost yesterday. Include the region, deal owner, and value of each deal. Sort by value, highest first.
+
+4. To test the condition separately, turn off **Use simplified form**. Put the condition in **Trigger Criteria** and the analysis in **Instructions**. Leave the criteria blank for a report that runs every time.
+5. Choose **Daily**, set a time after the sales data refreshes, and check the time zone.
+6. Choose a delivery method. For email, enter the recipients. For Slack, choose the channel.
+7. Select **Preview** and check the result. Select **Create Workflow** to save and activate it. Use the link in the subscription email to open the workflow.
+
+### Schedule options
+
+| Schedule | What to set |
+| --- | --- |
+| Hourly | The interval and minute within the hour. |
+| Daily | The time of day. |
+| Weekly | The days and time. You can select weekdays, weekends, or every day. |
+| Monthly | The day of the month and time. |
+| Custom | A cron expression with minute, hour, day, month, and weekday. |
+
+Each option includes a time zone. For branching logic or different delivery paths, use [Visual Mode](/setting-up-wisdom-ai/workflows/visual-mode).
+
+## Use the Ask WisdomAI panel
+
+The **Ask WisdomAI** panel opens beside the editor. To request a single prompt, say “Create a workflow in Prompt Mode that emails me a weekly sales summary.” Otherwise, the panel may create a visual workflow.
+
+- The conversation stays with the open workflow. Open a different workflow to edit it.
+- If you have unsaved changes, WisdomAI saves a draft before sending your message.
+- In Prompt Mode, saved changes from chat go live immediately.
+- Use the panel header to copy a link, review **Chat history**, or start a **New chat**.
+
+To manage workflows from the main chat instead, see [Manage workflows from chat](/setting-up-wisdom-ai/workflows/manage-workflows#manage-workflows-from-chat).
+
+<span id="test-an-agent-during-configuration" />
+
+## Test a workflow during configuration
+
+In the split form, select **Preview** under **Trigger Criteria** to check whether the condition is true. Preview **Instructions** separately to check the report even when the condition is false.
+
+For the sales alert, check the date range and total against yesterday’s sales. Confirm that each lost deal has a region, an owner, and a value.
+
+<span id="manage-agent-versions" />
+
+## Manage workflow versions
+
+Each saved edit creates a version. Use the version history to review earlier instructions or restore an earlier version.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Manage workflows" icon="sliders" href="/setting-up-wisdom-ai/workflows/manage-workflows">
+    Explore how to test, edit, share, and view the run history of your existing workflows.
+  </Card>
+
+  <Card title="Connect to Slack" icon="slack" href="/integrations/connect-to-slack">
+    Set up the Slack integration to receive notifications from your workflows and dashboards.
+  </Card>
+</CardGroup>

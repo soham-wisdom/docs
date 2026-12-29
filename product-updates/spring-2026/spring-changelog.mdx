@@ -1,6 +1,6 @@
 ---
 title: "Changelog"
-description: "Spring 2026 changelog: knowledge signals, agent versions, reviewed runs and run visualizer, Dremio, BigQuery OAuth, Domain Health and more."
+description: "Spring 2026 changelog: knowledge signals, workflow versions, reviewed runs and run visualizer, Dremio, BigQuery OAuth, Domain Health and more."
 ---
 
 <Update label="Updates">
@@ -43,20 +43,16 @@ description: "Spring 2026 changelog: knowledge signals, agent versions, reviewed
     Currently available to Domain Admins only. This feature will extend to Explorers in a future release.
   </Note>
 
-  ### 🗂️ Agent version control
+  ### 🗂️ Workflow version control
 
-  Agent edits no longer modify the live version. Every change creates a draft, leaving the published version running undisturbed until you're ready. Publishing a new version increments the version number and locks that version. Run logs are permanently tied to the version that executed them, so reviewing a past run always shows the correct graph and configuration.
+  Workflow edits no longer modify the live version. Every change creates a draft, leaving the published version running undisturbed until you're ready. Publishing a new version increments the version number and locks that version. Run logs are permanently tied to the version that executed them, so reviewing a past run always shows the correct graph and configuration.
 
   **⚙️ How it works:**
 
-  1. Edit the agent. A draft is created automatically, and the published version continues running
+  1. Edit the workflow. A draft is created automatically, and the published version continues running
   2. Test using **Preview** before committing any changes
   3. Click **Publish**. The draft is locked as the new published version, and the version number increments
   4. Open any past run in the **Run Visualizer** to see the exact version used for that run
-
-  <Frame>
-    ![Agent Versioning 01](/images/agent-versioning-01.png)
-  </Frame>
 
   <Accordion title="FAQs">
     <AccordionGroup>
@@ -68,29 +64,25 @@ description: "Spring 2026 changelog: knowledge signals, agent versions, reviewed
         Version history is retained and viewable. One-click rollback is on the near-term roadmap.
       </Accordion>
 
-      <Accordion title="Can multiple people edit the same agent simultaneously?">
-        Each agent has one draft at a time. Concurrent edit locking is on the roadmap.
+      <Accordion title="Can multiple people edit the same workflow simultaneously?">
+        Each workflow has one draft at a time. Concurrent edit locking is on the roadmap.
       </Accordion>
     </AccordionGroup>
   </Accordion>
 
   <Tip>
-    We always recommend testing your drafts before publishing. Once published, the draft becomes the locked published version. Testing beforehand is especially important for agents with scheduled runs or production recipients.
+    We always recommend testing your drafts before publishing. Once published, the draft becomes the locked published version. Testing beforehand is especially important for workflows with scheduled runs or production recipients.
   </Tip>
 
-  ### ✅ Agent Reviewed runs
+  ### ✅ Reviewed workflow runs
 
-  Reduce agent non-determinism by marking successful runs as golden examples. When a run is marked as Reviewed, its full execution history (LLM interactions, tool calls, and outputs) is injected into future runs of the same prompt as historical context. This anchors SQL patterns, output formatting, and decision logic to a run you've confirmed is correct.
+  Mark a successful workflow run as a reference. WisdomAI can use the query, tool calls, and output as examples for later runs.
 
   **⚙️ How it works:**
 
-  1. Open an agent and click **View Runs** to access its **Previous Runs**
-  2. Click **Mark as reviewed** on a successful run, a green **Reviewed** chip appears on the run header
+  1. Open a workflow and select **View all runs**
+  2. Review the result and mark a correct run with the thumbs-up button
   3. On future runs, WisdomAI fetches up to 3 matching reviewed conversations and injects them as context before generating a response
-
-  <Frame>
-    ![Reviewed Run](/images/reviewed-run.png)
-  </Frame>
 
   | Color/Status | Meaning |
   | --- | --- |
@@ -111,35 +103,31 @@ description: "Spring 2026 changelog: knowledge signals, agent versions, reviewed
     </AccordionGroup>
   </Accordion>
 
-  ### 🔍 Agent Run visualizer
+  ### 🔍 Workflow run visualizer
 
-  The Run Visualizer renders a full execution trace of any past or live agent run directly on the agent graph: every node color-coded by status, with a detail panel showing inputs, outputs, tool calls, and timing. Because the graph displayed is always the version used for that specific run, it serves as a reliable audit trail even after the agent has been updated.
+  The Run Visualizer shows each step in a past or live workflow run. Select a node to inspect inputs, outputs, tool calls, and timing. The graph shows the version used for that run.
 
   **⚙️ How it works:**
 
-  - Go to **Agents**, open an agent, and navigate to **Previous Runs**
+  - Go to **Workflows**, open a workflow, and select **View all runs**
   - Click any run to open its Run Visualizer
   - Click any node to see its input, output, tool calls, and execution duration
   - For live runs, nodes update in real time as the execution progresses
 
-  <Frame>
-    ![Run Visualizer](/images/run-visualizer.png)
-  </Frame>
-
   <Accordion title="FAQs">
     <AccordionGroup>
-      <Accordion title="Does the visualizer show the current agent version or the version that ran?">
-        Always the version used for that run. If the agent has been edited and republished since, historical runs still show the original version.
+      <Accordion title="Does the visualizer show the current workflow version or the version that ran?">
+        Always the version used for that run. If the workflow has been edited and republished since, historical runs still show the original version.
       </Accordion>
 
-      <Accordion title="Does this work for both Visual Mode and Prompt Mode agents?">
-        Yes. Visual Mode agents show the full node graph. Prompt Mode agents show a structured timeline of LLM calls, tool invocations, and outputs.
+      <Accordion title="Does this work for both Visual Mode and Prompt Mode workflows?">
+        Yes. Visual Mode workflows show the full node graph. Prompt Mode workflows show a structured timeline of LLM calls, tool invocations, and outputs.
       </Accordion>
     </AccordionGroup>
   </Accordion>
 
   <Tip>
-    You can share a specific run’s visualizer link with colleagues using the direct URL included in email and Slack delivery notifications. Access is still subject to the agent’s permissions.
+    You can share a specific run’s visualizer link with colleagues using the direct URL included in email and Slack delivery notifications. Access is still subject to the workflow’s permissions.
   </Tip>
 
   ### 🔌 Dremio connector

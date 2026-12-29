@@ -159,13 +159,13 @@ The main job types you'll see:
 | Domain | Reviewed Query Staleness Check | Checks reviewed queries, metrics, and evaluation answers for staleness. | Daily |
 | Domain | Draft Query Harvest | Turns questions and SQL from chats into draft reviewed queries. | Daily |
 | Domain | Table Metadata | Computes table previews. | Weekly |
-| Domain | Generate Agent Suggestions, Generate Live App Suggestions | Suggest agents and Live Apps for the domain. | Weekly |
+| Domain | Workflow suggestions (`generate_agent_suggestions`) and Generate Live App Suggestions | Suggest workflows and Live Apps for the domain. | Weekly |
 | Domain | Unstructured Index Job, Unstructured File Index Merge Job | Keep the search index for the domain's files up to date. | Daily, and every 5 minutes |
 | Dashboard | Refresh Dashboard | Refreshes the dashboard's data in the background. It can't run more often than once an hour. | Daily |
 | Account | Maintenance jobs, for example SSO Sync and Garbage Collection | Keep the account running. You can see these jobs and their runs, but WisdomAI manages their schedules. | Varies |
 
 <Note>
-   Subscriptions, agents, and domain evaluations are scheduled from their own pages, so they don't appear on the **Jobs** tab. Their runs do appear on the **Job runs** tab.
+   Subscriptions, workflows, and domain evaluations are scheduled from their own pages, so they don't appear on the **Jobs** tab. Their runs do appear on the **Job runs** tab.
 </Note>
 
 ## Next steps
