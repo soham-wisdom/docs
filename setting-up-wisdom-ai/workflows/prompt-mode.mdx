@@ -17,12 +17,37 @@ You need access to **Workflows** and a [domain](/setting-up-wisdom-ai/basic-tuto
 Set up the instructions, schedule, and delivery for your workflow in the editor.
 
 1. Open **Workflows** in the sidebar. Open the dropdown next to **New Workflow** and select **Prompt Mode**.
-2. Choose the domain and name the workflow.
-3. Choose the form before entering your text. Switching forms can clear the fields. In the simplified form, include the condition and the analysis together in **Instructions**.
+
+   <Frame>
+     ![Workflows page with the New Workflow dropdown open, showing Prompt Mode (highlighted) and Visual Mode](/images/workflows-new-workflow-prompt-mode.png)
+   </Frame>
+
+2. Select the domain and name the workflow.
+3. Choose a form before you type. To write the condition and the analysis together, leave **Use simplified form** on and enter both in **Instructions**.
+   <Warning>
+     Switching forms can clear the fields.
+   </Warning>
+
+   <Frame>
+     ![Prompt Mode editor with the workflow name, domain selector, and simplified form with Instructions highlighted](/images/workflows-prompt-mode-simplified-form.png)
+   </Frame>
+
 4. To test the condition separately, turn off **Use simplified form**. Put the condition in **Trigger Criteria** and the analysis in **Instructions**. Leave the criteria blank for a report that runs every time.
 5. Choose a schedule, set a time after your data refreshes, and check the time zone.
+
+   <Frame>
+     ![Simplified form turned off, showing Trigger Criteria and Instructions fields above the Schedule settings](/images/workflows-prompt-mode-trigger-schedule.png)
+   </Frame>
+
 6. Choose a delivery method. For email, enter the recipients. For Slack, choose the channel.
-7. Select **Preview** and check the result. Select **Create Workflow** to save and activate it. Use the link in the subscription email to open the workflow.
+    <Tip>
+      Select **Preview** and check the result.
+    </Tip>
+7.  Select **Create Workflow** to save and activate it. Use the link in the subscription email to open the workflow.
+
+    <Frame>
+      ![Delivery settings with Email selected and a recipient field, and the Create Workflow button at the top](/images/workflows-prompt-mode-delivery-create.png)
+    </Frame>
 
 ### Schedule options
 
@@ -47,17 +72,6 @@ This workflow sends a list of lost deals on days when sales fall below \$100,000
 - **Instructions:**
 
      *Check yesterday’s total sales. If sales were below \$100,000, list the deals we lost yesterday. Include the region, deal owner, and value of each deal. Sort by value, highest first.*
-
-## Use the Ask WisdomAI panel
-
-The **Ask WisdomAI** panel opens beside the editor. To request a single prompt, say “Create a workflow in Prompt Mode that emails me a weekly sales summary.” Otherwise, the panel may create a visual workflow.
-
-- The conversation stays with the open workflow. Open a different workflow to edit it.
-- If you have unsaved changes, WisdomAI saves a draft before sending your message.
-- In Prompt Mode, saved changes from chat go live immediately.
-- Use the panel header to copy a link, review **Chat history**, or start a **New chat**.
-
-To manage workflows from the main chat instead, see [Manage workflows from chat](/setting-up-wisdom-ai/workflows/manage-workflows#manage-workflows-from-chat).
 
 <span id="test-an-agent-during-configuration" />
 
