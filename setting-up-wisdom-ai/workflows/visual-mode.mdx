@@ -8,16 +8,29 @@ Visual Mode lets you define the steps of a workflow on a canvas. Each run follow
 <span id="what-is-visual-mode" />
 
 ## Before you begin
-
-You need access to **Workflows** and a [domain](/setting-up-wisdom-ai/basic-tutorial-connect-and-test) connected to your data. For Slack delivery, an admin must [connect Slack](/integrations/connect-to-slack) first.
+Make sure you have the following:
+- Access to **Workflows**.
+- A [domain](/setting-up-wisdom-ai/basic-tutorial-connect-and-test) connected to your data.
+- For Slack delivery, an admin must [connect Slack](/integrations/connect-to-slack) first.
 
 <span id="step-1-open-the-agent-builder" />
 
 ## Open the workflow editor
 
+Start a new workflow from the **Workflows** page and set up its domain and name.
+
 1. Open **Workflows** in the sidebar.
 2. Open the dropdown next to **New Workflow** and select **Visual Mode**.
+
+   <Frame>
+     ![Workflows page with Workflows in the sidebar and Visual Mode highlighted in the New Workflow dropdown](/images/workflows-new-workflow-visual-mode.png)
+   </Frame>
+
 3. Select a domain. Use the pencil icon to enter a **Workflow Name**, then select **Save**.
+
+   <Frame>
+     ![Visual Mode editor with the workflow name and domain selector highlighted, beside an empty trigger node](/images/workflows-visual-mode-editor.png)
+   </Frame>
 
 <span id="step-2-generate-your-workflow-with-ask-wisdomai-recommended" />
 
@@ -25,11 +38,13 @@ You need access to **Workflows** and a [domain](/setting-up-wisdom-ai/basic-tuto
 
 Describe what you want in the **Ask WisdomAI** panel beside the canvas. For example, try this request.
 
-> Every Monday at 9 am, find open deals that have stayed in the same stage for at least seven days. Group them by owner, include the value and the last activity date, and email me the list.
+ *Every Monday at 9 am, find open deals that have stayed in the same stage for at least seven days. Group them by owner, include the value and the last activity date, and email me the list.*
 
 Review the generated steps on the canvas. You can ask for a change at any time or [add nodes yourself](#build-manually).
 
 ### Use the Ask WisdomAI panel
+
+The panel lets you build and edit the open workflow by chatting with WisdomAI.
 
 - On the canvas, the panel has two tabs, **Ask WisdomAI** and **Nodes**.
 - Chat edits the open workflow. Open another workflow to change it.
@@ -43,7 +58,17 @@ You can reuse the same workflow for different regions.
 
 1. Open an existing workflow in Visual Mode and select **Ask WisdomAI**.
 2. Ask “Add a required Text parameter named region, with no default. Use it to filter the analysis to the selected region.”
+
+   <Frame>
+     ![Ask WisdomAI tab highlighted, with a request to add a required region parameter typed in the chat box](/images/workflows-visual-mode-region-parameter-prompt.png)
+   </Frame>
+
 3. Open **Parameters**. Confirm that `region` is a required text field and has no default.
+
+   <Frame>
+     ![Parameters dialog opened from the editor toolbar, listing an optional deal date and a required region parameter](/images/workflows-visual-mode-parameters-dialog.png)
+   </Frame>
+
 4. Check that the data step uses the parameter in its instructions.
 
 Parameter values and scheduling are covered in the [Parameterized Workflows guide](/setting-up-wisdom-ai/workflows/parameterized-workflows).
@@ -54,6 +79,10 @@ Use `@` in an instruction to reference a particular artifact, including an app, 
 
 1. Open the node's instructions.
 2. Type `@` and select the item you want the workflow to use.
+
+   <Frame>
+     ![Data node with the @ button highlighted and its menu listing parameters, runtime values, and tables](/images/workflows-visual-mode-reference-picker.png)
+   </Frame>
 
 <span id="step-3-build-manually" />
 
@@ -97,6 +126,10 @@ Each node performs one task. Connections between nodes set the order of the step
 
 <Warning>
   To remove a node, hover over it, select **Delete node**, and confirm with **Delete**. You cannot undo this action.
+
+  <Frame>
+    ![Data node menu with Delete highlighted, and a Delete Node dialog with Cancel and Delete buttons](/images/workflows-visual-mode-delete-node.png)
+  </Frame>
 </Warning>
 
 <span id="step-4-configure-the-artifact-builder" />
@@ -108,7 +141,7 @@ The Artifact Builder formats your workflow's output into a finished report for d
 1. Add the **Artifact Builder** node to the canvas, then click it to open its settings.
 2. Explain how to group the data into sections, lists, and tables. Then specify the headings, number formats, and layout.
 
-> Group the deals by owner. Include columns for deal name, stage, days in stage, and value. Round values to whole dollars. If there are no matching deals, say “No stalled deals this week.”
+ *Group the deals by owner. Include columns for deal name, stage, days in stage, and value. Round values to whole dollars. If there are no matching deals, say “No stalled deals this week.”*
 
 3. Click **Done**.
 
