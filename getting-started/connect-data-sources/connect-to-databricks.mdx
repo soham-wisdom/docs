@@ -3,12 +3,6 @@ title: "Connect to Databricks"
 description: "Connect WisdomAI to Databricks with a service principal: host and HTTP path, client secret, Unity Catalog grants, and troubleshooting."
 ---
 
-<Warning>
-  **Images to update for the Workflows rollout** (hidden on this page until replaced)
-
-  - Section "3. Connect WisdomAI to Databricks": `/images/databricks-select.png`, `/dark-img/databricks-select-dark.png` (Add Connection page with Connections selected in the sidebar (1) and the Databricks tile selected (2))
-</Warning>
-
 WisdomAI connects to Databricks using a **Client ID** and **Client Secret** for authentication. This method ensures secure and granular control over the data WisdomAI can access.
 
 ## Prerequisites
@@ -106,7 +100,7 @@ Once you have gathered the required information, you can configure the connectio
 1. In WisdomAI, navigate to the **Connections** section and click **Add connection**.
 2. Select **Databricks** as the data source type.
 
-{/* Refresh the sidebar screenshot after the Workflows rollout.
+{/* IMAGE-UPDATE: dark-img/databricks-select-dark.png, images/databricks-select.png (sidebar in the current workspace) */}
 <Frame>
   <img
     src="/images/databricks-select.png"
@@ -123,7 +117,6 @@ Once you have gathered the required information, you can configure the connectio
     className="hidden dark:block"
   />
 </Frame>
-*/}
 
 3. Fill in the connection details in the "Databricks connection details" section.
    - **Connection Name**: Choose a descriptive name for your connection (e.g., "Databricks Prod").

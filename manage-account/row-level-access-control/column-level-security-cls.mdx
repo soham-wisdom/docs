@@ -3,12 +3,6 @@ title: "Column-Level Security (CLS)"
 description: "Configure Column-Level Security to mask sensitive column values with a SQL expression, verify it, and see how derived columns inherit it."
 ---
 
-<Warning>
-  **Images to update for the Workflows rollout** (hidden on this page until replaced)
-
-  - Section "Configure CLS": `/images/cls-data-source.png` (cls-data-source)
-</Warning>
-
 This tutorial demonstrates how to protect sensitive information in your datasets while still enabling high-level analysis on the unmasked columns within a row. You will learn how to configure Column-Level Security (CLS) to mask specific values based on user attributes.
 
 ## Configure CLS
@@ -18,11 +12,10 @@ Follow these steps to configure CLS:
 1. Navigate to the **Data Sources** tab in your project.
 2. Select the table you wish to modify (e.g., `Account`).
 
-{/* Refresh the sidebar screenshot after the Workflows rollout.
+{/* IMAGE-UPDATE: images/cls-data-source.png (sidebar in the current workspace) */}
 <Frame>
   ![cls-data-source](/images/cls-data-source.png)
 </Frame>
-*/}
 
 3. Ensure that **Show advanced options** is toggled on in the top-right corner.
 4. Locate your sensitive column and click **Configure** under the **CLS Masking** column.

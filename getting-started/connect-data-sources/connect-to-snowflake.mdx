@@ -3,12 +3,6 @@ title: "Connect to Snowflake"
 description: "Connect WisdomAI to Snowflake with a service user: required credentials, role grants, optional OAuth for user queries, and troubleshooting."
 ---
 
-<Warning>
-  **Images to update for the Workflows rollout** (hidden on this page until replaced)
-
-  - Section "3. Connect WisdomAI to Snowflake:": `/images/snowflake-select-source.png`, `/dark-img/snowflake-select-source-dark.png` (Add Connection page with Connections selected in the sidebar (1) and the Snowflake tile selected (2))
-</Warning>
-
 WisdomAI connects to Snowflake with a service user. You can also let each person run queries under their own Snowflake identity with OAuth.
 
 ## Prerequisites
@@ -69,7 +63,7 @@ Once you have gathered the required information, you can configure the connectio
 1. In WisdomAI, navigate to the **Connections** section and click **Add connection**.
 2. Select **Snowflake** as the data source type.
 
-{/* Refresh the sidebar screenshot after the Workflows rollout.
+{/* IMAGE-UPDATE: dark-img/snowflake-select-source-dark.png, images/snowflake-select-source.png (sidebar in the current workspace) */}
 <Frame>
   <img
     src="/images/snowflake-select-source.png"
@@ -86,7 +80,6 @@ Once you have gathered the required information, you can configure the connectio
     className="hidden dark:block"
   />
 </Frame>
-*/}
 
 3. Fill in the connection details in the **Snowflake connection details** section:
    - **Connection Name**: Choose a descriptive name for your connection (e.g., "Snowflake Prod").

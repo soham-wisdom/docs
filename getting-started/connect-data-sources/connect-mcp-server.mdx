@@ -6,12 +6,6 @@ boost: 6
 keywords: ['mcp', 'mcp server', wisdom mcp]
 ---
 
-<Warning>
-  **Images to update for the Workflows rollout** (hidden on this page until replaced)
-
-  - Section "Connect an external MCP server": `/images/mcp-select.png`, `/dark-img/mcp-select-dark.png` (Add Connection page with Connections selected in the sidebar (1) and the MCP Server tile selected (2))
-</Warning>
-
 WisdomAI allows you to connect to any server that implements the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro). This integration enables WisdomAI to scan metadata, build a knowledge graph, and fetch real-time data to generate visualizations when users ask natural-language questions.
 
 <Note>
@@ -31,7 +25,7 @@ Follow these steps to register your MCP server as a data source in WisdomAI.
 1. Navigate to **Connections** \> **Add connection**.
 2. Select **MCP Server** from the list of sources.
 
-{/* Refresh the sidebar screenshot after the Workflows rollout.
+{/* IMAGE-UPDATE: dark-img/mcp-select-dark.png, images/mcp-select.png (sidebar in the current workspace) */}
 <Frame>
   <img
     src="/images/mcp-select.png"
@@ -48,7 +42,6 @@ Follow these steps to register your MCP server as a data source in WisdomAI.
     className="hidden dark:block"
   />
 </Frame>
-*/}
 
 3. Enter a unique **Connection name** (e.g., "Linear MCP Server").
 4. Select the **Transport Type** supported by your server:
