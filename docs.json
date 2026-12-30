@@ -7,7 +7,7 @@
     "light": "#5b52ff",
     "dark": "#5b52ff"
   },
-  "favicon": "/favicon.webp",
+  "favicon": "/favicon.svg",
   "navigation": {
     "global": {
       "tabs": [
@@ -20,7 +20,7 @@
       "anchors": [
         {
           "anchor": "WisdomAI",
-          "icon": "/favicon.png",
+          "icon": "/favicon.svg",
           "href": "https://www.askwisdom.ai/"
         },
         {
