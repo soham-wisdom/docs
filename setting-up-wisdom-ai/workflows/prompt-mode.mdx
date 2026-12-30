@@ -1,10 +1,10 @@
 ---
 title: "Prompt Mode"
-description: "Create a workflow from a prompt, set a schedule, preview a sales alert, and send the result by email or Slack."
+description: "Create a workflow from a prompt, set a schedule, preview the result, and send it by email or Slack."
 keywords: ["workflow", "workflows", "create workflow", "prompt mode"]
 ---
 
-In Prompt Mode, you describe what you want to know. WisdomAI plans the analysis each time the workflow runs. This example sends a list of lost deals on days when sales fall below \$100,000.
+In Prompt Mode, you describe what you want to know, and WisdomAI plans the analysis each time the workflow runs. Use it for tasks such as a weekly summary or an alert on a single metric.
 
 ## Before you begin
 
@@ -14,18 +14,19 @@ You need access to **Workflows** and a [domain](/setting-up-wisdom-ai/basic-tuto
 
 ## Create a workflow
 
+Set up the instructions, schedule, and delivery for your workflow in the editor.
+
 1. Open **Workflows** in the sidebar. Open the dropdown next to **New Workflow** and select **Prompt Mode**.
-2. Choose the domain and name the workflow *Daily sales alert*.
+2. Choose the domain and name the workflow.
 3. Choose the form before entering your text. Switching forms can clear the fields. In the simplified form, include the condition and the analysis together in **Instructions**.
-
-    > Check yesterday’s total sales. If sales were below \$100,000, list the deals we lost yesterday. Include the region, deal owner, and value of each deal. Sort by value, highest first.
-
 4. To test the condition separately, turn off **Use simplified form**. Put the condition in **Trigger Criteria** and the analysis in **Instructions**. Leave the criteria blank for a report that runs every time.
-5. Choose **Daily**, set a time after the sales data refreshes, and check the time zone.
+5. Choose a schedule, set a time after your data refreshes, and check the time zone.
 6. Choose a delivery method. For email, enter the recipients. For Slack, choose the channel.
 7. Select **Preview** and check the result. Select **Create Workflow** to save and activate it. Use the link in the subscription email to open the workflow.
 
 ### Schedule options
+
+The schedule sets how often your workflow runs.
 
 | Schedule | What to set |
 | --- | --- |
@@ -36,6 +37,16 @@ You need access to **Workflows** and a [domain](/setting-up-wisdom-ai/basic-tuto
 | Custom | A cron expression with minute, hour, day, month, and weekday. |
 
 Each option includes a time zone. For branching logic or different delivery paths, use [Visual Mode](/setting-up-wisdom-ai/workflows/visual-mode).
+
+## Example: daily sales alert
+
+This workflow sends a list of lost deals on days when sales fall below \$100,000. It uses the simplified form, so the condition and the analysis are both in **Instructions**.
+
+- **Name:** *Daily sales alert*
+- **Schedule:** **Daily**, at a time after the sales data refreshes
+- **Instructions:**
+
+     *Check yesterday’s total sales. If sales were below \$100,000, list the deals we lost yesterday. Include the region, deal owner, and value of each deal. Sort by value, highest first.*
 
 ## Use the Ask WisdomAI panel
 
@@ -54,7 +65,9 @@ To manage workflows from the main chat instead, see [Manage workflows from chat]
 
 In the split form, select **Preview** under **Trigger Criteria** to check whether the condition is true. Preview **Instructions** separately to check the report even when the condition is false.
 
-For the sales alert, check the date range and total against yesterday’s sales. Confirm that each lost deal has a region, an owner, and a value.
+Check the date range and totals against your source data, and confirm that the results include every field you asked for.
+
+For example, with the daily sales alert, check the total against yesterday’s sales. Confirm that each lost deal has a region, an owner, and a value.
 
 <span id="manage-agent-versions" />
 
